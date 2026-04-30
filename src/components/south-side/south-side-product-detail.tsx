@@ -1,8 +1,17 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import {
+  type KeyboardEvent,
+  type PointerEvent,
+  type WheelEvent,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import {
@@ -51,64 +60,78 @@ function getProductStory(product: ShopProduct) {
 export default function SouthSideProductDetail({
   product,
 }: ProductDetailProps) {
+  const router = useRouter();
   const root = useRef<HTMLElement>(null);
+  const wheelLocked = useRef(false);
+
+  const gesture = useRef({
+    startX: 0,
+    startY: 0,
+    isPointerDown: false,
+  });
+
   const [activeImage, setActiveImage] = useState(0);
   const [detailsOpen, setDetailsOpen] = useState(false);
+  const [isChangingProduct, setIsChangingProduct] = useState(false);
 
   const productIndex = shopProducts.findIndex(
     (item) => item.slug === product.slug,
   );
 
+  const safeProductIndex = productIndex === -1 ? 0 : productIndex;
+
   const previousProduct =
     shopProducts[
-      (productIndex - 1 + shopProducts.length) % shopProducts.length
+      (safeProductIndex - 1 + shopProducts.length) % shopProducts.length
     ];
 
-  const nextProduct = shopProducts[(productIndex + 1) % shopProducts.length];
+  const nextProduct =
+    shopProducts[(safeProductIndex + 1) % shopProducts.length];
+
+  const galleryImages =
+    product.gallery.length > 0 ? product.gallery : [product.image];
+  const currentImageIndex = Math.min(activeImage, galleryImages.length - 1);
+  const currentImage = galleryImages[currentImageIndex] || product.image;
 
   const productStory = getProductStory(product);
 
-  const firstImage = product.gallery[0] || product.image;
-  const secondImage = product.gallery[1] || firstImage;
-  const thirdImage = product.gallery[2] || firstImage;
+  const firstImage = galleryImages[0] || product.image;
+  const secondImage = galleryImages[1] || firstImage;
+  const thirdImage = galleryImages[2] || secondImage;
 
   const instagramOrderUrl = useMemo(() => {
     const message = `Hi South Side, I want to order ${product.code} (${product.name}). My size is:`;
     return `${instagramUrl}?text=${encodeURIComponent(message)}`;
   }, [product.code, product.name]);
 
-  function goToNextImage() {
-    setActiveImage((current) =>
-      current === product.gallery.length - 1 ? 0 : current + 1,
-    );
-  }
+  function animateImageTo(nextIndex: number) {
+    if (nextIndex === currentImageIndex) return;
 
-  function animateImageChange(next: () => void) {
     gsap.to(".product-detail-image", {
       opacity: 0,
-      y: 16,
-      scale: 0.96,
+      x: nextIndex > currentImageIndex ? -28 : 28,
+      scale: 0.965,
       filter: "blur(8px)",
-      duration: 0.22,
+      duration: 0.24,
       ease: "power2.out",
       onComplete: () => {
-        next();
+        setActiveImage(nextIndex);
 
         window.requestAnimationFrame(() => {
           gsap.fromTo(
             ".product-detail-image",
             {
               opacity: 0,
-              y: 16,
-              scale: 0.96,
+              x: nextIndex > currentImageIndex ? 28 : -28,
+              scale: 0.965,
               filter: "blur(8px)",
             },
             {
               opacity: 1,
-              y: 0,
+              x: 0,
               scale: 1,
               filter: "blur(0px)",
-              duration: 0.45,
+              duration: 0.48,
               ease: "power3.out",
             },
           );
@@ -117,8 +140,137 @@ export default function SouthSideProductDetail({
     });
   }
 
+  function goToNextImage() {
+    const nextIndex =
+      currentImageIndex === galleryImages.length - 1
+        ? 0
+        : currentImageIndex + 1;
+
+    animateImageTo(nextIndex);
+  }
+
+  function goToPreviousImage() {
+    const previousIndex =
+      currentImageIndex === 0
+        ? galleryImages.length - 1
+        : currentImageIndex - 1;
+
+    animateImageTo(previousIndex);
+  }
+
+  function navigateProduct(direction: "next" | "previous") {
+    if (isChangingProduct) return;
+
+    const targetProduct = direction === "next" ? nextProduct : previousProduct;
+
+    setIsChangingProduct(true);
+
+    gsap.to(".product-detail-stage-inner", {
+      y: direction === "next" ? -72 : 72,
+      opacity: 0,
+      scale: 0.96,
+      filter: "blur(10px)",
+      duration: 0.42,
+      ease: "power3.inOut",
+      onComplete: () => {
+        router.push(`/shop/${targetProduct.slug}`);
+      },
+    });
+  }
+
   function toggleDetails() {
     setDetailsOpen((current) => !current);
+  }
+
+  function handlePointerDown(event: PointerEvent<HTMLElement>) {
+    const target = event.target as HTMLElement | null;
+
+    if (target?.closest("a, button")) return;
+
+    gesture.current.isPointerDown = true;
+    gesture.current.startX = event.clientX;
+    gesture.current.startY = event.clientY;
+  }
+
+  function handlePointerUp(event: PointerEvent<HTMLElement>) {
+    if (!gesture.current.isPointerDown || detailsOpen) return;
+
+    gesture.current.isPointerDown = false;
+
+    const deltaX = event.clientX - gesture.current.startX;
+    const deltaY = event.clientY - gesture.current.startY;
+
+    const absX = Math.abs(deltaX);
+    const absY = Math.abs(deltaY);
+
+    if (Math.max(absX, absY) < 42) return;
+
+    if (absX > absY) {
+      if (deltaX < 0) {
+        goToNextImage();
+      } else {
+        goToPreviousImage();
+      }
+
+      return;
+    }
+
+    if (deltaY < 0) {
+      navigateProduct("next");
+    } else {
+      navigateProduct("previous");
+    }
+  }
+
+  function handleWheel(event: WheelEvent<HTMLElement>) {
+    if (detailsOpen || wheelLocked.current) return;
+
+    const absX = Math.abs(event.deltaX);
+    const absY = Math.abs(event.deltaY);
+
+    if (Math.max(absX, absY) < 22) return;
+
+    wheelLocked.current = true;
+
+    window.setTimeout(() => {
+      wheelLocked.current = false;
+    }, 760);
+
+    if (absX > absY) {
+      if (event.deltaX > 0) {
+        goToNextImage();
+      } else {
+        goToPreviousImage();
+      }
+
+      return;
+    }
+
+    if (event.deltaY > 0) {
+      navigateProduct("next");
+    } else {
+      navigateProduct("previous");
+    }
+  }
+
+  function handleKeyDown(event: KeyboardEvent<HTMLElement>) {
+    if (detailsOpen) return;
+
+    if (event.key === "ArrowRight") {
+      goToNextImage();
+    }
+
+    if (event.key === "ArrowLeft") {
+      goToPreviousImage();
+    }
+
+    if (event.key === "ArrowUp") {
+      navigateProduct("previous");
+    }
+
+    if (event.key === "ArrowDown") {
+      navigateProduct("next");
+    }
   }
 
   useGSAP(
@@ -137,8 +289,8 @@ export default function SouthSideProductDetail({
         ease: "power3.out",
       });
 
-      gsap.from(".product-detail-image-wrap", {
-        y: 34,
+      gsap.from(".product-detail-stage-inner", {
+        y: 38,
         opacity: 0,
         scale: 0.96,
         duration: 0.9,
@@ -155,12 +307,12 @@ export default function SouthSideProductDetail({
         ease: "power3.out",
       });
 
-      gsap.from(".product-detail-arrow", {
+      gsap.from(".product-detail-arrow, .product-detail-swipe-hint", {
         opacity: 0,
-        scale: 0.8,
-        stagger: 0.08,
+        scale: 0.92,
+        stagger: 0.06,
         duration: 0.65,
-        delay: 0.18,
+        delay: 0.2,
         ease: "power3.out",
       });
     },
@@ -216,6 +368,14 @@ export default function SouthSideProductDetail({
     <main
       ref={root}
       className={`product-detail-page ${detailsOpen ? "is-info-open" : ""}`}
+      onPointerDown={handlePointerDown}
+      onPointerUp={handlePointerUp}
+      onPointerCancel={() => {
+        gesture.current.isPointerDown = false;
+      }}
+      onWheel={handleWheel}
+      onKeyDown={handleKeyDown}
+      tabIndex={-1}
     >
       <Link href="/" className="product-detail-brand" data-cursor="HOME">
         SOUTH SIDE
@@ -235,102 +395,132 @@ export default function SouthSideProductDetail({
         </svg>
       </a>
 
-      <Link
-        href={`/shop/${previousProduct.slug}`}
+      <button
+        type="button"
         className="product-detail-arrow product-detail-arrow-left"
-        aria-label={`Previous product ${previousProduct.code}`}
-        data-cursor="PREV"
+        aria-label="Previous image"
+        data-cursor="PREV IMAGE"
+        onClick={goToPreviousImage}
       >
         <svg viewBox="0 0 20 20" aria-hidden="true">
           <path d="M12.5 4L6.5 10L12.5 16" />
         </svg>
-      </Link>
+      </button>
 
-      <Link
-        href={`/shop/${nextProduct.slug}`}
+      <button
+        type="button"
         className="product-detail-arrow product-detail-arrow-right"
-        aria-label={`Next product ${nextProduct.code}`}
-        data-cursor="NEXT"
+        aria-label="Next image"
+        data-cursor="NEXT IMAGE"
+        onClick={goToNextImage}
       >
         <svg viewBox="0 0 20 20" aria-hidden="true">
           <path d="M7.5 4L13.5 10L7.5 16" />
         </svg>
-      </Link>
+      </button>
+
+      <button
+        type="button"
+        className="product-detail-product-jump product-detail-product-prev"
+        data-cursor="PREVIOUS PRODUCT"
+        onClick={() => navigateProduct("previous")}
+      >
+        <span>Previous product</span>
+        <strong>{previousProduct.code}</strong>
+      </button>
+
+      <button
+        type="button"
+        className="product-detail-product-jump product-detail-product-next"
+        data-cursor="NEXT PRODUCT"
+        onClick={() => navigateProduct("next")}
+      >
+        <span>Next product</span>
+        <strong>{nextProduct.code}</strong>
+      </button>
 
       <section className="product-detail-stage">
-        <button
-          type="button"
-          className="product-detail-image-wrap"
-          onClick={() => animateImageChange(goToNextImage)}
-          data-cursor="NEXT VIEW"
-          aria-label={`Change image view for ${product.code}`}
-        >
-          <Image
-            key={`${product.slug}-${activeImage}`}
-            src={product.gallery[activeImage] || product.image}
-            alt={`${product.name} ${product.code} view ${activeImage + 1}`}
-            fill
-            priority
-            sizes="(max-width: 800px) 80vw, 420px"
-            className="product-detail-image"
-          />
-        </button>
-
-        <div className="product-detail-meta">
-          <div className="product-detail-dots" aria-hidden="true">
-            {product.gallery.map((image, index) => (
-              <button
-                key={`${image}-${index}`}
-                type="button"
-                className={activeImage === index ? "is-active" : ""}
-                onClick={() =>
-                  animateImageChange(() => {
-                    setActiveImage(index);
-                  })
-                }
-                aria-label={`View image ${index + 1}`}
-              />
-            ))}
+        <div className="product-detail-stage-inner">
+          <div className="product-detail-image-wrap" aria-live="polite">
+            <Image
+              key={`${product.slug}-${currentImageIndex}`}
+              src={currentImage}
+              alt={`${product.name} ${product.code} view ${currentImageIndex + 1}`}
+              fill
+              priority
+              sizes="(max-width: 800px) 80vw, 420px"
+              className="product-detail-image"
+              draggable={false}
+            />
           </div>
 
-          <h1>{product.code}</h1>
-
-          <p>{product.price}</p>
-          <div className="product-detail-action-stack">
-            <a
-              href={instagramOrderUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="product-detail-order-link"
-              data-cursor="INSTAGRAM"
+          <div className="product-detail-meta">
+            <div
+              className="product-detail-dots"
+              aria-label="Product image views"
             >
-              Order on Instagram
-            </a>
+              {galleryImages.map((image, index) => (
+                <button
+                  key={`${image}-${index}`}
+                  type="button"
+                  className={currentImageIndex === index ? "is-active" : ""}
+                  onClick={() => animateImageTo(index)}
+                  aria-label={`View image ${index + 1}`}
+                  data-cursor="IMAGE"
+                />
+              ))}
+            </div>
+
+            <h1>{product.code}</h1>
+
+            <p>{product.price}</p>
+
+            <div className="product-detail-action-stack">
+              <a
+                href={instagramOrderUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="product-detail-order-link"
+                data-cursor="INSTAGRAM"
+              >
+                Order on Instagram
+              </a>
+
+              <button
+                type="button"
+                className="product-detail-info-link"
+                data-cursor="DETAILS"
+                onClick={toggleDetails}
+                aria-expanded={detailsOpen}
+              >
+                About product
+              </button>
+            </div>
 
             <button
               type="button"
-              className="product-detail-info-link"
-              data-cursor="DETAILS"
+              className="product-detail-plus"
+              data-cursor={detailsOpen ? "CLOSE" : "DETAILS"}
               onClick={toggleDetails}
               aria-expanded={detailsOpen}
+              aria-label={
+                detailsOpen ? "Close product details" : "Open product details"
+              }
             >
-              About product
+              <span />
+              <span />
             </button>
           </div>
+        </div>
 
-          <button
-            type="button"
-            className="product-detail-plus"
-            data-cursor={detailsOpen ? "CLOSE" : "DETAILS"}
-            onClick={toggleDetails}
-            aria-expanded={detailsOpen}
-            aria-label={
-              detailsOpen ? "Close product details" : "Open product details"
-            }
-          >
-            <span />
-            <span />
-          </button>
+        <div className="product-detail-swipe-hint product-detail-swipe-horizontal">
+          <span>Swipe left / right</span>
+          <p>Image views</p>
+        </div>
+
+        <div className="product-detail-swipe-hint product-detail-swipe-vertical">
+          <span>Swipe up / down</span>
+          <p>Products</p>
         </div>
       </section>
 

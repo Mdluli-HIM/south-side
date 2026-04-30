@@ -52,6 +52,12 @@ export default function SouthSideGlobalNav() {
   }
 
   function handleNavMouseMove(event: MouseEvent<HTMLButtonElement>) {
+    const canUseHover =
+      typeof window !== "undefined" &&
+      window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+    if (!canUseHover) return;
+
     const button = buttonRef.current;
     const glyph = glyphRef.current;
 
@@ -78,14 +84,19 @@ export default function SouthSideGlobalNav() {
   }
 
   function handleNavMouseLeave() {
-    gsap.to(buttonRef.current, {
+    const button = buttonRef.current;
+    const glyph = glyphRef.current;
+
+    if (!button || !glyph) return;
+
+    gsap.to(button, {
       x: 0,
       y: 0,
       duration: 0.55,
       ease: "elastic.out(1, 0.45)",
     });
 
-    gsap.to(glyphRef.current, {
+    gsap.to(glyph, {
       x: 0,
       y: 0,
       rotate: 0,
