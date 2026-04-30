@@ -512,16 +512,6 @@ export default function SouthSideProductDetail({
             </button>
           </div>
         </div>
-
-        <div className="product-detail-swipe-hint product-detail-swipe-horizontal">
-          <span>Swipe left / right</span>
-          <p>Image views</p>
-        </div>
-
-        <div className="product-detail-swipe-hint product-detail-swipe-vertical">
-          <span>Swipe up / down</span>
-          <p>Products</p>
-        </div>
       </section>
 
       <section className="product-info-sheet" aria-hidden={!detailsOpen}>

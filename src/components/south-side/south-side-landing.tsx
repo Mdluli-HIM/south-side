@@ -7,7 +7,9 @@ import {
   useEffect,
   useRef,
   useState,
+  useSyncExternalStore,
 } from "react";
+
 import Image from "next/image";
 import Link from "next/link";
 import gsap from "gsap";
@@ -17,6 +19,16 @@ import { useGSAP } from "@gsap/react";
 gsap.registerPlugin(ScrollTrigger);
 
 const products = [
+  {
+    name: "Concrete Sweatpant",
+    code: "SS-003",
+    price: "R 1,100",
+    fit: "Wide leg",
+    material: "Brushed fleece",
+    image: "/images/products/concrete-sweatpant/concrete-sweatpant-front.png",
+    hiddenImage:
+      "/images/products/concrete-sweatpant/concrete-sweatpant-back.png",
+  },
   {
     name: "Dove Hoodie",
     code: "SS-001",
@@ -34,16 +46,6 @@ const products = [
     material: "Washed cotton jersey",
     image: "/images/products/cape-utility-tee/cape-utility-tee-front.png",
     hiddenImage: "/images/products/cape-utility-tee/cape-utility-tee-back.png",
-  },
-  {
-    name: "Concrete Sweatpant",
-    code: "SS-003",
-    price: "R 1,100",
-    fit: "Wide leg",
-    material: "Brushed fleece",
-    image: "/images/products/concrete-sweatpant/concrete-sweatpant-front.png",
-    hiddenImage:
-      "/images/products/concrete-sweatpant/concrete-sweatpant-back.png",
   },
   {
     name: "Sock Set",
@@ -83,15 +85,60 @@ const menuLinks = [
   },
 ];
 
-const heroLook = {
-  front: "/images/sections/hero/hero-look-01.png",
-  back: "/images/sections/hero/hero-look-01-back.png",
-};
+const heroLooks = [
+  {
+    id: "sand",
+    label: "Sand",
+    note: "sand mode / quiet silhouette",
+    src: "/images/sections/hero/hero-look-01.png",
+    theme: "sand",
+  },
+  {
+    id: "forest",
+    label: "Forest",
+    note: "forest mode / hidden study",
+    src: "/images/sections/hero/hero-look-02.png",
+    theme: "forest",
+  },
+] as const;
 
 const collectionLook = {
   main: "/images/sections/collection/collection-look-01.png",
-  hidden: "/images/sections/collection/collection-look-01-hidden.png",
+  hidden: "/images/sections/collection/collection-look-02.png",
 };
+
+type SouthTheme = "sand" | "forest";
+
+function getSouthThemeSnapshot(): SouthTheme {
+  if (typeof window === "undefined") return "sand";
+
+  return localStorage.getItem("south-theme") === "forest" ? "forest" : "sand";
+}
+
+function getSouthThemeServerSnapshot(): SouthTheme {
+  return "sand";
+}
+
+function subscribeToSouthTheme(callback: () => void) {
+  if (typeof window === "undefined") {
+    return () => {};
+  }
+
+  window.addEventListener("storage", callback);
+  window.addEventListener("south-theme-change", callback);
+
+  return () => {
+    window.removeEventListener("storage", callback);
+    window.removeEventListener("south-theme-change", callback);
+  };
+}
+
+function setSouthThemeStorage(theme: SouthTheme) {
+  if (typeof window === "undefined") return;
+
+  localStorage.setItem("south-theme", theme);
+  window.dispatchEvent(new Event("south-theme-change"));
+}
 
 export default function SouthSideLanding() {
   const root = useRef<HTMLDivElement>(null);
@@ -102,25 +149,40 @@ export default function SouthSideLanding() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeProduct, setActiveProduct] = useState(0);
   const [activeMenuImage, setActiveMenuImage] = useState(0);
-  const [heroView, setHeroView] = useState<"front" | "back">("front");
+  const southTheme = useSyncExternalStore(
+    subscribeToSouthTheme,
+    getSouthThemeSnapshot,
+    getSouthThemeServerSnapshot,
+  );
+
+  const activeHeroLook = southTheme === "forest" ? 1 : 0;
   const [productView, setProductView] = useState<"front" | "hidden">("front");
   const [collectionView, setCollectionView] = useState<"main" | "hidden">(
     "main",
   );
 
-  function toggleForestMode() {
-    const rootElement = document.documentElement;
-    const currentTheme = rootElement.dataset.southTheme;
-    const nextTheme = currentTheme === "forest" ? "sand" : "forest";
-
-    if (nextTheme === "forest") {
-      rootElement.dataset.southTheme = "forest";
-      localStorage.setItem("south-theme", "forest");
-    } else {
-      delete rootElement.dataset.southTheme;
-      localStorage.setItem("south-theme", "sand");
-    }
-  }
+  const methodPrinciples = [
+    {
+      id: "01",
+      title: "Silhouette before graphic.",
+      body: "The form must speak first. Branding only supports the shape.",
+    },
+    {
+      id: "02",
+      title: "Texture before trend.",
+      body: "Material and finish matter more than hype or seasonal noise.",
+    },
+    {
+      id: "03",
+      title: "Fit before attention.",
+      body: "A garment should feel resolved on the body before it asks to be seen.",
+    },
+    {
+      id: "04",
+      title: "Silence before noise.",
+      body: "We build presence through restraint, not visual overload.",
+    },
+  ];
 
   const activeMenuItem = menuLinks[activeMenuImage];
   const activeProductItem = products[activeProduct];
@@ -129,6 +191,18 @@ export default function SouthSideLanding() {
     productView === "hidden"
       ? activeProductItem.hiddenImage
       : activeProductItem.image;
+
+  function toggleForestMode() {
+    const nextTheme: SouthTheme = southTheme === "forest" ? "sand" : "forest";
+
+    setSouthThemeStorage(nextTheme);
+  }
+
+  function selectHeroLook(index: number) {
+    const selectedLook = heroLooks[index];
+
+    setSouthThemeStorage(selectedLook.theme);
+  }
 
   function toggleMenu() {
     if (!menuOpen) {
@@ -140,10 +214,6 @@ export default function SouthSideLanding() {
 
   function closeMenu() {
     setMenuOpen(false);
-  }
-
-  function toggleHeroView() {
-    setHeroView((current) => (current === "front" ? "back" : "front"));
   }
 
   function toggleCollectionView() {
@@ -165,6 +235,12 @@ export default function SouthSideLanding() {
   }
 
   function handleNavMouseMove(event: MouseEvent<HTMLButtonElement>) {
+    const canUseHover =
+      typeof window !== "undefined" &&
+      window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+    if (!canUseHover) return;
+
     const button = navButtonRef.current;
     const glyph = navGlyphRef.current;
 
@@ -191,14 +267,19 @@ export default function SouthSideLanding() {
   }
 
   function handleNavMouseLeave() {
-    gsap.to(navButtonRef.current, {
+    const button = navButtonRef.current;
+    const glyph = navGlyphRef.current;
+
+    if (!button || !glyph) return;
+
+    gsap.to(button, {
       x: 0,
       y: 0,
       duration: 0.55,
       ease: "elastic.out(1, 0.45)",
     });
 
-    gsap.to(navGlyphRef.current, {
+    gsap.to(glyph, {
       x: 0,
       y: 0,
       rotate: 0,
@@ -242,6 +323,195 @@ export default function SouthSideLanding() {
     }
   }
 
+  useEffect(() => {
+    const rootElement = document.documentElement;
+
+    if (southTheme === "forest") {
+      rootElement.dataset.southTheme = "forest";
+      localStorage.setItem("south-theme", "forest");
+      return;
+    }
+
+    delete rootElement.dataset.southTheme;
+    localStorage.setItem("south-theme", "sand");
+  }, [southTheme]);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+
+    const canUsePointer = window.matchMedia(
+      "(hover: hover) and (pointer: fine)",
+    ).matches;
+
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+
+    const ctx = gsap.context(() => {
+      const stageElement = document.querySelector<HTMLElement>(".hero-stage");
+      const shellElement =
+        document.querySelector<HTMLElement>(".hero-image-shell");
+      const imageElement = document.querySelector<HTMLElement>(".hero-image");
+      const targetElement =
+        document.querySelector<HTMLElement>(".hero-accent-mark");
+      const toggleElement =
+        document.querySelector<HTMLElement>(".hero-toggle-dock");
+
+      if (!stageElement || !shellElement || !imageElement) return;
+
+      const stage = stageElement;
+      const shell = shellElement;
+      const image = imageElement;
+      const target = targetElement;
+      const toggle = toggleElement;
+
+      gsap.set(stage, {
+        perspective: 1200,
+        transformStyle: "preserve-3d",
+      });
+
+      gsap.set(shell, {
+        transformStyle: "preserve-3d",
+        transformPerspective: 1200,
+        willChange: "transform",
+      });
+
+      gsap.set(image, {
+        transformOrigin: "50% 70%",
+        willChange: "transform, filter",
+      });
+
+      if (!reducedMotion) {
+        gsap.to(shell, {
+          y: -7,
+          rotationZ: 0.25,
+          duration: 4.8,
+          repeat: -1,
+          yoyo: true,
+          ease: "sine.inOut",
+        });
+
+        gsap.to(image, {
+          scale: 1.015,
+          duration: 5.6,
+          repeat: -1,
+          yoyo: true,
+          ease: "sine.inOut",
+        });
+      }
+
+      if (!canUsePointer || reducedMotion) return;
+
+      const shellX = gsap.quickTo(shell, "x", {
+        duration: 0.65,
+        ease: "power3.out",
+      });
+
+      const shellY = gsap.quickTo(shell, "y", {
+        duration: 0.65,
+        ease: "power3.out",
+      });
+
+      const shellRotateX = gsap.quickTo(shell, "rotationX", {
+        duration: 0.75,
+        ease: "power3.out",
+      });
+
+      const shellRotateY = gsap.quickTo(shell, "rotationY", {
+        duration: 0.75,
+        ease: "power3.out",
+      });
+
+      const imageX = gsap.quickTo(image, "x", {
+        duration: 0.75,
+        ease: "power3.out",
+      });
+
+      const imageY = gsap.quickTo(image, "y", {
+        duration: 0.75,
+        ease: "power3.out",
+      });
+
+      const targetX = target
+        ? gsap.quickTo(target, "x", {
+            duration: 0.8,
+            ease: "power3.out",
+          })
+        : null;
+
+      const targetY = target
+        ? gsap.quickTo(target, "y", {
+            duration: 0.8,
+            ease: "power3.out",
+          })
+        : null;
+
+      const toggleX = toggle
+        ? gsap.quickTo(toggle, "x", {
+            duration: 0.75,
+            ease: "power3.out",
+          })
+        : null;
+
+      function handleMove(event: globalThis.PointerEvent) {
+        const rect = stage.getBoundingClientRect();
+
+        const centerX = rect.left + rect.width / 2;
+        const centerY = rect.top + rect.height / 2;
+
+        const normalX = (event.clientX - centerX) / (rect.width / 2);
+        const normalY = (event.clientY - centerY) / (rect.height / 2);
+
+        const clampedX = Math.max(-1, Math.min(1, normalX));
+        const clampedY = Math.max(-1, Math.min(1, normalY));
+
+        shellX(clampedX * 16);
+        shellY(clampedY * 10);
+        shellRotateY(clampedX * 5.5);
+        shellRotateX(clampedY * -4.5);
+
+        imageX(clampedX * 5);
+        imageY(clampedY * 3);
+
+        targetX?.(clampedX * -18);
+        targetY?.(clampedY * -12);
+        toggleX?.(clampedX * 6);
+
+        stage.style.setProperty("--hero-light-x", `${50 + clampedX * 10}%`);
+        stage.style.setProperty("--hero-light-y", `${50 + clampedY * 8}%`);
+        stage.style.setProperty("--hero-shadow-x", `${clampedX * -18}px`);
+        stage.style.setProperty("--hero-shadow-y", `${clampedY * -8}px`);
+      }
+
+      function handleLeave() {
+        shellX(0);
+        shellY(0);
+        shellRotateX(0);
+        shellRotateY(0);
+        imageX(0);
+        imageY(0);
+        targetX?.(0);
+        targetY?.(0);
+        toggleX?.(0);
+
+        stage.style.setProperty("--hero-light-x", "50%");
+        stage.style.setProperty("--hero-light-y", "50%");
+        stage.style.setProperty("--hero-shadow-x", "0px");
+        stage.style.setProperty("--hero-shadow-y", "0px");
+      }
+
+      stage.addEventListener("pointermove", handleMove);
+      stage.addEventListener("pointerleave", handleLeave);
+
+      return () => {
+        stage.removeEventListener("pointermove", handleMove);
+        stage.removeEventListener("pointerleave", handleLeave);
+      };
+    }, root);
+
+    return () => ctx.revert();
+  }, []);
+
   useGSAP(
     () => {
       gsap.from(".cross-nav-button", {
@@ -251,11 +521,11 @@ export default function SouthSideLanding() {
         ease: "power3.out",
       });
 
-      gsap.from(".ss-brand-mark", {
-        y: -14,
+      gsap.from(".south-fixed-brand", {
+        y: -10,
         opacity: 0,
-        duration: 0.9,
-        delay: 0.08,
+        duration: 0.8,
+        delay: 0.1,
         ease: "power3.out",
       });
 
@@ -279,21 +549,21 @@ export default function SouthSideLanding() {
         ease: "power3.out",
       });
 
-      gsap.from(".hero-image", {
-        y: 48,
+      gsap.from(".hero-stage", {
+        y: 42,
         opacity: 0,
         scale: 0.98,
-        duration: 1.15,
-        delay: 0.25,
+        duration: 1.1,
+        delay: 0.22,
         ease: "power3.out",
       });
 
-      gsap.from(".hero-side > *", {
-        y: 20,
+      gsap.from(".hero-toggle-dock > *", {
+        y: 16,
         opacity: 0,
         stagger: 0.08,
-        duration: 0.9,
-        delay: 0.3,
+        duration: 0.8,
+        delay: 0.46,
         ease: "power3.out",
       });
 
@@ -384,7 +654,7 @@ export default function SouthSideLanding() {
       gsap.utils.toArray<HTMLElement>(".philosophy-page").forEach((page) => {
         gsap.from(
           page.querySelectorAll(
-            ".philosophy-page-top > *, .philosophy-title, .philosophy-scatter, .method-copy > *, .method-rules > div",
+            ".philosophy-page-top > *, .philosophy-title, .philosophy-scatter",
           ),
           {
             y: 34,
@@ -415,9 +685,106 @@ export default function SouthSideLanding() {
           });
         });
 
-      gsap.to(".method-image", {
-        yPercent: -8,
-        scale: 1.04,
+      /* =====================================================
+         HOW WE MOVE — PREMIUM EDITORIAL MOTION
+         ===================================================== */
+
+      gsap.from(".method-kicker", {
+        y: 20,
+        opacity: 0,
+        duration: 0.8,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: ".philosophy-page-two",
+          start: "top 75%",
+        },
+      });
+
+      gsap.from(".method-heading-line > span", {
+        yPercent: 110,
+        skewY: 6,
+        opacity: 0,
+        duration: 1.2,
+        stagger: 0.08,
+        ease: "power4.out",
+        scrollTrigger: {
+          trigger: ".philosophy-page-two",
+          start: "top 72%",
+        },
+      });
+
+      gsap.from(".method-body p, .method-meta span", {
+        y: 22,
+        opacity: 0,
+        duration: 0.9,
+        stagger: 0.08,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: ".philosophy-page-two",
+          start: "top 70%",
+        },
+      });
+
+      gsap.from(".method-principle", {
+        x: 28,
+        opacity: 0,
+        duration: 0.85,
+        stagger: 0.08,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: ".philosophy-page-two",
+          start: "top 72%",
+        },
+      });
+
+      gsap.from(".method-orbit", {
+        y: 20,
+        opacity: 0,
+        scale: 0.96,
+        duration: 0.9,
+        stagger: 0.06,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: ".philosophy-page-two",
+          start: "top 74%",
+        },
+      });
+
+      gsap.from(".method-crosshair", {
+        scale: 0.8,
+        opacity: 0,
+        duration: 1,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: ".philosophy-page-two",
+          start: "top 75%",
+        },
+      });
+
+      gsap.from(".method-stage-glow", {
+        opacity: 0,
+        scale: 0.86,
+        duration: 1.1,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: ".philosophy-page-two",
+          start: "top 74%",
+        },
+      });
+
+      gsap.from(".method-stage-shadow", {
+        opacity: 0,
+        scaleX: 0.6,
+        duration: 1,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: ".philosophy-page-two",
+          start: "top 72%",
+        },
+      });
+
+      gsap.to(".method-stage", {
+        yPercent: -4,
         ease: "none",
         scrollTrigger: {
           trigger: ".philosophy-page-two",
@@ -426,6 +793,201 @@ export default function SouthSideLanding() {
           scrub: 1,
         },
       });
+
+      gsap.to(".method-image", {
+        yPercent: -6,
+        scale: 1.025,
+        ease: "none",
+        scrollTrigger: {
+          trigger: ".philosophy-page-two",
+          start: "top bottom",
+          end: "bottom top",
+          scrub: 1,
+        },
+      });
+
+      gsap.to(".method-crosshair", {
+        rotate: 8,
+        duration: 7,
+        repeat: -1,
+        yoyo: true,
+        ease: "sine.inOut",
+      });
+
+      gsap.to(".method-orbit-one", {
+        y: -8,
+        duration: 4.8,
+        repeat: -1,
+        yoyo: true,
+        ease: "sine.inOut",
+      });
+
+      gsap.to(".method-orbit-two", {
+        y: 10,
+        duration: 5.4,
+        repeat: -1,
+        yoyo: true,
+        ease: "sine.inOut",
+      });
+
+      gsap.to(".method-orbit-three", {
+        y: -7,
+        duration: 5.8,
+        repeat: -1,
+        yoyo: true,
+        ease: "sine.inOut",
+      });
+
+      gsap.to(".method-orbit-four", {
+        y: 8,
+        duration: 6.2,
+        repeat: -1,
+        yoyo: true,
+        ease: "sine.inOut",
+      });
+
+      const methodStageElement =
+        root.current?.querySelector<HTMLElement>(".method-stage") ?? null;
+
+      const methodFigureElement =
+        methodStageElement?.querySelector<HTMLElement>(".method-image-wrap") ??
+        null;
+
+      const methodGlowElement =
+        methodStageElement?.querySelector<HTMLElement>(".method-stage-glow") ??
+        null;
+
+      const methodCrosshairElement =
+        methodStageElement?.querySelector<HTMLElement>(".method-crosshair") ??
+        null;
+
+      const methodOrbitElements = methodStageElement
+        ? Array.from(
+            methodStageElement.querySelectorAll<HTMLElement>(".method-orbit"),
+          )
+        : [];
+
+      let removeMethodListeners: (() => void) | undefined;
+
+      if (
+        methodStageElement &&
+        methodFigureElement &&
+        methodGlowElement &&
+        methodCrosshairElement
+      ) {
+        const methodStage = methodStageElement;
+        const methodFigure = methodFigureElement;
+        const methodGlow = methodGlowElement;
+        const methodCrosshair = methodCrosshairElement;
+        const methodOrbits = methodOrbitElements;
+
+        const handleMethodPointerMove = (event: PointerEvent) => {
+          const bounds = methodStage.getBoundingClientRect();
+
+          const px = (event.clientX - bounds.left) / bounds.width - 0.5;
+          const py = (event.clientY - bounds.top) / bounds.height - 0.5;
+
+          gsap.to(methodFigure, {
+            x: px * 20,
+            y: py * 16,
+            rotateY: px * 10,
+            rotateX: py * -8,
+            transformPerspective: 1200,
+            transformOrigin: "center center",
+            duration: 0.55,
+            ease: "power3.out",
+            overwrite: "auto",
+          });
+
+          gsap.to(methodGlow, {
+            x: px * 36,
+            y: py * 28,
+            scale: 1.04,
+            opacity: 0.92,
+            duration: 0.7,
+            ease: "power3.out",
+            overwrite: "auto",
+          });
+
+          gsap.to(methodCrosshair, {
+            x: px * 14,
+            y: py * 12,
+            duration: 0.55,
+            ease: "power3.out",
+            overwrite: "auto",
+          });
+
+          methodOrbits.forEach((orbit, index) => {
+            const factor = 8 + index * 3;
+
+            gsap.to(orbit, {
+              x: px * factor,
+              y: py * factor,
+              duration: 0.65,
+              ease: "power3.out",
+              overwrite: "auto",
+            });
+          });
+        };
+
+        const handleMethodPointerLeave = () => {
+          gsap.to(methodFigure, {
+            x: 0,
+            y: 0,
+            rotateY: 0,
+            rotateX: 0,
+            duration: 0.9,
+            ease: "expo.out",
+            overwrite: "auto",
+          });
+
+          gsap.to(methodGlow, {
+            x: 0,
+            y: 0,
+            scale: 1,
+            opacity: 0.82,
+            duration: 0.9,
+            ease: "expo.out",
+            overwrite: "auto",
+          });
+
+          gsap.to(methodCrosshair, {
+            x: 0,
+            y: 0,
+            duration: 0.9,
+            ease: "expo.out",
+            overwrite: "auto",
+          });
+
+          methodOrbits.forEach((orbit) => {
+            gsap.to(orbit, {
+              x: 0,
+              y: 0,
+              duration: 0.9,
+              ease: "expo.out",
+              overwrite: "auto",
+            });
+          });
+        };
+
+        methodStage.addEventListener("pointermove", handleMethodPointerMove);
+        methodStage.addEventListener("pointerleave", handleMethodPointerLeave);
+
+        removeMethodListeners = () => {
+          methodStage.removeEventListener(
+            "pointermove",
+            handleMethodPointerMove,
+          );
+          methodStage.removeEventListener(
+            "pointerleave",
+            handleMethodPointerLeave,
+          );
+        };
+      }
+
+      return () => {
+        removeMethodListeners?.();
+      };
     },
     { scope: root },
   );
@@ -514,9 +1076,14 @@ export default function SouthSideLanding() {
         },
         "-=0.45",
       );
-    } else {
-      document.body.style.overflow = "";
+
+      return () => {
+        timeline.kill();
+        document.body.style.overflow = "";
+      };
     }
+
+    document.body.style.overflow = "";
 
     return () => {
       document.body.style.overflow = "";
@@ -524,13 +1091,8 @@ export default function SouthSideLanding() {
   }, [menuOpen]);
 
   useEffect(() => {
-    const image = document.querySelector(".product-stage-image");
-    const note = document.querySelector(".product-stage-easter-note");
-
-    if (!image) return;
-
     gsap.fromTo(
-      image,
+      ".product-stage-image",
       {
         y: 22,
         opacity: 0,
@@ -547,21 +1109,19 @@ export default function SouthSideLanding() {
       },
     );
 
-    if (note) {
-      gsap.fromTo(
-        note,
-        {
-          y: 8,
-          opacity: 0,
-        },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.35,
-          ease: "power3.out",
-        },
-      );
-    }
+    gsap.fromTo(
+      ".product-stage-easter-note",
+      {
+        y: 8,
+        opacity: 0,
+      },
+      {
+        y: 0,
+        opacity: 1,
+        duration: 0.35,
+        ease: "power3.out",
+      },
+    );
   }, [activeProduct, productView]);
 
   useEffect(() => {
@@ -591,8 +1151,8 @@ export default function SouthSideLanding() {
       ".hero-image",
       {
         opacity: 0,
-        y: 16,
-        scale: 0.96,
+        y: 18,
+        scale: 0.985,
         filter: "blur(8px)",
       },
       {
@@ -606,7 +1166,7 @@ export default function SouthSideLanding() {
     );
 
     gsap.fromTo(
-      ".hero-easter-note",
+      ".hero-toggle-note",
       {
         opacity: 0,
         y: 8,
@@ -614,20 +1174,15 @@ export default function SouthSideLanding() {
       {
         opacity: 1,
         y: 0,
-        duration: 0.45,
+        duration: 0.42,
         ease: "power3.out",
       },
     );
-  }, [heroView]);
+  }, [activeHeroLook]);
 
   useEffect(() => {
-    const image = document.querySelector(".collection-image");
-    const note = document.querySelector(".collection-easter-note");
-
-    if (!image) return;
-
     gsap.fromTo(
-      image,
+      ".collection-image",
       {
         opacity: 0,
         y: 18,
@@ -644,21 +1199,19 @@ export default function SouthSideLanding() {
       },
     );
 
-    if (note) {
-      gsap.fromTo(
-        note,
-        {
-          opacity: 0,
-          y: 8,
-        },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.4,
-          ease: "power3.out",
-        },
-      );
-    }
+    gsap.fromTo(
+      ".collection-easter-note",
+      {
+        opacity: 0,
+        y: 8,
+      },
+      {
+        opacity: 1,
+        y: 0,
+        duration: 0.4,
+        ease: "power3.out",
+      },
+    );
   }, [collectionView]);
 
   return (
@@ -685,12 +1238,11 @@ export default function SouthSideLanding() {
             <span className="cross-line cross-line-two" />
           </span>
         </button>
-
-        <Link href="/" className="ss-brand-mark" data-cursor="HOME">
-          SOUTH SIDE
-        </Link>
       </header>
 
+      <Link href="/" className="south-fixed-brand" data-cursor="HOME">
+        SOUTH SIDE
+      </Link>
       <section className="hero">
         <div className="hero-grid">
           <div className="hero-copy">
@@ -710,59 +1262,65 @@ export default function SouthSideLanding() {
             </div>
           </div>
 
-          <button
-            type="button"
-            className={`hero-image-wrap hero-easter-egg ${
-              heroView === "back" ? "is-revealed" : ""
-            }`}
-            data-cursor={heroView === "front" ? "FLIP" : "FRONT"}
-            aria-label={
-              heroView === "front"
-                ? "Reveal back view of South Side hero look"
-                : "Return to front view of South Side hero look"
-            }
-            onClick={toggleHeroView}
+          <div
+            className={`hero-stage ${southTheme === "forest" ? "is-forest" : ""}`}
           >
-            <Image
-              key={heroView}
-              className="hero-image"
-              src={heroView === "front" ? heroLook.front : heroLook.back}
-              alt={
-                heroView === "front"
-                  ? "South Side model wearing featured garment front view"
-                  : "South Side model wearing featured garment back view"
-              }
-              fill
-              priority
-              sizes="(max-width: 900px) 72vw, 430px"
-            />
-
-            <span className="hero-easter-note" aria-hidden="true">
-              {heroView === "front"
-                ? "Click garment"
-                : "Back view / hidden study"}
-            </span>
-          </button>
-
-          <aside className="hero-side">
-            <p className="tiny-label">Current piece</p>
-
-            <h2>Dove Hoodie</h2>
-
-            <p className="hero-price">R 1,500</p>
-
-            <ul className="product-facts">
-              <li>Unisex</li>
-              <li>Oversized fit</li>
-              <li>Slightly cropped</li>
-              <li>Double layer construction</li>
-            </ul>
-
-            <div className="side-actions">
-              <Link href="/shop">Shop now</Link>
-              <a href="#about">Read more</a>
+            <div className="hero-image-shell">
+              <Image
+                key={heroLooks[activeHeroLook].src}
+                className="hero-image"
+                src={heroLooks[activeHeroLook].src}
+                alt="South Side model wearing featured garment"
+                width={470}
+                height={720}
+                priority
+              />
             </div>
-          </aside>
+
+            <div className="hero-accent-mark" aria-hidden="true">
+              <span className="hero-accent-line hero-accent-line-h" />
+              <span className="hero-accent-line hero-accent-line-v" />
+              <span className="hero-accent-ring hero-accent-ring-outer" />
+              <span className="hero-accent-ring hero-accent-ring-inner" />
+            </div>
+
+            <div className="hero-toggle-dock">
+              <div className="hero-toggle-topline">
+                <span>View toggle</span>
+                <span>{String(activeHeroLook + 1).padStart(2, "0")}</span>
+              </div>
+
+              <div
+                className="hero-toggle-group"
+                role="tablist"
+                aria-label="Hero image and theme toggle"
+              >
+                {heroLooks.map((look, index) => (
+                  <button
+                    key={look.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={activeHeroLook === index}
+                    className={`hero-toggle-button ${
+                      activeHeroLook === index ? "is-active" : ""
+                    }`}
+                    data-cursor={look.theme === "forest" ? "FOREST" : "SAND"}
+                    onClick={() => selectHeroLook(index)}
+                  >
+                    <span className="hero-toggle-index">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+
+                    <span className="hero-toggle-label">{look.label}</span>
+                  </button>
+                ))}
+              </div>
+
+              <p className="hero-toggle-note">
+                {heroLooks[activeHeroLook].note}
+              </p>
+            </div>
+          </div>
         </div>
 
         <div className="hero-footer-links">
@@ -816,10 +1374,18 @@ export default function SouthSideLanding() {
               sizes="(max-width: 900px) 90vw, 520px"
             />
 
-            <span className="collection-easter-note" aria-hidden="true">
-              {collectionView === "main"
-                ? "Click to open archive layer"
-                : "Archive layer / hidden study"}
+            <span className="collection-view-dots" aria-hidden="true">
+              <span
+                className={`collection-view-dot ${
+                  collectionView === "main" ? "is-active" : ""
+                }`}
+              />
+
+              <span
+                className={`collection-view-dot ${
+                  collectionView === "hidden" ? "is-active" : ""
+                }`}
+              />
             </span>
           </button>
         </div>
@@ -918,23 +1484,23 @@ export default function SouthSideLanding() {
                 className="product-stage-image"
               />
 
-              <span className="product-stage-easter-note" aria-hidden="true">
-                {productView === "front"
-                  ? "Click to reveal hidden study"
-                  : "Hidden garment view"}
+              <span className="product-stage-view-dots" aria-hidden="true">
+                <span
+                  className={`product-stage-view-dot ${
+                    productView === "front" ? "is-active" : ""
+                  }`}
+                />
+
+                <span
+                  className={`product-stage-view-dot ${
+                    productView === "hidden" ? "is-active" : ""
+                  }`}
+                />
               </span>
             </button>
           </div>
 
           <aside className="product-stage-notes">
-            <p className="product-stage-note-label">
-              South Side Clothing Company
-            </p>
-
-            <p className="product-stage-note-copy">
-              Garments designed like objects — reduced, quiet, and deliberate.
-            </p>
-
             <div className="product-stage-note-links">
               <a href="#philosophy">01 / Philosophy</a>
               <a href="#about">02 / Studio</a>
@@ -1013,59 +1579,84 @@ export default function SouthSideLanding() {
           </div>
         </article>
 
-        <article className="philosophy-page philosophy-page-two">
-          <div className="philosophy-page-top">
+        <article className="philosophy-page philosophy-page-two method-editorial">
+          <div className="philosophy-page-top method-page-top">
             <p>02 / Method</p>
             <p>Garment logic / Cape Town energy</p>
           </div>
 
-          <div className="method-grid">
-            <div className="method-copy">
-              <h2>How we move.</h2>
+          <div className="method-editorial-grid">
+            <div className="method-copy method-copy-main">
+              <p className="method-kicker">South Side / Motion language</p>
 
-              <p>
-                South Side works from restraint. We remove until only the
-                necessary remains: shape, weight, proportion, tone, and
-                attitude.
-              </p>
+              <h2 className="philosophy-title method-heading">
+                <span className="method-heading-line">
+                  <span>How</span>
+                </span>
+                <span className="method-heading-line">
+                  <span>we</span>
+                </span>
+                <span className="method-heading-line">
+                  <span>move.</span>
+                </span>
+              </h2>
 
-              <p>
-                The result is not loud streetwear. It is controlled street
-                language — clothing that feels architectural, wearable, and
-                slightly outside the present.
-              </p>
+              <div className="method-body">
+                <p>
+                  South Side works from restraint. We remove until only the
+                  necessary remains: shape, weight, proportion, tone, and
+                  attitude.
+                </p>
+
+                <p>
+                  The result is not loud streetwear. It is controlled street
+                  language — clothing that feels architectural, wearable, and
+                  slightly outside the present.
+                </p>
+              </div>
+
+              <div className="method-meta">
+                <span>Silence / Structure / Street</span>
+                <span>Cape Town, ZA</span>
+              </div>
             </div>
 
-            <div className="method-image-wrap">
-              <Image
-                src="/images/sections/philosophy/philosophy-large-01.png"
-                alt="South Side method image"
-                fill
-                sizes="(max-width: 900px) 90vw, 620px"
-                className="method-image"
-              />
+            <div className="method-visual-column">
+              <div className="method-stage" data-cursor="MOVE">
+                <div className="method-stage-grid" aria-hidden="true" />
+                <div className="method-stage-glow" aria-hidden="true" />
+                <div className="method-stage-shadow" aria-hidden="true" />
+
+                <div className="method-crosshair" aria-hidden="true">
+                  <span className="method-crosshair-line method-crosshair-line-h" />
+                  <span className="method-crosshair-line method-crosshair-line-v" />
+                  <span className="method-crosshair-ring method-crosshair-ring-outer" />
+                  <span className="method-crosshair-ring method-crosshair-ring-inner" />
+                </div>
+
+                <div className="method-image-wrap">
+                  <Image
+                    src="/images/sections/philosophy/philosophy-large-01.png"
+                    alt="South Side method image"
+                    fill
+                    sizes="(max-width: 900px) 90vw, 620px"
+                    className="method-image"
+                  />
+                </div>
+              </div>
             </div>
 
-            <div className="method-rules">
-              <div>
-                <span>01</span>
-                <p>Silhouette before graphic.</p>
-              </div>
+            <div className="method-rules method-rules-editorial">
+              {methodPrinciples.map((rule) => (
+                <div key={rule.id} className="method-principle">
+                  <span className="method-principle-index">{rule.id}</span>
 
-              <div>
-                <span>02</span>
-                <p>Texture before trend.</p>
-              </div>
-
-              <div>
-                <span>03</span>
-                <p>Fit before attention.</p>
-              </div>
-
-              <div>
-                <span>04</span>
-                <p>Silence before noise.</p>
-              </div>
+                  <div className="method-principle-copy">
+                    <h3>{rule.title}</h3>
+                    <p>{rule.body}</p>
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         </article>
@@ -1092,16 +1683,62 @@ export default function SouthSideLanding() {
             </p>
           </div>
 
-          <div className="studio-image-wrap">
-            <Image
-              className="studio-image"
-              src="/images/sections/studio/studio-01.png"
-              alt="South Side studio mood"
-              fill
-              sizes="(max-width: 900px) 90vw, 520px"
-            />
+          <div className="studio-video-wrap" data-cursor="STUDIO">
+            <video
+              className="studio-video"
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              poster="/images/sections/studio/studio-01.png"
+              aria-label="South Side studio mood film"
+            >
+              <source src="/videos/south-side-studio.mp4" type="video/mp4" />
+            </video>
+
+            <div className="studio-video-meta" aria-hidden="true">
+              <span>Studio film</span>
+              <span>Cape Town / South Side</span>
+            </div>
+
+            <div className="studio-video-scan" aria-hidden="true" />
           </div>
         </div>
+
+        <footer
+          className="south-footer south-footer-compact"
+          aria-label="South Side footer navigation"
+        >
+          <nav className="south-footer-nav" aria-label="Footer links">
+            <Link href="/contact" className="south-footer-link">
+              Contact
+            </Link>
+
+            <Link href="/terms" className="south-footer-link">
+              Terms
+            </Link>
+
+            <Link href="/privacy" className="south-footer-link">
+              Privacy
+            </Link>
+
+            <Link href="/accessibility" className="south-footer-link">
+              Accessibility
+            </Link>
+
+            <Link href="/do-not-sell" className="south-footer-link">
+              DNSMPI
+            </Link>
+
+            <button
+              type="button"
+              className="south-footer-link south-footer-button"
+            >
+              Cookies
+            </button>
+          </nav>
+        </footer>
       </section>
 
       {menuOpen && (
@@ -1112,7 +1749,6 @@ export default function SouthSideLanding() {
             <nav
               className="menu-nav"
               aria-label="Overlay navigation"
-              tabIndex={0}
               onWheel={handleMenuWheel}
               onKeyDown={handleMenuKeyDown}
             >

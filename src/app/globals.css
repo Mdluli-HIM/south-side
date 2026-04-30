@@ -6912,3 +6912,2419 @@ a {
     color: rgba(214, 202, 188, 0.58) !important;
   }
 }
+
+/* =========================================================
+   STUDIO PAGE — MOBILE SCROLL FIX
+   lets mobile vertically scroll and horizontally swipe gallery
+   ========================================================= */
+
+@media (max-width: 760px) {
+  .studio-document {
+    min-height: 100dvh !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+  }
+
+  .studio-page-one {
+    min-height: auto !important;
+    padding-bottom: calc(env(safe-area-inset-bottom) + 8rem) !important;
+    overflow: visible !important;
+  }
+
+  .studio-infinite-gallery {
+    width: 100vw !important;
+    max-width: 100vw !important;
+    overflow-x: auto !important;
+    overflow-y: visible !important;
+    touch-action: pan-x pan-y !important;
+    -webkit-overflow-scrolling: touch !important;
+    scrollbar-width: none !important;
+    cursor: auto !important;
+    padding-bottom: 1rem !important;
+  }
+
+  .studio-infinite-gallery::-webkit-scrollbar {
+    display: none !important;
+  }
+
+  .studio-gallery-track {
+    transform: none !important;
+    will-change: auto !important;
+    width: max-content !important;
+    display: flex !important;
+    gap: 1.4rem !important;
+    padding-right: 2rem !important;
+  }
+
+  .studio-gallery-card {
+    flex: 0 0 42vw !important;
+    width: 42vw !important;
+    cursor: pointer !important;
+    touch-action: manipulation !important;
+  }
+
+  .studio-gallery-image-wrap {
+    width: 100% !important;
+    aspect-ratio: 0.86 / 1 !important;
+  }
+
+  .studio-archive-instruction {
+    margin-top: 1.8rem !important;
+    padding-inline: 1.25rem !important;
+  }
+
+  .studio-footer-line {
+    position: relative !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    margin-top: 5rem !important;
+    padding-inline: 1.25rem !important;
+    padding-bottom: calc(env(safe-area-inset-bottom) + 2rem) !important;
+  }
+}
+
+@media (max-width: 430px) {
+  .studio-gallery-card {
+    flex-basis: 43vw !important;
+    width: 43vw !important;
+  }
+
+  .studio-gallery-track {
+    gap: 1.15rem !important;
+  }
+}
+
+/* =========================================================
+   STUDIO PAGE — MOBILE SCROLL FIX
+   lets mobile vertically scroll and horizontally swipe gallery
+   ========================================================= */
+
+@media (max-width: 760px) {
+  .studio-document {
+    min-height: 100dvh !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+  }
+
+  .studio-page-one {
+    min-height: auto !important;
+    padding-bottom: calc(env(safe-area-inset-bottom) + 8rem) !important;
+    overflow: visible !important;
+  }
+
+  .studio-infinite-gallery {
+    width: 100vw !important;
+    max-width: 100vw !important;
+    overflow-x: auto !important;
+    overflow-y: visible !important;
+    touch-action: pan-x pan-y !important;
+    -webkit-overflow-scrolling: touch !important;
+    scrollbar-width: none !important;
+    cursor: auto !important;
+    padding-bottom: 1rem !important;
+  }
+
+  .studio-infinite-gallery::-webkit-scrollbar {
+    display: none !important;
+  }
+
+  .studio-gallery-track {
+    transform: none !important;
+    will-change: auto !important;
+    width: max-content !important;
+    display: flex !important;
+    gap: 1.4rem !important;
+    padding-right: 2rem !important;
+  }
+
+  .studio-gallery-card {
+    flex: 0 0 42vw !important;
+    width: 42vw !important;
+    cursor: pointer !important;
+    touch-action: manipulation !important;
+  }
+
+  .studio-gallery-image-wrap {
+    width: 100% !important;
+    aspect-ratio: 0.86 / 1 !important;
+  }
+
+  .studio-archive-instruction {
+    margin-top: 1.8rem !important;
+    padding-inline: 1.25rem !important;
+  }
+
+  .studio-footer-line {
+    position: relative !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    margin-top: 5rem !important;
+    padding-inline: 1.25rem !important;
+    padding-bottom: calc(env(safe-area-inset-bottom) + 2rem) !important;
+  }
+}
+
+@media (max-width: 430px) {
+  .studio-gallery-card {
+    flex-basis: 43vw !important;
+    width: 43vw !important;
+  }
+
+  .studio-gallery-track {
+    gap: 1.15rem !important;
+  }
+}
+
+/* =========================================================
+   STUDIO PAGE — FRAMELESS GALLERY IMAGES
+   removes boxed/card feeling from studio archive
+   ========================================================= */
+
+.studio-gallery-card {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+.studio-gallery-image-wrap {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+}
+
+.studio-gallery-image {
+  object-fit: contain !important;
+  object-position: center bottom !important;
+  background: transparent !important;
+  mix-blend-mode: multiply;
+  filter: grayscale(0.08) contrast(1.02);
+}
+
+.studio-gallery-card:hover .studio-gallery-image {
+  transform: scale(1.04);
+  filter: grayscale(0) contrast(1.04);
+}
+
+.studio-gallery-card p,
+.studio-gallery-card span {
+  position: relative;
+  z-index: 2;
+}
+
+/* remove faded square panels behind studio images */
+.studio-gallery-card::before,
+.studio-gallery-card::after,
+.studio-gallery-image-wrap::before,
+.studio-gallery-image-wrap::after {
+  display: none !important;
+  content: none !important;
+}
+
+/* desktop spacing after removing frames */
+.studio-gallery-track {
+  align-items: end !important;
+}
+
+.studio-gallery-card {
+  display: grid !important;
+  align-content: end !important;
+  gap: 0.75rem !important;
+}
+
+/* forest mode stays frameless too */
+:root[data-south-theme="forest"] .studio-gallery-card,
+:root[data-south-theme="forest"] .studio-gallery-image-wrap {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+:root[data-south-theme="forest"] .studio-gallery-image {
+  mix-blend-mode: screen;
+  filter: grayscale(0.1) brightness(0.9) contrast(1.04);
+}
+
+/* mobile frameless gallery */
+@media (max-width: 760px) {
+  .studio-gallery-card {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .studio-gallery-image-wrap {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+  }
+
+  .studio-gallery-image {
+    object-fit: contain !important;
+    object-position: center bottom !important;
+  }
+}
+
+/* =========================================================
+   STUDIO — REMOVE ALL REMAINING IMAGE FRAMES / PANELS
+   ========================================================= */
+
+/* large media sections on the studio page */
+.studio-feature-panel,
+.studio-feature-media,
+.studio-feature-image-wrap,
+.studio-secondary-media,
+.studio-secondary-image-wrap,
+.studio-editorial-media,
+.studio-editorial-image-wrap {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+/* image itself */
+.studio-feature-image,
+.studio-secondary-image,
+.studio-editorial-image {
+  background: transparent !important;
+  object-fit: contain !important;
+  object-position: center center !important;
+  mix-blend-mode: multiply;
+}
+
+/* remove pseudo-element panels if any exist */
+.studio-feature-panel::before,
+.studio-feature-panel::after,
+.studio-feature-media::before,
+.studio-feature-media::after,
+.studio-feature-image-wrap::before,
+.studio-feature-image-wrap::after,
+.studio-secondary-media::before,
+.studio-secondary-media::after,
+.studio-secondary-image-wrap::before,
+.studio-secondary-image-wrap::after,
+.studio-editorial-media::before,
+.studio-editorial-media::after,
+.studio-editorial-image-wrap::before,
+.studio-editorial-image-wrap::after {
+  content: none !important;
+  display: none !important;
+}
+
+/* if you are using generic wrappers/divs with soft off-white backgrounds */
+.studio-page [class*="bg-stone"],
+.studio-page [class*="bg-neutral"],
+.studio-page [class*="bg-zinc"],
+.studio-page [class*="bg-white/"],
+.studio-page [class*="border-stone"],
+.studio-page [class*="border-neutral"],
+.studio-page [class*="border-zinc"] {
+  box-shadow: none;
+}
+
+/* make sure media blocks don't look boxed */
+.studio-feature-panel,
+.studio-secondary-media,
+.studio-editorial-media {
+  overflow: visible !important;
+  border-radius: 0 !important;
+}
+
+/* optional: a slightly softer frameless look */
+.studio-feature-image,
+.studio-secondary-image,
+.studio-editorial-image,
+.studio-gallery-image {
+  filter: grayscale(0.04) contrast(1.01);
+}
+
+/* dark / forest mode also frameless */
+:root[data-south-theme="forest"] .studio-feature-panel,
+:root[data-south-theme="forest"] .studio-feature-media,
+:root[data-south-theme="forest"] .studio-feature-image-wrap,
+:root[data-south-theme="forest"] .studio-secondary-media,
+:root[data-south-theme="forest"] .studio-secondary-image-wrap,
+:root[data-south-theme="forest"] .studio-editorial-media,
+:root[data-south-theme="forest"] .studio-editorial-image-wrap {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+:root[data-south-theme="forest"] .studio-feature-image,
+:root[data-south-theme="forest"] .studio-secondary-image,
+:root[data-south-theme="forest"] .studio-editorial-image {
+  mix-blend-mode: screen;
+}
+
+/* =========================================================
+   STUDIO — FULL FRAMELESS MEDIA PASS
+   gallery + large studio page images
+   ========================================================= */
+
+.studio-gallery-card,
+.studio-gallery-image-wrap,
+.studio-large-image-wrap,
+.studio-detail-small-image-wrap,
+.studio-frameless-image-wrap {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  outline: 0 !important;
+  overflow: visible !important;
+}
+
+.studio-gallery-card::before,
+.studio-gallery-card::after,
+.studio-gallery-image-wrap::before,
+.studio-gallery-image-wrap::after,
+.studio-large-image-wrap::before,
+.studio-large-image-wrap::after,
+.studio-detail-small-image-wrap::before,
+.studio-detail-small-image-wrap::after,
+.studio-frameless-image-wrap::before,
+.studio-frameless-image-wrap::after {
+  display: none !important;
+  content: none !important;
+}
+
+.studio-gallery-image,
+.studio-large-image,
+.studio-detail-small-image,
+.studio-frameless-image {
+  object-fit: contain !important;
+  object-position: center bottom !important;
+  background: transparent !important;
+  mix-blend-mode: multiply;
+  filter: grayscale(0.06) contrast(1.02);
+}
+
+.studio-large-image-wrap,
+.studio-detail-small-image-wrap {
+  isolation: auto !important;
+}
+
+.studio-detail-layout-frameless {
+  background: transparent !important;
+}
+
+.studio-detail-layout-frameless [class*="image-wrap"] {
+  background: transparent !important;
+}
+
+/* Remove any soft image panel coming from older rules */
+.studio-page-two .studio-large-image-wrap,
+.studio-page-two .studio-detail-small-image-wrap {
+  background-color: transparent !important;
+}
+
+/* Keep the big images clean and floating */
+.studio-page-two .studio-large-image {
+  object-position: center bottom !important;
+}
+
+.studio-page-two .studio-detail-small-image {
+  object-position: center bottom !important;
+}
+
+/* Forest mode stays frameless too */
+:root[data-south-theme="forest"] .studio-gallery-card,
+:root[data-south-theme="forest"] .studio-gallery-image-wrap,
+:root[data-south-theme="forest"] .studio-large-image-wrap,
+:root[data-south-theme="forest"] .studio-detail-small-image-wrap,
+:root[data-south-theme="forest"] .studio-frameless-image-wrap {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+:root[data-south-theme="forest"] .studio-gallery-image,
+:root[data-south-theme="forest"] .studio-large-image,
+:root[data-south-theme="forest"] .studio-detail-small-image,
+:root[data-south-theme="forest"] .studio-frameless-image {
+  mix-blend-mode: screen;
+  filter: grayscale(0.08) brightness(0.9) contrast(1.04);
+}
+
+/* Mobile frameless pass */
+@media (max-width: 760px) {
+  .studio-gallery-card,
+  .studio-gallery-image-wrap,
+  .studio-large-image-wrap,
+  .studio-detail-small-image-wrap,
+  .studio-frameless-image-wrap {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+  }
+
+  .studio-gallery-image,
+  .studio-large-image,
+  .studio-detail-small-image,
+  .studio-frameless-image {
+    object-fit: contain !important;
+    object-position: center bottom !important;
+  }
+}
+
+/* =========================================================
+   SHOP PAGE — FILTER / SORTING POSITION FIX
+   keeps + nav clean and moves category filters away
+   ========================================================= */
+
+/* Main shop page breathing room */
+.south-shop-page,
+.shop-page,
+.shop-document {
+  padding-top: clamp(7rem, 10vw, 9rem) !important;
+}
+
+/* Fix filter nav if your component uses any of these class names */
+.south-shop-filters,
+.shop-filters,
+.shop-filter-nav,
+.shop-category-nav,
+.shop-categories,
+.product-filter-nav {
+  position: fixed !important;
+  top: 1.55rem !important;
+  left: 50% !important;
+  right: auto !important;
+  z-index: 5200 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: clamp(1.6rem, 3.5vw, 4rem) !important;
+  width: auto !important;
+  max-width: calc(100vw - 11rem) !important;
+  transform: translateX(-50%) !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  pointer-events: auto !important;
+}
+
+/* Filter buttons/links */
+.south-shop-filters button,
+.south-shop-filters a,
+.shop-filters button,
+.shop-filters a,
+.shop-filter-nav button,
+.shop-filter-nav a,
+.shop-category-nav button,
+.shop-category-nav a,
+.shop-categories button,
+.shop-categories a,
+.product-filter-nav button,
+.product-filter-nav a {
+  position: relative !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  width: auto !important;
+  padding: 0 0 0.34rem !important;
+  margin: 0 !important;
+  white-space: nowrap !important;
+  color: rgba(15, 16, 14, 0.38) !important;
+  background: transparent !important;
+  border: 0 !important;
+  font-size: 0.68rem !important;
+  line-height: 1 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.16em !important;
+  font-weight: 950 !important;
+  transition:
+    color 0.25s ease,
+    opacity 0.25s ease;
+}
+
+/* Active states — covers different active class names */
+.south-shop-filters button.is-active,
+.south-shop-filters a.is-active,
+.shop-filters button.is-active,
+.shop-filters a.is-active,
+.shop-filter-nav button.is-active,
+.shop-filter-nav a.is-active,
+.shop-category-nav button.is-active,
+.shop-category-nav a.is-active,
+.shop-categories button.is-active,
+.shop-categories a.is-active,
+.product-filter-nav button.is-active,
+.product-filter-nav a.is-active,
+.south-shop-filters button[aria-pressed="true"],
+.shop-filters button[aria-pressed="true"],
+.shop-filter-nav button[aria-pressed="true"],
+.shop-category-nav button[aria-pressed="true"],
+.shop-categories button[aria-pressed="true"],
+.product-filter-nav button[aria-pressed="true"] {
+  color: var(--ink) !important;
+}
+
+/* Underline active filter */
+.south-shop-filters button::after,
+.south-shop-filters a::after,
+.shop-filters button::after,
+.shop-filters a::after,
+.shop-filter-nav button::after,
+.shop-filter-nav a::after,
+.shop-category-nav button::after,
+.shop-category-nav a::after,
+.shop-categories button::after,
+.shop-categories a::after,
+.product-filter-nav button::after,
+.product-filter-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease;
+}
+
+.south-shop-filters button.is-active::after,
+.south-shop-filters a.is-active::after,
+.shop-filters button.is-active::after,
+.shop-filters a.is-active::after,
+.shop-filter-nav button.is-active::after,
+.shop-filter-nav a.is-active::after,
+.shop-category-nav button.is-active::after,
+.shop-category-nav a.is-active::after,
+.shop-categories button.is-active::after,
+.shop-categories a.is-active::after,
+.product-filter-nav button.is-active::after,
+.product-filter-nav a.is-active::after,
+.south-shop-filters button[aria-pressed="true"]::after,
+.shop-filters button[aria-pressed="true"]::after,
+.shop-filter-nav button[aria-pressed="true"]::after,
+.shop-category-nav button[aria-pressed="true"]::after,
+.shop-categories button[aria-pressed="true"]::after,
+.product-filter-nav button[aria-pressed="true"]::after {
+  transform: scaleX(1);
+}
+
+/* Keep the global + nav above, but no longer overlapping filter */
+.south-global-nav,
+.south-global-nav-button {
+  z-index: 9002 !important;
+}
+
+/* Move shop meta away from filter */
+.south-shop-kicker,
+.shop-kicker,
+.shop-page-kicker,
+.shop-meta-left {
+  position: relative !important;
+  z-index: 2 !important;
+  margin-top: 0 !important;
+  padding-left: 0 !important;
+}
+
+/* Product count stays clean on right */
+.south-shop-count,
+.shop-count,
+.shop-piece-count {
+  position: fixed !important;
+  top: 5.55rem !important;
+  right: clamp(1.4rem, 2.4vw, 2rem) !important;
+  z-index: 20 !important;
+  font-size: 0.58rem !important;
+  line-height: 1 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.16em !important;
+  font-weight: 900 !important;
+  color: rgba(15, 16, 14, 0.42) !important;
+}
+
+/* Forest mode */
+:root[data-south-theme="forest"] .south-shop-filters button,
+:root[data-south-theme="forest"] .south-shop-filters a,
+:root[data-south-theme="forest"] .shop-filters button,
+:root[data-south-theme="forest"] .shop-filters a,
+:root[data-south-theme="forest"] .shop-filter-nav button,
+:root[data-south-theme="forest"] .shop-filter-nav a,
+:root[data-south-theme="forest"] .shop-category-nav button,
+:root[data-south-theme="forest"] .shop-category-nav a,
+:root[data-south-theme="forest"] .shop-categories button,
+:root[data-south-theme="forest"] .shop-categories a,
+:root[data-south-theme="forest"] .product-filter-nav button,
+:root[data-south-theme="forest"] .product-filter-nav a {
+  color: rgba(214, 202, 188, 0.36) !important;
+}
+
+:root[data-south-theme="forest"] .south-shop-filters button.is-active,
+:root[data-south-theme="forest"] .south-shop-filters a.is-active,
+:root[data-south-theme="forest"] .shop-filters button.is-active,
+:root[data-south-theme="forest"] .shop-filters a.is-active,
+:root[data-south-theme="forest"] .shop-filter-nav button.is-active,
+:root[data-south-theme="forest"] .shop-filter-nav a.is-active,
+:root[data-south-theme="forest"] .shop-category-nav button.is-active,
+:root[data-south-theme="forest"] .shop-category-nav a.is-active,
+:root[data-south-theme="forest"] .shop-categories button.is-active,
+:root[data-south-theme="forest"] .shop-categories a.is-active,
+:root[data-south-theme="forest"] .product-filter-nav button.is-active,
+:root[data-south-theme="forest"] .product-filter-nav a.is-active,
+:root[data-south-theme="forest"]
+  .south-shop-filters
+  button[aria-pressed="true"],
+:root[data-south-theme="forest"] .shop-filters button[aria-pressed="true"],
+:root[data-south-theme="forest"] .shop-filter-nav button[aria-pressed="true"],
+:root[data-south-theme="forest"] .shop-category-nav button[aria-pressed="true"],
+:root[data-south-theme="forest"] .shop-categories button[aria-pressed="true"],
+:root[data-south-theme="forest"]
+  .product-filter-nav
+  button[aria-pressed="true"] {
+  color: var(--sand) !important;
+}
+
+:root[data-south-theme="forest"] .south-shop-count,
+:root[data-south-theme="forest"] .shop-count,
+:root[data-south-theme="forest"] .shop-piece-count {
+  color: rgba(214, 202, 188, 0.42) !important;
+}
+
+/* Mobile shop filter becomes horizontal swipe row below the + */
+@media (max-width: 760px) {
+  .south-shop-page,
+  .shop-page,
+  .shop-document {
+    padding-top: calc(env(safe-area-inset-top) + 7.5rem) !important;
+  }
+
+  .south-shop-filters,
+  .shop-filters,
+  .shop-filter-nav,
+  .shop-category-nav,
+  .shop-categories,
+  .product-filter-nav {
+    position: fixed !important;
+    top: calc(env(safe-area-inset-top) + 4.6rem) !important;
+    left: 0 !important;
+    right: 0 !important;
+    z-index: 5000 !important;
+    width: 100vw !important;
+    max-width: none !important;
+    transform: none !important;
+    justify-content: flex-start !important;
+    gap: 1.45rem !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    padding: 0 1.25rem 0.65rem 4.8rem !important;
+    scrollbar-width: none !important;
+    -webkit-overflow-scrolling: touch !important;
+  }
+
+  .south-shop-filters::-webkit-scrollbar,
+  .shop-filters::-webkit-scrollbar,
+  .shop-filter-nav::-webkit-scrollbar,
+  .shop-category-nav::-webkit-scrollbar,
+  .shop-categories::-webkit-scrollbar,
+  .product-filter-nav::-webkit-scrollbar {
+    display: none !important;
+  }
+
+  .south-shop-filters button,
+  .south-shop-filters a,
+  .shop-filters button,
+  .shop-filters a,
+  .shop-filter-nav button,
+  .shop-filter-nav a,
+  .shop-category-nav button,
+  .shop-category-nav a,
+  .shop-categories button,
+  .shop-categories a,
+  .product-filter-nav button,
+  .product-filter-nav a {
+    flex: 0 0 auto !important;
+    font-size: 0.72rem !important;
+    letter-spacing: 0.15em !important;
+  }
+
+  .south-shop-count,
+  .shop-count,
+  .shop-piece-count {
+    position: static !important;
+    margin-left: 1.25rem !important;
+    margin-top: 0.5rem !important;
+  }
+}
+
+/* =========================================================
+   SOUTH SIDE — SHOP FILTER / SORTING STYLING
+   Green tone + complex hover effect
+   ========================================================= */
+
+:root {
+  --south-green: #87946f;
+  --south-green-strong: #72805c;
+  --south-green-soft: rgba(135, 148, 111, 0.14);
+  --south-green-line: rgba(135, 148, 111, 0.58);
+}
+
+/* Filter wrapper */
+.south-shop-filters,
+.shop-filters,
+.shop-filter-nav,
+.shop-category-nav,
+.shop-categories,
+.product-filter-nav {
+  position: fixed !important;
+  top: 1.45rem !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  z-index: 5200 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: clamp(1.2rem, 2vw, 2.8rem) !important;
+  width: auto !important;
+  max-width: calc(100vw - 11rem) !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+/* Individual sorting items */
+.south-shop-filters button,
+.south-shop-filters a,
+.shop-filters button,
+.shop-filters a,
+.shop-filter-nav button,
+.shop-filter-nav a,
+.shop-category-nav button,
+.shop-category-nav a,
+.shop-categories button,
+.shop-categories a,
+.product-filter-nav button,
+.product-filter-nav a {
+  position: relative !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0.3rem 0.1rem 0.5rem !important;
+  margin: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  color: rgba(135, 148, 111, 0.52) !important;
+  font-size: 0.67rem !important;
+  line-height: 1 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.16em !important;
+  font-weight: 900 !important;
+  white-space: nowrap !important;
+  cursor: pointer !important;
+  transition:
+    color 0.28s ease,
+    transform 0.28s ease,
+    letter-spacing 0.28s ease,
+    opacity 0.28s ease !important;
+}
+
+/* subtle glow background */
+.south-shop-filters button::before,
+.south-shop-filters a::before,
+.shop-filters button::before,
+.shop-filters a::before,
+.shop-filter-nav button::before,
+.shop-filter-nav a::before,
+.shop-category-nav button::before,
+.shop-category-nav a::before,
+.shop-categories button::before,
+.shop-categories a::before,
+.product-filter-nav button::before,
+.product-filter-nav a::before {
+  content: "";
+  position: absolute;
+  left: -0.45rem;
+  right: -0.45rem;
+  top: 50%;
+  height: 1.55rem;
+  transform: translateY(-50%) scaleX(0.72);
+  border-radius: 999px;
+  background: radial-gradient(
+    circle at center,
+    var(--south-green-soft) 0%,
+    transparent 72%
+  );
+  opacity: 0;
+  transition:
+    opacity 0.28s ease,
+    transform 0.28s ease;
+  pointer-events: none;
+}
+
+/* underline */
+.south-shop-filters button::after,
+.south-shop-filters a::after,
+.shop-filters button::after,
+.shop-filters a::after,
+.shop-filter-nav button::after,
+.shop-filter-nav a::after,
+.shop-category-nav button::after,
+.shop-category-nav a::after,
+.shop-categories button::after,
+.shop-categories a::after,
+.product-filter-nav button::after,
+.product-filter-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0.06rem;
+  width: 100%;
+  height: 1px;
+  background: var(--south-green-line);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.28s ease;
+  pointer-events: none;
+}
+
+/* hover effect */
+@media (hover: hover) {
+  .south-shop-filters button:hover,
+  .south-shop-filters a:hover,
+  .shop-filters button:hover,
+  .shop-filters a:hover,
+  .shop-filter-nav button:hover,
+  .shop-filter-nav a:hover,
+  .shop-category-nav button:hover,
+  .shop-category-nav a:hover,
+  .shop-categories button:hover,
+  .shop-categories a:hover,
+  .product-filter-nav button:hover,
+  .product-filter-nav a:hover {
+    color: var(--south-green-strong) !important;
+    transform: translateY(-2px) !important;
+    letter-spacing: 0.2em !important;
+  }
+
+  .south-shop-filters button:hover::before,
+  .south-shop-filters a:hover::before,
+  .shop-filters button:hover::before,
+  .shop-filters a:hover::before,
+  .shop-filter-nav button:hover::before,
+  .shop-filter-nav a:hover::before,
+  .shop-category-nav button:hover::before,
+  .shop-category-nav a:hover::before,
+  .shop-categories button:hover::before,
+  .shop-categories a:hover::before,
+  .product-filter-nav button:hover::before,
+  .product-filter-nav a:hover::before {
+    opacity: 1;
+    transform: translateY(-50%) scaleX(1);
+  }
+
+  .south-shop-filters button:hover::after,
+  .south-shop-filters a:hover::after,
+  .shop-filters button:hover::after,
+  .shop-filters a:hover::after,
+  .shop-filter-nav button:hover::after,
+  .shop-filter-nav a:hover::after,
+  .shop-category-nav button:hover::after,
+  .shop-category-nav a:hover::after,
+  .shop-categories button:hover::after,
+  .shop-categories a:hover::after,
+  .product-filter-nav button:hover::after,
+  .product-filter-nav a:hover::after {
+    transform: scaleX(1);
+  }
+}
+
+/* active state */
+.south-shop-filters button.is-active,
+.south-shop-filters a.is-active,
+.shop-filters button.is-active,
+.shop-filters a.is-active,
+.shop-filter-nav button.is-active,
+.shop-filter-nav a.is-active,
+.shop-category-nav button.is-active,
+.shop-category-nav a.is-active,
+.shop-categories button.is-active,
+.shop-categories a.is-active,
+.product-filter-nav button.is-active,
+.product-filter-nav a.is-active,
+.south-shop-filters button[aria-pressed="true"],
+.shop-filters button[aria-pressed="true"],
+.shop-filter-nav button[aria-pressed="true"],
+.shop-category-nav button[aria-pressed="true"],
+.shop-categories button[aria-pressed="true"],
+.product-filter-nav button[aria-pressed="true"] {
+  color: var(--south-green-strong) !important;
+  transform: translateY(-1px) !important;
+  letter-spacing: 0.19em !important;
+}
+
+.south-shop-filters button.is-active::before,
+.south-shop-filters a.is-active::before,
+.shop-filters button.is-active::before,
+.shop-filters a.is-active::before,
+.shop-filter-nav button.is-active::before,
+.shop-filter-nav a.is-active::before,
+.shop-category-nav button.is-active::before,
+.shop-category-nav a.is-active::before,
+.shop-categories button.is-active::before,
+.shop-categories a.is-active::before,
+.product-filter-nav button.is-active::before,
+.product-filter-nav a.is-active::before,
+.south-shop-filters button[aria-pressed="true"]::before,
+.shop-filters button[aria-pressed="true"]::before,
+.shop-filter-nav button[aria-pressed="true"]::before,
+.shop-category-nav button[aria-pressed="true"]::before,
+.shop-categories button[aria-pressed="true"]::before,
+.product-filter-nav button[aria-pressed="true"]::before {
+  opacity: 0.9;
+  transform: translateY(-50%) scaleX(1);
+}
+
+.south-shop-filters button.is-active::after,
+.south-shop-filters a.is-active::after,
+.shop-filters button.is-active::after,
+.shop-filters a.is-active::after,
+.shop-filter-nav button.is-active::after,
+.shop-filter-nav a.is-active::after,
+.shop-category-nav button.is-active::after,
+.shop-category-nav a.is-active::after,
+.shop-categories button.is-active::after,
+.shop-categories a.is-active::after,
+.product-filter-nav button.is-active::after,
+.product-filter-nav a.is-active::after,
+.south-shop-filters button[aria-pressed="true"]::after,
+.shop-filters button[aria-pressed="true"]::after,
+.shop-filter-nav button[aria-pressed="true"]::after,
+.shop-category-nav button[aria-pressed="true"]::after,
+.shop-categories button[aria-pressed="true"]::after,
+.product-filter-nav button[aria-pressed="true"]::after {
+  transform: scaleX(1);
+  background: var(--south-green-strong);
+}
+
+/* mobile */
+@media (max-width: 760px) {
+  .south-shop-filters,
+  .shop-filters,
+  .shop-filter-nav,
+  .shop-category-nav,
+  .shop-categories,
+  .product-filter-nav {
+    top: calc(env(safe-area-inset-top) + 4.35rem) !important;
+    left: 0 !important;
+    right: 0 !important;
+    transform: none !important;
+    justify-content: flex-start !important;
+    width: 100vw !important;
+    max-width: none !important;
+    gap: 1.15rem !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    padding: 0 1.2rem 0.8rem 4.6rem !important;
+    scrollbar-width: none !important;
+    -webkit-overflow-scrolling: touch !important;
+  }
+
+  .south-shop-filters::-webkit-scrollbar,
+  .shop-filters::-webkit-scrollbar,
+  .shop-filter-nav::-webkit-scrollbar,
+  .shop-category-nav::-webkit-scrollbar,
+  .shop-categories::-webkit-scrollbar,
+  .product-filter-nav::-webkit-scrollbar {
+    display: none !important;
+  }
+
+  .south-shop-filters button,
+  .south-shop-filters a,
+  .shop-filters button,
+  .shop-filters a,
+  .shop-filter-nav button,
+  .shop-filter-nav a,
+  .shop-category-nav button,
+  .shop-category-nav a,
+  .shop-categories button,
+  .shop-categories a,
+  .product-filter-nav button,
+  .product-filter-nav a {
+    flex: 0 0 auto !important;
+    font-size: 0.7rem !important;
+  }
+}
+
+/* =========================================
+   HERO IMAGE TOGGLE
+   ========================================= */
+
+.hero-stage {
+  position: relative;
+  min-height: clamp(460px, 72vh, 780px);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.hero-image-shell {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(42vw, 420px);
+  z-index: 2;
+}
+
+.hero-image {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  user-select: none;
+  pointer-events: none;
+}
+
+.hero-toggle-dock {
+  position: absolute;
+  left: 2rem;
+  bottom: 2rem;
+  z-index: 5;
+  width: min(18rem, 100%);
+  display: grid;
+  gap: 0.65rem;
+}
+
+.hero-toggle-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.58rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(20, 20, 20, 0.5);
+}
+
+.hero-toggle-group {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.hero-toggle-button {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.25rem 1fr;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.8rem 0.95rem;
+  border: 1px solid rgba(20, 20, 20, 0.08);
+  background: rgba(255, 255, 255, 0.34);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    background 0.25s ease;
+}
+
+.hero-toggle-button::before {
+  content: "";
+  position: absolute;
+  left: 0.65rem;
+  top: 50%;
+  width: 0.2rem;
+  height: 60%;
+  transform: translateY(-50%) scaleY(0);
+  transform-origin: center;
+  background: #7a8b69;
+  transition: transform 0.25s ease;
+}
+
+.hero-toggle-button:hover {
+  transform: translateX(6px);
+  border-color: rgba(122, 139, 105, 0.42);
+  background: rgba(255, 255, 255, 0.56);
+}
+
+.hero-toggle-button.is-active {
+  border-color: rgba(122, 139, 105, 0.55);
+  background: rgba(122, 139, 105, 0.09);
+}
+
+.hero-toggle-button.is-active::before {
+  transform: translateY(-50%) scaleY(1);
+}
+
+.hero-toggle-index {
+  font-size: 0.58rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(20, 20, 20, 0.45);
+}
+
+.hero-toggle-label {
+  font-size: 0.84rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #111111;
+}
+
+.hero-toggle-note {
+  margin: 0;
+  font-size: 0.58rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #7a8b69;
+}
+
+/* Optional tighter placement of the red target */
+.hero-accent-mark {
+  position: absolute;
+  right: 11%;
+  top: 44%;
+  width: 54px;
+  height: 54px;
+  z-index: 4;
+  opacity: 0.92;
+  pointer-events: none;
+}
+
+.hero-accent-line,
+.hero-accent-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.hero-accent-line-h {
+  width: 100%;
+  height: 2px;
+  background: #a32018;
+}
+
+.hero-accent-line-v {
+  width: 2px;
+  height: 100%;
+  background: #a32018;
+}
+
+.hero-accent-ring-outer {
+  width: 26px;
+  height: 26px;
+  border: 2px solid #a32018;
+  border-radius: 999px;
+}
+
+.hero-accent-ring-inner {
+  width: 10px;
+  height: 10px;
+  border: 2px solid #a32018;
+  border-radius: 999px;
+}
+
+/* Desktop */
+@media (min-width: 900px) {
+  .hero-image-shell {
+    width: min(36vw, 430px);
+  }
+}
+
+/* Mobile */
+@media (max-width: 899px) {
+  .hero-stage {
+    min-height: 520px;
+    align-items: start;
+    padding-top: 1rem;
+  }
+
+  .hero-image-shell {
+    width: min(74vw, 320px);
+  }
+
+  .hero-toggle-dock {
+    left: 0;
+    right: 0;
+    bottom: 0.5rem;
+    width: 100%;
+    max-width: none;
+    padding: 0 0.5rem;
+  }
+
+  .hero-toggle-button {
+    padding: 0.75rem 0.85rem;
+  }
+
+  .hero-accent-mark {
+    right: 7%;
+    top: 38%;
+    width: 42px;
+    height: 42px;
+  }
+}
+
+/* =========================================
+   FOREST MODE — PREMIUM SUBTLE WARM LIGHT
+   removes hard spotlight beam / gimmick feel
+   ========================================= */
+
+/* Remove previous strong beam / lamp / cone effects */
+.forest-scene,
+.forest-vignette,
+.forest-noise,
+.forest-lamp-pole,
+.forest-lamp-arm,
+.forest-lamp-head,
+.forest-lamp-glow,
+.forest-lamp-beam,
+.forest-light-pool,
+.forest-haze {
+  display: none !important;
+}
+
+/* Keep the forest stage quiet and clean */
+.hero-stage.is-forest {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: transparent !important;
+}
+
+/* Remove the sharp top spotlight cone */
+.hero-stage.is-forest::after {
+  display: none !important;
+  content: none !important;
+}
+
+/* Soft warm atmosphere around the model, not a visible spotlight */
+.hero-stage.is-forest::before {
+  content: "";
+  position: absolute;
+  left: 51%;
+  top: 52%;
+  width: min(42vw, 560px);
+  height: min(58vh, 520px);
+  transform: translate(-50%, -50%);
+  background: radial-gradient(
+    ellipse at center,
+    rgba(216, 179, 107, 0.12) 0%,
+    rgba(163, 139, 86, 0.065) 32%,
+    rgba(108, 126, 89, 0.032) 55%,
+    transparent 78%
+  );
+  filter: blur(34px);
+  opacity: 0.78;
+  mix-blend-mode: screen;
+  pointer-events: none;
+  z-index: 0;
+  animation: forestSoftGlow 8s ease-in-out infinite;
+}
+
+/* Keep the object/model as the main light target */
+.hero-stage.is-forest .hero-image-shell {
+  position: relative;
+  z-index: 3;
+}
+
+/* Very soft halo behind the garment */
+.hero-stage.is-forest .hero-image-shell::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 51%;
+  width: 112%;
+  height: 82%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(
+    ellipse at center,
+    rgba(221, 188, 120, 0.1) 0%,
+    rgba(151, 133, 86, 0.045) 44%,
+    transparent 76%
+  );
+  filter: blur(26px);
+  opacity: 0.9;
+  mix-blend-mode: screen;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Soft floor warmth, barely visible */
+.hero-stage.is-forest .hero-image-shell::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 6%;
+  width: 48%;
+  height: 26px;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(207, 171, 96, 0.13) 0%,
+    rgba(129, 112, 75, 0.05) 52%,
+    transparent 82%
+  );
+  filter: blur(14px);
+  opacity: 0.65;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* More natural garment lighting */
+.hero-stage.is-forest .hero-image {
+  position: relative;
+  z-index: 3;
+  filter: brightness(0.93) contrast(1.06) saturate(0.88)
+    drop-shadow(0 22px 34px rgba(0, 0, 0, 0.36));
+}
+
+/* Keep the red marker subtle in dark mode */
+.hero-stage.is-forest .hero-accent-mark {
+  opacity: 0.45;
+  mix-blend-mode: screen;
+}
+
+/* Toggle should not look like a bright UI box */
+:root[data-south-theme="forest"] .hero-toggle-button {
+  background: rgba(214, 202, 188, 0.035) !important;
+  border-color: rgba(214, 202, 188, 0.11) !important;
+  color: rgba(214, 202, 188, 0.45) !important;
+  box-shadow: none !important;
+}
+
+:root[data-south-theme="forest"] .hero-toggle-button:hover {
+  background: rgba(214, 202, 188, 0.06) !important;
+  border-color: rgba(156, 171, 130, 0.28) !important;
+}
+
+:root[data-south-theme="forest"] .hero-toggle-button.is-active {
+  background: rgba(156, 171, 130, 0.07) !important;
+  border-color: rgba(156, 171, 130, 0.35) !important;
+  color: rgba(232, 222, 207, 0.78) !important;
+}
+
+:root[data-south-theme="forest"] .hero-toggle-label {
+  color: rgba(232, 222, 207, 0.72) !important;
+}
+
+:root[data-south-theme="forest"] .hero-toggle-index,
+:root[data-south-theme="forest"] .hero-toggle-topline {
+  color: rgba(214, 202, 188, 0.38) !important;
+}
+
+:root[data-south-theme="forest"] .hero-toggle-note {
+  color: rgba(156, 171, 130, 0.58) !important;
+}
+
+/* Slow breathing, almost invisible */
+@keyframes forestSoftGlow {
+  0%,
+  100% {
+    opacity: 0.58;
+    transform: translate(-50%, -50%) scale(0.98);
+  }
+
+  50% {
+    opacity: 0.82;
+    transform: translate(-50%, -50%) scale(1.03);
+  }
+}
+
+/* Mobile tuning */
+@media (max-width: 768px) {
+  .hero-stage.is-forest::before {
+    width: 76vw;
+    height: 44vh;
+    top: 43%;
+    opacity: 0.7;
+  }
+
+  .hero-stage.is-forest .hero-image-shell::before {
+    width: 106%;
+    height: 76%;
+  }
+
+  .hero-stage.is-forest .hero-image-shell::after {
+    width: 44%;
+    height: 22px;
+    bottom: 7%;
+  }
+}
+
+/* =========================================
+   HERO IMAGE — PREMIUM 2.5D / OBJECT MOTION
+   subtle depth, light tracking, realistic movement
+   ========================================= */
+
+.hero-stage {
+  --hero-light-x: 50%;
+  --hero-light-y: 50%;
+  --hero-shadow-x: 0px;
+  --hero-shadow-y: 0px;
+  perspective: 1200px;
+  transform-style: preserve-3d;
+}
+
+.hero-image-shell {
+  position: relative;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* subtle depth layer behind model in sand mode */
+.hero-stage:not(.is-forest) .hero-image-shell::before {
+  content: "";
+  position: absolute;
+  left: var(--hero-light-x);
+  top: var(--hero-light-y);
+  width: 105%;
+  height: 82%;
+  transform: translate(-50%, -50%);
+  border-radius: 999px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(122, 139, 105, 0.08) 0%,
+    rgba(122, 139, 105, 0.04) 38%,
+    transparent 72%
+  );
+  filter: blur(26px);
+  opacity: 0.8;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* realistic floor/object shadow */
+.hero-image-shell::after {
+  content: "";
+  position: absolute;
+  left: calc(50% + var(--hero-shadow-x));
+  bottom: calc(3% + var(--hero-shadow-y));
+  width: 48%;
+  height: 30px;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0, 0, 0, 0.18) 0%,
+    rgba(0, 0, 0, 0.075) 48%,
+    transparent 78%
+  );
+  filter: blur(13px);
+  opacity: 0.72;
+  pointer-events: none;
+  z-index: -1;
+  transition:
+    left 0.4s ease,
+    bottom 0.4s ease;
+}
+
+.hero-image {
+  transform: translateZ(38px);
+  backface-visibility: hidden;
+  will-change: transform, filter;
+  filter: contrast(1.035) saturate(0.96)
+    drop-shadow(0 18px 28px rgba(0, 0, 0, 0.16));
+}
+
+/* forest version: warmer, darker, more cinematic */
+.hero-stage.is-forest .hero-image-shell::before {
+  content: "";
+  position: absolute;
+  left: var(--hero-light-x);
+  top: var(--hero-light-y);
+  width: 112%;
+  height: 84%;
+  transform: translate(-50%, -50%);
+  border-radius: 999px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(222, 188, 116, 0.105) 0%,
+    rgba(156, 139, 90, 0.05) 42%,
+    transparent 76%
+  );
+  filter: blur(28px);
+  opacity: 0.85;
+  mix-blend-mode: screen;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.hero-stage.is-forest .hero-image-shell::after {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(218, 181, 103, 0.12) 0%,
+    rgba(0, 0, 0, 0.16) 52%,
+    transparent 80%
+  );
+  opacity: 0.8;
+}
+
+.hero-stage.is-forest .hero-image {
+  filter: brightness(0.94) contrast(1.075) saturate(0.9)
+    drop-shadow(0 22px 34px rgba(0, 0, 0, 0.38))
+    drop-shadow(0 0 18px rgba(216, 181, 103, 0.055));
+}
+
+/* make the motion feel expensive, not jumpy */
+.hero-image-shell,
+.hero-image,
+.hero-accent-mark,
+.hero-toggle-dock {
+  backface-visibility: hidden;
+}
+
+/* reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .hero-image-shell,
+  .hero-image,
+  .hero-accent-mark,
+  .hero-toggle-dock {
+    transform: none !important;
+    animation: none !important;
+  }
+}
+
+/* mobile: keep it clean */
+@media (max-width: 768px) {
+  .hero-image {
+    transform: none;
+  }
+
+  .hero-image-shell::after {
+    width: 42%;
+    height: 22px;
+    bottom: 6%;
+  }
+
+  .hero-stage.is-forest .hero-image-shell::before {
+    width: 104%;
+    height: 76%;
+  }
+}
+
+/* =========================================================
+   HOW WE MOVE — CLEAN FIX / PREMIUM METHOD SECTION OVERRIDE
+   fixes overlapping right-side text and tight spacing
+   ========================================================= */
+
+.method-editorial {
+  min-height: 100svh;
+  padding: clamp(5rem, 7vw, 7.5rem) clamp(2rem, 3vw, 3.5rem)
+    clamp(4rem, 6vw, 6rem);
+}
+
+.method-editorial-grid {
+  display: grid !important;
+  grid-template-columns:
+    minmax(22rem, 0.88fr)
+    minmax(26rem, 1.05fr)
+    minmax(24rem, 0.82fr) !important;
+  align-items: center !important;
+  gap: clamp(3rem, 5vw, 6.5rem) !important;
+}
+
+/* LEFT COPY */
+.method-copy-main {
+  max-width: 36rem;
+  align-self: center;
+}
+
+.method-kicker {
+  margin: 0 0 1rem;
+  font-size: 0.72rem;
+  line-height: 1;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(16, 16, 16, 0.48);
+}
+
+.method-heading {
+  margin: 0 0 2rem !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0 !important;
+  font-size: clamp(5.2rem, 9vw, 8.2rem) !important;
+  line-height: 0.82 !important;
+  letter-spacing: -0.085em !important;
+  text-transform: uppercase;
+}
+
+.method-heading-line {
+  display: block;
+  overflow: hidden;
+}
+
+.method-heading-line > span {
+  display: block;
+}
+
+.method-body {
+  max-width: 34rem;
+}
+
+.method-body p {
+  margin: 0 0 1.35rem !important;
+  font-size: clamp(0.95rem, 1vw, 1.05rem) !important;
+  line-height: 1.72 !important;
+  letter-spacing: -0.015em;
+  color: rgba(16, 16, 16, 0.62) !important;
+}
+
+.method-meta {
+  display: flex !important;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem 2.4rem;
+  margin-top: 2.2rem !important;
+}
+
+.method-meta span {
+  font-size: 0.68rem !important;
+  line-height: 1;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(16, 16, 16, 0.38) !important;
+}
+
+/* CENTER VISUAL */
+.method-visual-column {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+}
+
+.method-stage {
+  position: relative !important;
+  width: min(100%, 35rem) !important;
+  min-height: clamp(38rem, 58vw, 48rem) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  isolation: isolate;
+  perspective: 1200px;
+  transform-style: preserve-3d;
+}
+
+.method-stage-grid {
+  opacity: 0.28 !important;
+}
+
+.method-image-wrap {
+  position: relative !important;
+  width: min(100%, 17.5rem) !important;
+  aspect-ratio: 0.56 / 1 !important;
+  z-index: 3 !important;
+  transform-style: preserve-3d;
+}
+
+.method-image {
+  object-fit: contain !important;
+  filter: drop-shadow(0 30px 34px rgba(0, 0, 0, 0.13));
+}
+
+/* floating labels cleaner */
+.method-orbit {
+  position: absolute !important;
+  z-index: 4 !important;
+  pointer-events: none !important;
+}
+
+.method-orbit span {
+  display: inline-flex !important;
+  align-items: center !important;
+  white-space: nowrap !important;
+  padding: 0.42rem 0.66rem !important;
+  border: 1px solid rgba(16, 16, 16, 0.08) !important;
+  background: rgba(250, 248, 242, 0.72) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  font-size: 0.58rem !important;
+  line-height: 1 !important;
+  letter-spacing: 0.18em !important;
+  text-transform: uppercase !important;
+  color: rgba(16, 16, 16, 0.46) !important;
+}
+
+.method-orbit-one {
+  top: 19% !important;
+  right: 6% !important;
+}
+
+.method-orbit-two {
+  top: 47% !important;
+  left: 0% !important;
+}
+
+.method-orbit-three {
+  bottom: 18% !important;
+  right: 4% !important;
+}
+
+.method-orbit-four {
+  bottom: 30% !important;
+  left: 10% !important;
+}
+
+/* RIGHT PRINCIPLES — FIX OVERLAP */
+.method-rules-editorial {
+  align-self: center !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0 !important;
+  padding-top: 0 !important;
+  width: 100% !important;
+  max-width: 30rem !important;
+  margin-left: auto !important;
+}
+
+.method-rules-editorial .method-principle {
+  display: grid !important;
+  grid-template-columns: 2.8rem minmax(0, 1fr) !important;
+  gap: 1.35rem !important;
+  align-items: start !important;
+  width: 100% !important;
+  padding: 1.35rem 0 !important;
+  border-top: 1px solid rgba(16, 16, 16, 0.075) !important;
+  transform: none !important;
+}
+
+.method-rules-editorial .method-principle:last-child {
+  border-bottom: 1px solid rgba(16, 16, 16, 0.075) !important;
+}
+
+.method-rules-editorial .method-principle:hover {
+  padding-left: 0 !important;
+  transform: translateX(0.35rem) !important;
+  border-color: rgba(16, 16, 16, 0.18) !important;
+}
+
+.method-principle-index {
+  display: block !important;
+  font-size: 0.66rem !important;
+  line-height: 1 !important;
+  letter-spacing: 0.16em !important;
+  color: rgba(16, 16, 16, 0.32) !important;
+}
+
+.method-principle-copy {
+  display: block !important;
+  min-width: 0 !important;
+  width: 100% !important;
+}
+
+.method-principle-copy h3 {
+  display: block !important;
+  margin: 0 0 0.55rem !important;
+  max-width: 18rem !important;
+  font-size: clamp(0.92rem, 0.95vw, 1.05rem) !important;
+  line-height: 1.13 !important;
+  letter-spacing: 0.075em !important;
+  text-transform: uppercase !important;
+  color: #111 !important;
+}
+
+.method-principle-copy p {
+  display: block !important;
+  margin: 0 !important;
+  max-width: 20rem !important;
+  font-size: 0.78rem !important;
+  line-height: 1.55 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  font-weight: 800 !important;
+  color: rgba(16, 16, 16, 0.42) !important;
+}
+
+/* Dark / forest mode */
+:root[data-south-theme="forest"] .method-kicker,
+:root[data-south-theme="forest"] .method-meta span,
+:root[data-south-theme="forest"] .method-orbit span,
+:root[data-south-theme="forest"] .method-principle-index {
+  color: rgba(232, 222, 207, 0.42) !important;
+}
+
+:root[data-south-theme="forest"] .method-body p,
+:root[data-south-theme="forest"] .method-principle-copy p {
+  color: rgba(232, 222, 207, 0.48) !important;
+}
+
+:root[data-south-theme="forest"] .method-principle-copy h3 {
+  color: rgba(232, 222, 207, 0.88) !important;
+}
+
+:root[data-south-theme="forest"] .method-rules-editorial .method-principle,
+:root[data-south-theme="forest"]
+  .method-rules-editorial
+  .method-principle:last-child {
+  border-color: rgba(232, 222, 207, 0.085) !important;
+}
+
+:root[data-south-theme="forest"] .method-orbit span {
+  border-color: rgba(232, 222, 207, 0.08) !important;
+  background: rgba(232, 222, 207, 0.035) !important;
+}
+
+/* Tablet */
+@media (max-width: 1280px) {
+  .method-editorial-grid {
+    grid-template-columns: 1fr !important;
+    gap: 3rem !important;
+  }
+
+  .method-copy-main,
+  .method-rules-editorial {
+    max-width: 46rem !important;
+    margin-inline: auto !important;
+  }
+
+  .method-stage {
+    min-height: 36rem !important;
+  }
+
+  .method-rules-editorial {
+    margin-left: auto !important;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .method-editorial {
+    padding: 5rem 1.25rem 4rem;
+  }
+
+  .method-heading {
+    font-size: clamp(4rem, 20vw, 5.6rem) !important;
+    line-height: 0.86 !important;
+  }
+
+  .method-body p {
+    font-size: 0.95rem !important;
+    line-height: 1.62 !important;
+  }
+
+  .method-stage {
+    min-height: 32rem !important;
+  }
+
+  .method-image-wrap {
+    width: min(100%, 13.5rem) !important;
+  }
+
+  .method-orbit span {
+    font-size: 0.5rem !important;
+    letter-spacing: 0.14em !important;
+    padding: 0.34rem 0.48rem !important;
+  }
+
+  .method-rules-editorial .method-principle {
+    grid-template-columns: 2.2rem minmax(0, 1fr) !important;
+    gap: 1rem !important;
+    padding: 1.15rem 0 !important;
+  }
+
+  .method-principle-copy h3 {
+    max-width: 100% !important;
+  }
+
+  .method-principle-copy p {
+    max-width: 100% !important;
+    font-size: 0.72rem !important;
+  }
+}
+
+/* =========================================
+   ABOUT / STUDIO VIDEO — SMALLER VIEWPORT FIT
+   keeps video frameless and contained
+   ========================================= */
+
+.about-section {
+  min-height: 100svh;
+  padding: clamp(4.5rem, 6vw, 6rem) clamp(2rem, 3vw, 3.5rem)
+    clamp(3rem, 4vw, 4rem);
+  overflow: hidden;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  column-gap: clamp(3rem, 8vw, 10rem);
+  row-gap: clamp(2rem, 4vw, 3.5rem);
+  align-items: start;
+  min-height: calc(100svh - 10rem);
+}
+
+.about-grid h2 {
+  grid-column: 1;
+  grid-row: 1;
+  margin: 0;
+}
+
+.about-copy {
+  grid-column: 2;
+  grid-row: 1;
+  max-width: 38rem;
+  justify-self: start;
+}
+
+.studio-video-wrap {
+  grid-column: 1;
+  grid-row: 2;
+  align-self: start;
+  justify-self: start;
+
+  width: min(100%, 34rem);
+  height: clamp(18rem, 42vh, 27rem);
+  aspect-ratio: auto;
+
+  margin-top: clamp(0.5rem, 1.5vw, 1.25rem);
+  overflow: hidden;
+  background: transparent;
+  isolation: isolate;
+}
+
+.studio-video {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+  transform: scale(1.01);
+}
+
+.studio-video-meta {
+  bottom: -1.75rem;
+}
+
+/* Keep the right side clean and open */
+.about-section .studio-video-wrap + * {
+  max-width: 100%;
+}
+
+/* Tablet */
+@media (max-width: 1100px) {
+  .about-section {
+    min-height: auto;
+    padding-top: 5rem;
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    min-height: auto;
+    row-gap: 2rem;
+  }
+
+  .about-grid h2,
+  .about-copy,
+  .studio-video-wrap {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .studio-video-wrap {
+    width: min(100%, 36rem);
+    height: clamp(18rem, 48vh, 28rem);
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .about-section {
+    padding: 4.5rem 1.25rem 4rem;
+  }
+
+  .about-grid {
+    row-gap: 1.75rem;
+  }
+
+  .studio-video-wrap {
+    width: 100%;
+    height: clamp(16rem, 46vh, 24rem);
+    margin-top: 0.5rem;
+  }
+
+  .studio-video-meta {
+    position: relative;
+    bottom: auto;
+    margin-top: 0.85rem;
+  }
+}
+
+/* =========================================================
+   GLOBAL BRAND MARK — ALWAYS VISIBLE TOP CENTER
+   fixes missing SOUTH SIDE name on landing page
+   ========================================================= */
+
+.ss-nav {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  height: 5.25rem !important;
+  z-index: 900 !important;
+  pointer-events: none !important;
+}
+
+.cross-nav-button {
+  pointer-events: auto !important;
+}
+
+.ss-brand-mark {
+  position: fixed !important;
+  top: clamp(1.1rem, 1.8vw, 1.75rem) !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  z-index: 950 !important;
+
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  color: #111 !important;
+  font-size: clamp(1.1rem, 1.7vw, 1.65rem) !important;
+  font-weight: 950 !important;
+  line-height: 0.9 !important;
+  letter-spacing: -0.06em !important;
+  text-transform: uppercase !important;
+  text-decoration: none !important;
+
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  mix-blend-mode: normal !important;
+}
+
+.ss-brand-mark::before,
+.ss-brand-mark::after {
+  display: none !important;
+  content: none !important;
+}
+
+.ss-brand-mark:hover {
+  color: #111 !important;
+  transform: translateX(-50%) translateY(-1px) !important;
+}
+
+/* Forest mode */
+:root[data-south-theme="forest"] .ss-brand-mark {
+  color: rgba(232, 222, 207, 0.92) !important;
+}
+
+/* When menu is open */
+.ss-nav.is-menu-open .ss-brand-mark {
+  color: #111 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .ss-nav {
+    height: 4.5rem !important;
+  }
+
+  .ss-brand-mark {
+    top: 1.25rem !important;
+    font-size: 1.15rem !important;
+  }
+}
+
+/* =========================================================
+   SOUTH SIDE BRAND — FIXED TOP CENTER
+   bypasses old .ss-brand-mark conflicts
+   ========================================================= */
+
+.south-fixed-brand {
+  position: fixed !important;
+  top: clamp(1.15rem, 1.7vw, 1.55rem) !important;
+  left: 50% !important;
+  z-index: 99999 !important;
+
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  transform: translateX(-50%) !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+
+  color: #111 !important;
+  font-size: clamp(1.1rem, 1.55vw, 1.55rem) !important;
+  font-weight: 950 !important;
+  line-height: 0.9 !important;
+  letter-spacing: -0.065em !important;
+  text-transform: uppercase !important;
+  text-decoration: none !important;
+
+  pointer-events: auto !important;
+  mix-blend-mode: normal !important;
+}
+
+.south-fixed-brand::before,
+.south-fixed-brand::after {
+  display: none !important;
+  content: none !important;
+}
+
+.south-fixed-brand:hover {
+  color: #111 !important;
+  transform: translateX(-50%) translateY(-1px) !important;
+}
+
+/* Forest mode */
+:root[data-south-theme="forest"] .south-fixed-brand {
+  color: rgba(232, 222, 207, 0.94) !important;
+}
+
+/* When menu is open */
+.ss-nav.is-menu-open ~ .south-fixed-brand {
+  color: #111 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .south-fixed-brand {
+    top: 1.35rem !important;
+    font-size: 1.05rem !important;
+  }
+}
+
+/* =========================================================
+   SAND MODE — GREEN HEADING SYSTEM
+   headings green, paragraphs neutral again
+   ========================================================= */
+
+:root {
+  --south-green: #7a8b69;
+  --south-green-deep: #5f704e;
+  --south-green-dark: #3f4d35;
+  --south-copy-neutral: rgba(16, 16, 16, 0.62);
+  --south-copy-soft: rgba(16, 16, 16, 0.48);
+}
+
+/* Reset paragraphs back to clean neutral copy */
+:root:not([data-south-theme="forest"]) .south-side p,
+:root:not([data-south-theme="forest"]) .hero-description,
+:root:not([data-south-theme="forest"]) .collection-copy p,
+:root:not([data-south-theme="forest"]) .product-stage-note-copy,
+:root:not([data-south-theme="forest"]) .method-body p,
+:root:not([data-south-theme="forest"]) .about-copy p,
+:root:not([data-south-theme="forest"]) .philosophy-scatter p,
+:root:not([data-south-theme="forest"]) .method-principle-copy p {
+  color: var(--south-copy-neutral) !important;
+}
+
+/* Small labels stay subtle, not too green */
+:root:not([data-south-theme="forest"]) .tiny-label,
+:root:not([data-south-theme="forest"]) .section-topline span,
+:root:not([data-south-theme="forest"]) .about-topline span,
+:root:not([data-south-theme="forest"]) .philosophy-page-top p,
+:root:not([data-south-theme="forest"]) .product-stage-note-label,
+:root:not([data-south-theme="forest"]) .method-kicker,
+:root:not([data-south-theme="forest"]) .method-meta span,
+:root:not([data-south-theme="forest"]) .hero-toggle-topline,
+:root:not([data-south-theme="forest"]) .hero-toggle-note {
+  color: rgba(16, 16, 16, 0.38) !important;
+}
+
+/* Main heading system */
+:root:not([data-south-theme="forest"]) .south-side h1,
+:root:not([data-south-theme="forest"]) .south-side h2,
+:root:not([data-south-theme="forest"]) .south-side h3,
+:root:not([data-south-theme="forest"]) .south-side h4,
+:root:not([data-south-theme="forest"]) .south-side h5,
+:root:not([data-south-theme="forest"]) .south-side h6 {
+  color: var(--south-green-dark) !important;
+}
+
+/* Hero heading: strong green-black, still premium */
+:root:not([data-south-theme="forest"]) .hero-brand {
+  color: #314028 !important;
+}
+
+/* Section display headings */
+:root:not([data-south-theme="forest"]) .collection-copy h2,
+:root:not([data-south-theme="forest"]) .philosophy-title,
+:root:not([data-south-theme="forest"]) .method-heading,
+:root:not([data-south-theme="forest"]) .about-grid h2 {
+  color: #314028 !important;
+}
+
+/* Smaller product/method headings */
+:root:not([data-south-theme="forest"]) .product-stage-current-copy h3,
+:root:not([data-south-theme="forest"]) .method-principle-copy h3 {
+  color: var(--south-green-deep) !important;
+}
+
+/* Keep links readable with the heading palette */
+:root:not([data-south-theme="forest"]) .hero-links a,
+:root:not([data-south-theme="forest"]) .hero-footer-links a,
+:root:not([data-south-theme="forest"]) .product-stage-note-links a,
+:root:not([data-south-theme="forest"]) .south-footer-link,
+:root:not([data-south-theme="forest"])
+  .south-footer-compact
+  .south-footer-link {
+  color: rgba(49, 64, 40, 0.9) !important;
+}
+
+:root:not([data-south-theme="forest"]) .hero-links a:hover,
+:root:not([data-south-theme="forest"]) .hero-footer-links a:hover,
+:root:not([data-south-theme="forest"]) .product-stage-note-links a:hover,
+:root:not([data-south-theme="forest"]) .south-footer-link:hover,
+:root:not([data-south-theme="forest"])
+  .south-footer-compact
+  .south-footer-link:hover {
+  color: #111 !important;
+}
+
+/* Keep forest mode untouched */
+:root[data-south-theme="forest"] .south-side h1,
+:root[data-south-theme="forest"] .south-side h2,
+:root[data-south-theme="forest"] .south-side h3,
+:root[data-south-theme="forest"] .south-side h4,
+:root[data-south-theme="forest"] .south-side h5,
+:root[data-south-theme="forest"] .south-side h6 {
+  color: rgba(232, 222, 207, 0.92) !important;
+}
+
+/* =========================================================
+   PRODUCT STAGE — CLEAN CLICK INDICATOR DOTS
+   replaces "click to reveal hidden study" text
+   ========================================================= */
+
+.product-stage-easter-note {
+  display: none !important;
+}
+
+.product-stage-view-dots {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(1.1rem, 2.2vw, 2rem);
+  z-index: 8;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.42rem;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.product-stage-view-dot {
+  width: 0.34rem;
+  height: 0.34rem;
+  border-radius: 999px;
+  background: rgba(95, 112, 78, 0.28);
+  transform: scale(0.72);
+  transition:
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    background 0.35s ease,
+    opacity 0.35s ease;
+}
+
+.product-stage-view-dot.is-active {
+  background: #5f704e;
+  transform: scale(1);
+}
+
+/* subtle indication on hover */
+.product-stage-easter:hover .product-stage-view-dot {
+  background: rgba(95, 112, 78, 0.38);
+}
+
+.product-stage-easter:hover .product-stage-view-dot.is-active {
+  background: #314028;
+  transform: scale(1.25);
+}
+
+/* forest mode */
+:root[data-south-theme="forest"] .product-stage-view-dot {
+  background: rgba(232, 222, 207, 0.26);
+}
+
+:root[data-south-theme="forest"] .product-stage-view-dot.is-active {
+  background: rgba(232, 222, 207, 0.82);
+}
+
+/* mobile */
+@media (max-width: 768px) {
+  .product-stage-view-dots {
+    bottom: 1rem;
+    gap: 0.38rem;
+  }
+
+  .product-stage-view-dot {
+    width: 0.32rem;
+    height: 0.32rem;
+  }
+}
+
+/* =========================================================
+   COLLECTION SECTION — CLEAN CLICK INDICATOR DOTS
+   replaces archive text with visual dots
+   ========================================================= */
+
+.collection-easter-note {
+  display: none !important;
+}
+
+.collection-view-dots {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(1rem, 2vw, 1.75rem);
+  z-index: 8;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.42rem;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.collection-view-dot {
+  width: 0.34rem;
+  height: 0.34rem;
+  border-radius: 999px;
+  background: rgba(95, 112, 78, 0.28);
+  transform: scale(0.72);
+  transition:
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    background 0.35s ease,
+    opacity 0.35s ease;
+}
+
+.collection-view-dot.is-active {
+  background: #5f704e;
+  transform: scale(1);
+}
+
+.collection-easter:hover .collection-view-dot {
+  background: rgba(95, 112, 78, 0.38);
+}
+
+.collection-easter:hover .collection-view-dot.is-active {
+  background: #314028;
+  transform: scale(1.25);
+}
+
+/* Forest mode */
+:root[data-south-theme="forest"] .collection-view-dot {
+  background: rgba(232, 222, 207, 0.26);
+}
+
+:root[data-south-theme="forest"] .collection-view-dot.is-active {
+  background: rgba(232, 222, 207, 0.82);
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .collection-view-dots {
+    bottom: 1rem;
+    gap: 0.38rem;
+  }
+
+  .collection-view-dot {
+    width: 0.32rem;
+    height: 0.32rem;
+  }
+}

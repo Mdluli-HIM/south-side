@@ -9,25 +9,21 @@ const globalMenuLinks = [
   {
     label: "Shop",
     href: "/shop",
-    note: "Drop 01",
     image: "/images/sections/hero/hero-look-02.png",
   },
   {
     label: "Studio",
     href: "/studio",
-    note: "Cape Town",
     image: "/images/sections/studio/gallery/studio-gallery-02.png",
   },
   {
     label: "Philosophy",
     href: "/#philosophy",
-    note: "Design language",
     image: "/images/sections/studio/gallery/studio-gallery-04.png",
   },
   {
     label: "Archive",
     href: "/studio/archive",
-    note: "Objects",
     image: "/images/sections/studio/gallery/studio-gallery-07.png",
   },
 ];
@@ -251,8 +247,6 @@ export default function SouthSideGlobalNav() {
                   </span>
 
                   <span className="south-global-menu-label">{link.label}</span>
-
-                  <span className="south-global-menu-note">{link.note}</span>
                 </Link>
               ))}
             </nav>

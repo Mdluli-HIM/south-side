@@ -17,6 +17,25 @@ const infiniteGallery = [
   ...studioArchiveItems,
 ];
 
+const studioImageFallbacks: Record<string, string> = {
+  texture: "/images/sections/hero/hero-look-01.png",
+  object: "/images/sections/hero/hero-look-02.png",
+  body: "/images/sections/hero/hero-look-01.png",
+  material: "/images/sections/hero/hero-look-01.png",
+  shadow: "/images/sections/hero/hero-look-02.png",
+  shape: "/images/sections/hero/hero-look-01.png",
+};
+
+function canUseDesktopGallery() {
+  if (typeof window === "undefined") return false;
+
+  return window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+}
+
+function getStudioImage(item: (typeof studioArchiveItems)[number]) {
+  return studioImageFallbacks[item.slug] || item.image;
+}
+
 export default function SouthSideStudio() {
   const router = useRouter();
   const root = useRef<HTMLElement>(null);
@@ -36,7 +55,21 @@ export default function SouthSideStudio() {
     raf: 0,
   });
 
+  const featuredStudioImage =
+    studioArchiveItems[1]?.image || "/images/sections/hero/hero-look-02.png";
+
+  const secondaryStudioImage = "/images/sections/hero/hero-look-01.png";
+
   useEffect(() => {
+    if (!canUseDesktopGallery()) {
+      gsap.set(galleryTrackRef.current, {
+        x: 0,
+        clearProps: "transform",
+      });
+
+      return;
+    }
+
     const trackElement = galleryTrackRef.current;
     const viewportElement = galleryViewportRef.current;
 
@@ -106,6 +139,8 @@ export default function SouthSideStudio() {
   }, []);
 
   function handleGalleryWheel(event: WheelEvent<HTMLDivElement>) {
+    if (!canUseDesktopGallery()) return;
+
     event.preventDefault();
 
     const state = galleryMotion.current;
@@ -118,6 +153,8 @@ export default function SouthSideStudio() {
   }
 
   function handleGalleryPointerDown(event: PointerEvent<HTMLDivElement>) {
+    if (!canUseDesktopGallery()) return;
+
     const state = galleryMotion.current;
     const target = event.target as HTMLElement | null;
     const clickedCard = target?.closest(
@@ -136,6 +173,8 @@ export default function SouthSideStudio() {
   }
 
   function handleGalleryPointerMove(event: PointerEvent<HTMLDivElement>) {
+    if (!canUseDesktopGallery()) return;
+
     const state = galleryMotion.current;
 
     if (!state.dragging) return;
@@ -151,6 +190,8 @@ export default function SouthSideStudio() {
   }
 
   function handleGalleryPointerUp(event: PointerEvent<HTMLDivElement>) {
+    if (!canUseDesktopGallery()) return;
+
     const state = galleryMotion.current;
     const shouldOpenArchive = state.clickedSlug && !state.hasMoved;
 
@@ -183,6 +224,12 @@ export default function SouthSideStudio() {
       state.hasMoved = false;
       state.clickedSlug = "";
     }, 100);
+  }
+
+  function handleMobileGalleryClick(slug: string) {
+    if (canUseDesktopGallery()) return;
+
+    router.push(`/studio/${slug}`);
   }
 
   useGSAP(
@@ -364,12 +411,13 @@ export default function SouthSideStudio() {
                 data-studio-slug={item.slug}
                 data-cursor="OPEN"
                 aria-label={`Open ${item.title} archive story`}
+                onClick={() => handleMobileGalleryClick(item.slug)}
               >
                 <p>{item.id}</p>
 
                 <div className="studio-gallery-image-wrap">
                   <Image
-                    src={item.image}
+                    src={getStudioImage(item)}
                     alt={`South Side studio ${item.title}`}
                     fill
                     sizes="(max-width: 900px) 44vw, 220px"
@@ -405,7 +453,7 @@ export default function SouthSideStudio() {
           <Link href="/#about">About</Link>
         </nav>
 
-        <div className="studio-detail-layout">
+        <div className="studio-detail-layout studio-detail-layout-frameless">
           <aside className="studio-detail-left">
             <p>Curated by</p>
             <p>South Side Collection</p>
@@ -434,26 +482,26 @@ export default function SouthSideStudio() {
             </div>
           </div>
 
-          <div className="studio-large-image-wrap">
+          <div className="studio-large-image-wrap studio-frameless-image-wrap">
             <Image
-              src="/images/sections/studio/gallery/studio-gallery-02.png"
+              src={featuredStudioImage}
               alt="South Side studio feature"
               fill
               priority
               sizes="(max-width: 900px) 92vw, 620px"
-              className="studio-large-image"
+              className="studio-large-image studio-frameless-image"
             />
           </div>
 
           <h1 className="studio-wordmark">SOMA</h1>
 
-          <div className="studio-detail-small-image-wrap">
+          <div className="studio-detail-small-image-wrap studio-frameless-image-wrap">
             <Image
-              src="/images/sections/studio/gallery/studio-gallery-03.png"
+              src={secondaryStudioImage}
               alt="South Side secondary studio feature"
               fill
               sizes="(max-width: 900px) 92vw, 620px"
-              className="studio-detail-small-image"
+              className="studio-detail-small-image studio-frameless-image"
             />
           </div>
         </div>
