@@ -9328,3 +9328,2794 @@ a {
     height: 0.32rem;
   }
 }
+
+/* =========================================================
+   STUDIO / ABOUT SECTION — CLEAN BOTTOM FOOTER NAV
+   fixes unstyled ContactTermsPrivacy... issue
+   ========================================================= */
+
+.about-section {
+  position: relative !important;
+}
+
+.studio-footer-nav {
+  position: absolute !important;
+  left: clamp(2rem, 3vw, 3.5rem) !important;
+  right: clamp(2rem, 3vw, 3.5rem) !important;
+  bottom: clamp(1.35rem, 2vw, 2rem) !important;
+  z-index: 30 !important;
+
+  padding-top: clamp(1rem, 1.5vw, 1.35rem) !important;
+  border-top: 1px solid rgba(49, 64, 40, 0.11) !important;
+}
+
+.studio-footer-nav-list {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: clamp(1.5rem, 3.2vw, 4rem) !important;
+  flex-wrap: wrap !important;
+}
+
+.studio-footer-link {
+  position: relative !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  border: 0 !important;
+  padding: 0.25rem 0 !important;
+  background: transparent !important;
+
+  color: rgba(49, 64, 40, 0.62) !important;
+  font-family: inherit !important;
+  font-size: clamp(0.78rem, 0.95vw, 1.05rem) !important;
+  font-weight: 850 !important;
+  line-height: 1 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  text-decoration: none !important;
+
+  cursor: pointer !important;
+  transition:
+    color 0.35s ease,
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.35s ease !important;
+}
+
+/* no underline */
+.studio-footer-link::after {
+  display: none !important;
+  content: none !important;
+}
+
+/* subtle dot hover only */
+.studio-footer-link::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -0.48rem;
+  width: 0.28rem;
+  height: 0.28rem;
+  border-radius: 999px;
+  background: #7a8b69;
+  opacity: 0;
+  transform: translateX(-50%) scale(0.35);
+  transition:
+    opacity 0.35s ease,
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.studio-footer-link:hover {
+  color: #314028 !important;
+  transform: translateY(-0.16rem) !important;
+}
+
+.studio-footer-link:hover::before {
+  opacity: 1;
+  transform: translateX(-50%) scale(1);
+}
+
+.studio-footer-button {
+  appearance: none !important;
+}
+
+/* Forest mode */
+:root[data-south-theme="forest"] .studio-footer-nav {
+  border-top-color: rgba(232, 222, 207, 0.09) !important;
+}
+
+:root[data-south-theme="forest"] .studio-footer-link {
+  color: rgba(232, 222, 207, 0.46) !important;
+}
+
+:root[data-south-theme="forest"] .studio-footer-link:hover {
+  color: rgba(232, 222, 207, 0.92) !important;
+}
+
+:root[data-south-theme="forest"] .studio-footer-link::before {
+  background: #9cab82 !important;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .studio-footer-nav {
+    position: relative !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+
+    margin-top: 3rem !important;
+    padding-top: 1.5rem !important;
+  }
+
+  .studio-footer-nav-list {
+    justify-content: flex-start !important;
+    gap: 1rem 1.45rem !important;
+  }
+
+  .studio-footer-link {
+    font-size: 0.82rem !important;
+    letter-spacing: 0.075em !important;
+  }
+}
+
+/* =========================================================
+   SOUTH SIDE — CONTACT PAGE
+   intro contact animation + editorial card layout
+   ========================================================= */
+
+.south-contact-page {
+  position: relative;
+  min-height: 100svh;
+  overflow: hidden;
+  background: #151515;
+  color: #111;
+}
+
+/* intro orange contact screen */
+.south-contact-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #ff573d;
+  color: rgba(245, 241, 234, 0.92);
+}
+
+.south-contact-intro h1 {
+  margin: 0;
+  font-size: clamp(5rem, 12vw, 14rem);
+  line-height: 0.85;
+  letter-spacing: -0.085em;
+  text-transform: none;
+  color: rgba(245, 241, 234, 0.88);
+  text-shadow:
+    0 0.08em 0 rgba(0, 0, 0, 0.18),
+    0 0.02em 0 rgba(255, 255, 255, 0.28);
+}
+
+.south-contact-intro-side {
+  position: absolute;
+  left: clamp(2rem, 6vw, 6rem);
+  top: 50%;
+  margin: 0;
+  transform: translateY(-50%) rotate(-90deg);
+  transform-origin: left center;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 0.68rem;
+  font-weight: 850;
+  letter-spacing: 0.12em;
+}
+
+/* top plus */
+.south-contact-back {
+  position: fixed;
+  top: 1.4rem;
+  left: 1.5rem;
+  z-index: 50;
+  color: rgba(245, 241, 234, 0.9);
+  font-size: 3rem;
+  line-height: 0.75;
+  text-decoration: none;
+  transform: rotate(45deg);
+  transition:
+    transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    color 0.35s ease;
+}
+
+.south-contact-back:hover {
+  color: #fff;
+  transform: rotate(45deg) scale(1.08);
+}
+
+/* main white card */
+.south-contact-card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(82vw, 86rem);
+  min-height: min(62vh, 39rem);
+  transform: translate(-50%, -50%);
+  background: #f7f5ef;
+  color: #111;
+  padding: clamp(1.4rem, 2vw, 2rem);
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  overflow: hidden;
+}
+
+.south-contact-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(16, 16, 16, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 16, 16, 0.035) 1px, transparent 1px);
+  background-size: 9.5rem 9.5rem;
+  opacity: 0.45;
+}
+
+.south-contact-card-top,
+.south-contact-card-grid,
+.south-contact-card-bottom {
+  position: relative;
+  z-index: 1;
+}
+
+.south-contact-card-top {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  align-items: start;
+  color: #111;
+  font-size: 0.62rem;
+  font-weight: 850;
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+.south-contact-card-top p {
+  margin: 0;
+  text-align: center;
+  color: #111;
+}
+
+.south-contact-name {
+  color: #111;
+  text-decoration: none;
+}
+
+.south-contact-card-grid {
+  display: grid;
+  grid-template-columns: minmax(12rem, 0.75fr) minmax(22rem, 1fr);
+  align-items: start;
+  gap: clamp(4rem, 18vw, 22rem);
+  margin-top: clamp(3rem, 7vw, 6rem);
+}
+
+.south-contact-portrait {
+  width: clamp(7rem, 10vw, 10rem);
+  aspect-ratio: 0.78 / 1;
+  overflow: hidden;
+  background: #ddd;
+}
+
+.south-contact-portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.08);
+}
+
+.south-contact-info {
+  max-width: 25rem;
+  color: #111;
+  font-size: 0.76rem;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.south-contact-info p {
+  margin: 0 0 2.2rem;
+  max-width: 24rem;
+  color: #111 !important;
+}
+
+.south-contact-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 2.2rem;
+}
+
+.south-contact-links a,
+.south-contact-info li,
+.south-contact-card-bottom a,
+.south-contact-card-bottom p {
+  color: #111;
+  text-decoration: none;
+  font-size: 0.72rem;
+  font-weight: 850;
+  line-height: 1.18;
+}
+
+.south-contact-links a:hover,
+.south-contact-card-bottom a:hover {
+  text-decoration: none;
+  opacity: 0.58;
+}
+
+.south-contact-info ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.south-contact-card-bottom {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  align-items: end;
+}
+
+.south-contact-card-bottom p {
+  margin: 0;
+}
+
+.south-contact-card-bottom a {
+  justify-self: center;
+}
+
+/* mobile */
+@media (max-width: 768px) {
+  .south-contact-page {
+    overflow: auto;
+  }
+
+  .south-contact-intro h1 {
+    font-size: clamp(4.4rem, 22vw, 7rem);
+  }
+
+  .south-contact-intro-side {
+    left: 1.35rem;
+    font-size: 0.58rem;
+  }
+
+  .south-contact-back {
+    top: 1.15rem;
+    left: 1.15rem;
+    color: #111;
+  }
+
+  .south-contact-card {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: calc(100% - 2rem);
+    min-height: auto;
+    margin: 5.5rem auto 2rem;
+    transform: none;
+    padding: 1.15rem;
+  }
+
+  .south-contact-card-top {
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
+  }
+
+  .south-contact-card-top p {
+    text-align: left;
+  }
+
+  .south-contact-card-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    margin-top: 3rem;
+  }
+
+  .south-contact-portrait {
+    width: 8.5rem;
+  }
+
+  .south-contact-info {
+    max-width: 100%;
+  }
+
+  .south-contact-card-bottom {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin-top: 5rem;
+  }
+
+  .south-contact-card-bottom a {
+    justify-self: start;
+  }
+}
+
+/* =========================================================
+   CONTACT PAGE — FULL SCREEN EDITORIAL LAYOUT
+   removes black outside area + restores clean plus
+   ========================================================= */
+
+.south-contact-page {
+  min-height: 100svh !important;
+  background: #f7f5ef !important;
+  color: #111 !important;
+  overflow: hidden !important;
+}
+
+/* keep the intro animation full screen */
+.south-contact-intro {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 1000 !important;
+}
+
+/* make the contact content fill the full viewport */
+.south-contact-card {
+  position: fixed !important;
+  inset: 0 !important;
+  left: 0 !important;
+  top: 0 !important;
+
+  width: 100vw !important;
+  min-height: 100svh !important;
+  height: 100svh !important;
+
+  transform: none !important;
+  background: #f7f5ef !important;
+  color: #111 !important;
+
+  padding: clamp(4.6rem, 6vw, 6.5rem) clamp(2rem, 4vw, 4.5rem)
+    clamp(2rem, 3vw, 3rem) !important;
+
+  display: grid !important;
+  grid-template-rows: auto 1fr auto !important;
+  overflow: hidden !important;
+}
+
+/* subtle full-page grid */
+.south-contact-card::before {
+  background-image:
+    linear-gradient(to right, rgba(49, 64, 40, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(49, 64, 40, 0.035) 1px, transparent 1px) !important;
+  background-size: 8.5rem 8.5rem !important;
+  opacity: 0.55 !important;
+}
+
+/* restore normal plus look */
+.south-contact-back {
+  position: fixed !important;
+  top: 1.25rem !important;
+  left: 1.4rem !important;
+  z-index: 1100 !important;
+
+  color: #111 !important;
+  font-size: 3.15rem !important;
+  font-weight: 300 !important;
+  line-height: 0.7 !important;
+  text-decoration: none !important;
+
+  transform: none !important;
+  rotate: 0deg !important;
+}
+
+.south-contact-back:hover {
+  color: #314028 !important;
+  transform: scale(1.04) !important;
+}
+
+/* top text */
+.south-contact-card-top {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr 1fr !important;
+  align-items: start !important;
+  font-size: 0.68rem !important;
+  font-weight: 850 !important;
+  letter-spacing: -0.01em !important;
+}
+
+.south-contact-card-top p {
+  text-align: center !important;
+}
+
+.south-contact-name {
+  color: #111 !important;
+  text-decoration: none !important;
+}
+
+/* main content placement */
+.south-contact-card-grid {
+  display: grid !important;
+  grid-template-columns: minmax(10rem, 0.75fr) minmax(20rem, 0.9fr) !important;
+  align-items: center !important;
+  justify-content: start !important;
+
+  gap: clamp(6rem, 22vw, 28rem) !important;
+  margin-top: 0 !important;
+  width: min(100%, 80rem) !important;
+  align-self: center !important;
+}
+
+/* image */
+.south-contact-portrait {
+  width: clamp(8rem, 12vw, 13rem) !important;
+  aspect-ratio: 0.78 / 1 !important;
+  background: transparent !important;
+  overflow: hidden !important;
+}
+
+.south-contact-portrait img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+}
+
+/* contact text */
+.south-contact-info {
+  max-width: 27rem !important;
+  color: #111 !important;
+  font-size: 0.78rem !important;
+  font-weight: 850 !important;
+  line-height: 1.35 !important;
+}
+
+.south-contact-info p {
+  margin: 0 0 2.2rem !important;
+  max-width: 26rem !important;
+  color: #111 !important;
+}
+
+.south-contact-links {
+  margin-bottom: 2.4rem !important;
+}
+
+.south-contact-links a,
+.south-contact-info li {
+  color: #111 !important;
+  font-size: 0.76rem !important;
+  font-weight: 850 !important;
+  line-height: 1.22 !important;
+  text-decoration: none !important;
+}
+
+.south-contact-links a:hover {
+  opacity: 0.55 !important;
+}
+
+/* bottom */
+.south-contact-card-bottom {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr 1fr !important;
+  align-items: end !important;
+  font-size: 0.68rem !important;
+}
+
+.south-contact-card-bottom p,
+.south-contact-card-bottom a {
+  margin: 0 !important;
+  color: #111 !important;
+  font-size: 0.68rem !important;
+  font-weight: 850 !important;
+  text-decoration: none !important;
+}
+
+.south-contact-card-bottom a {
+  justify-self: center !important;
+}
+
+/* mobile */
+@media (max-width: 768px) {
+  .south-contact-page {
+    overflow: auto !important;
+  }
+
+  .south-contact-card {
+    position: relative !important;
+    width: 100% !important;
+    min-height: 100svh !important;
+    height: auto !important;
+    padding: 5.25rem 1.25rem 2rem !important;
+    overflow: visible !important;
+  }
+
+  .south-contact-back {
+    top: 1rem !important;
+    left: 1.1rem !important;
+    font-size: 3rem !important;
+  }
+
+  .south-contact-card-top {
+    grid-template-columns: 1fr !important;
+    gap: 1rem !important;
+  }
+
+  .south-contact-card-top p {
+    text-align: left !important;
+  }
+
+  .south-contact-card-grid {
+    grid-template-columns: 1fr !important;
+    gap: 3rem !important;
+    margin-top: 4rem !important;
+  }
+
+  .south-contact-portrait {
+    width: 9rem !important;
+  }
+
+  .south-contact-card-bottom {
+    grid-template-columns: 1fr !important;
+    gap: 1rem !important;
+    margin-top: 5rem !important;
+  }
+
+  .south-contact-card-bottom a {
+    justify-self: start !important;
+  }
+}
+/* =========================================================
+   SOUTH CONTACT PAGE — PREMIUM INTERACTIVE VERSION
+   ========================================================= */
+
+.south-contact-page {
+  min-height: 100svh;
+  background: #f7f5ef;
+  color: #111;
+  overflow: hidden;
+  position: relative;
+}
+
+.south-contact-card {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  min-height: 100svh;
+  height: 100svh;
+  background: #f7f5ef;
+  color: #111;
+  padding: clamp(4.75rem, 6vw, 6.5rem) clamp(2rem, 4vw, 4.5rem)
+    clamp(2rem, 3vw, 2.75rem);
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  overflow: hidden;
+}
+
+.south-contact-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(49, 64, 40, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(49, 64, 40, 0.04) 1px, transparent 1px);
+  background-size: 6.8rem 6.8rem;
+  opacity: 0.55;
+}
+
+.south-contact-back {
+  position: fixed;
+  top: 1.15rem;
+  left: 1.35rem;
+  z-index: 100;
+  color: #111;
+  font-size: 3.1rem;
+  line-height: 0.7;
+  font-weight: 300;
+  text-decoration: none;
+  transition:
+    transform 0.35s ease,
+    color 0.35s ease,
+    opacity 0.35s ease;
+}
+
+.south-contact-back:hover {
+  color: #314028;
+  transform: rotate(90deg) scale(1.04);
+}
+
+.south-contact-card-top,
+.south-contact-card-bottom {
+  position: relative;
+  z-index: 2;
+}
+
+.south-contact-card-top {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  align-items: start;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.south-contact-card-top p {
+  margin: 0;
+}
+
+.south-contact-card-top-center {
+  text-align: center;
+}
+
+.south-contact-card-top-right {
+  text-align: right;
+}
+
+.south-contact-card-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(10rem, 12rem) minmax(24rem, 33rem);
+  justify-content: start;
+  align-items: center;
+  gap: clamp(5rem, 15vw, 16rem);
+  width: min(100%, 82rem);
+  align-self: center;
+}
+
+.south-contact-portrait-wrap,
+.south-contact-info,
+.south-contact-card-bottom {
+  animation: southContactFadeUp 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.south-contact-portrait-wrap {
+  animation-delay: 0.08s;
+}
+
+.south-contact-info {
+  animation-delay: 0.18s;
+}
+
+.south-contact-card-bottom {
+  animation-delay: 0.28s;
+}
+
+.south-contact-portrait {
+  position: relative;
+  width: clamp(8.5rem, 12vw, 10rem);
+  aspect-ratio: 0.78 / 1;
+  overflow: hidden;
+  background: #fbfaf6;
+  transition:
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.south-contact-portrait::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.22),
+    transparent 35%,
+    transparent 65%,
+    rgba(49, 64, 40, 0.08)
+  );
+  opacity: 0;
+  transition: opacity 0.45s ease;
+  pointer-events: none;
+}
+
+.south-contact-portrait:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 18px 40px rgba(17, 17, 17, 0.08);
+}
+
+.south-contact-portrait:hover::after {
+  opacity: 1;
+}
+
+.south-contact-portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: grayscale(100%);
+  transition:
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.45s ease;
+}
+
+.south-contact-portrait:hover img {
+  transform: scale(1.04);
+  filter: grayscale(15%);
+}
+
+.south-contact-info {
+  max-width: 31rem;
+}
+
+.south-contact-lead {
+  margin: 0 0 2.5rem;
+  font-size: clamp(1rem, 1.35vw, 1.36rem);
+  line-height: 1.25;
+  font-weight: 800;
+  max-width: 30rem;
+}
+
+.south-contact-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 2.3rem;
+}
+
+.south-contact-link {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.08rem;
+  width: fit-content;
+  color: #111;
+  text-decoration: none;
+  transition: transform 0.35s ease;
+}
+
+.south-contact-link::after {
+  content: "↗";
+  position: absolute;
+  right: -1.25rem;
+  top: 0.05rem;
+  font-size: 0.75rem;
+  opacity: 0;
+  transform: translate(-6px, 4px);
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease,
+    color 0.3s ease;
+  color: #314028;
+}
+
+.south-contact-link:hover {
+  transform: translateX(0.32rem);
+}
+
+.south-contact-link:hover::after {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+.south-contact-link-text {
+  font-size: 0.82rem;
+  line-height: 1.2;
+  font-weight: 850;
+  transition: color 0.3s ease;
+}
+
+.south-contact-link-meta {
+  font-size: 0.62rem;
+  line-height: 1.1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(17, 17, 17, 0.42);
+  transition: color 0.3s ease;
+}
+
+.south-contact-link:hover .south-contact-link-text {
+  color: #314028;
+}
+
+.south-contact-link:hover .south-contact-link-meta {
+  color: rgba(49, 64, 40, 0.72);
+}
+
+.south-contact-service-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.south-contact-service-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2rem 1fr auto;
+  align-items: center;
+  gap: 0.8rem;
+  width: 100%;
+  padding: 0.48rem 0.7rem;
+  margin-left: -0.7rem;
+  border-radius: 999px;
+  color: #111;
+  text-decoration: none;
+  overflow: hidden;
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.35s ease;
+}
+
+.south-contact-service-item::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(49, 64, 40, 0.075);
+  transform: scaleX(0.3);
+  transform-origin: left center;
+  opacity: 0;
+  transition:
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.35s ease;
+  border-radius: 999px;
+}
+
+.south-contact-service-item:hover {
+  transform: translateX(0.35rem);
+  color: #314028;
+}
+
+.south-contact-service-item:hover::before {
+  transform: scaleX(1);
+  opacity: 1;
+}
+
+.south-contact-service-index,
+.south-contact-service-label,
+.south-contact-service-arrow {
+  position: relative;
+  z-index: 1;
+}
+
+.south-contact-service-index {
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(17, 17, 17, 0.42);
+}
+
+.south-contact-service-label {
+  font-size: 0.8rem;
+  line-height: 1.2;
+  font-weight: 850;
+}
+
+.south-contact-service-arrow {
+  font-size: 0.8rem;
+  opacity: 0;
+  transform: translateX(-8px);
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
+}
+
+.south-contact-service-item:hover .south-contact-service-arrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.south-contact-card-bottom {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  align-items: end;
+  font-size: 0.68rem;
+}
+
+.south-contact-card-bottom p,
+.south-contact-card-bottom a {
+  margin: 0;
+  color: #111;
+  text-decoration: none;
+  font-size: 0.68rem;
+  font-weight: 800;
+}
+
+.south-contact-card-bottom a {
+  transition:
+    color 0.3s ease,
+    transform 0.3s ease,
+    opacity 0.3s ease;
+}
+
+.south-contact-card-bottom a:hover {
+  color: #314028;
+  transform: translateY(-1px);
+}
+
+.south-contact-card-bottom a:nth-child(2) {
+  justify-self: center;
+}
+
+.south-contact-card-bottom a:nth-child(3) {
+  justify-self: end;
+}
+
+@keyframes southContactFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* mobile */
+@media (max-width: 768px) {
+  .south-contact-page {
+    overflow: auto;
+  }
+
+  .south-contact-card {
+    position: relative;
+    min-height: 100svh;
+    height: auto;
+    padding: 5.2rem 1.25rem 1.6rem;
+    overflow: visible;
+  }
+
+  .south-contact-back {
+    top: 1rem;
+    left: 1rem;
+    font-size: 3rem;
+  }
+
+  .south-contact-card-top {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .south-contact-card-top-center,
+  .south-contact-card-top-right {
+    text-align: left;
+  }
+
+  .south-contact-card-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    width: 100%;
+    margin-top: 3rem;
+  }
+
+  .south-contact-portrait {
+    width: 9rem;
+  }
+
+  .south-contact-info {
+    max-width: 100%;
+  }
+
+  .south-contact-lead {
+    font-size: 1rem;
+    max-width: 100%;
+  }
+
+  .south-contact-service-item {
+    grid-template-columns: 1.75rem 1fr auto;
+    padding: 0.55rem 0.7rem;
+  }
+
+  .south-contact-card-bottom {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+    margin-top: 4rem;
+  }
+
+  .south-contact-card-bottom a:nth-child(2),
+  .south-contact-card-bottom a:nth-child(3) {
+    justify-self: start;
+  }
+}
+
+/* =========================================================
+   CONTACT PAGE — FIX PLUS + GSAP INTERACTION LAYER
+   ========================================================= */
+
+.south-contact-page {
+  --contact-glow-x: 50vw;
+  --contact-glow-y: 50vh;
+
+  position: relative !important;
+  min-height: 100svh !important;
+  background: #f7f5ef !important;
+  color: #111 !important;
+  overflow: hidden !important;
+}
+
+.south-contact-page::after {
+  content: "";
+  position: fixed;
+  left: calc(var(--contact-glow-x) * 1px);
+  top: calc(var(--contact-glow-y) * 1px);
+  z-index: 1;
+  width: 28rem;
+  height: 28rem;
+  transform: translate(-50%, -50%);
+  border-radius: 999px;
+  background: radial-gradient(
+    circle,
+    rgba(122, 139, 105, 0.095) 0%,
+    rgba(122, 139, 105, 0.045) 36%,
+    transparent 68%
+  );
+  filter: blur(18px);
+  opacity: 0.85;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+}
+
+.south-contact-intro {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 1000 !important;
+  display: grid !important;
+  place-items: center !important;
+  background: #ff573d !important;
+  color: rgba(245, 241, 234, 0.92) !important;
+  overflow: hidden !important;
+}
+
+.south-contact-intro h1 {
+  margin: 0 !important;
+  color: rgba(245, 241, 234, 0.92) !important;
+  font-size: clamp(5rem, 12vw, 14rem) !important;
+  line-height: 0.85 !important;
+  letter-spacing: -0.085em !important;
+  text-shadow:
+    0 0.08em 0 rgba(0, 0, 0, 0.18),
+    0 0.02em 0 rgba(255, 255, 255, 0.28) !important;
+}
+
+.south-contact-intro-side {
+  position: absolute !important;
+  left: clamp(2rem, 6vw, 6rem) !important;
+  top: 50% !important;
+  margin: 0 !important;
+  transform: translateY(-50%) rotate(-90deg) !important;
+  transform-origin: left center !important;
+  color: rgba(255, 255, 255, 0.82) !important;
+  font-size: 0.68rem !important;
+  font-weight: 850 !important;
+  letter-spacing: 0.12em !important;
+}
+
+/* fixed clean plus */
+.south-contact-back {
+  position: fixed !important;
+  top: 1.25rem !important;
+  left: 1.35rem !important;
+  z-index: 1200 !important;
+
+  width: 2.45rem !important;
+  height: 2.45rem !important;
+
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  color: #111 !important;
+  text-decoration: none !important;
+  transform: none !important;
+  rotate: 0deg !important;
+}
+
+.south-contact-back-glyph {
+  position: relative !important;
+  display: block !important;
+  width: 2.05rem !important;
+  height: 2.05rem !important;
+  transform: rotate(0deg) !important;
+  transition:
+    transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.35s ease !important;
+}
+
+.south-contact-back-line {
+  position: absolute !important;
+  left: 50% !important;
+  top: 50% !important;
+  display: block !important;
+  background: currentColor !important;
+  transform: translate(-50%, -50%) !important;
+}
+
+.south-contact-back-line-one {
+  width: 100% !important;
+  height: 2px !important;
+}
+
+.south-contact-back-line-two {
+  width: 2px !important;
+  height: 100% !important;
+}
+
+.south-contact-back:hover .south-contact-back-glyph {
+  transform: rotate(90deg) scale(1.04) !important;
+}
+
+/* card layout */
+.south-contact-card {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 2 !important;
+
+  width: 100vw !important;
+  min-height: 100svh !important;
+  height: 100svh !important;
+
+  background: #f7f5ef !important;
+  color: #111 !important;
+
+  padding: clamp(5rem, 6vw, 6.5rem) clamp(2rem, 4vw, 4.5rem)
+    clamp(2rem, 3vw, 2.75rem) !important;
+
+  display: grid !important;
+  grid-template-rows: auto 1fr auto !important;
+  overflow: hidden !important;
+}
+
+.south-contact-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(49, 64, 40, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(49, 64, 40, 0.04) 1px, transparent 1px);
+  background-size: 6.8rem 6.8rem;
+  opacity: 0.55;
+}
+
+.south-contact-card-top,
+.south-contact-card-grid,
+.south-contact-card-bottom {
+  position: relative !important;
+  z-index: 3 !important;
+}
+
+.south-contact-card-top {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr 1fr !important;
+  align-items: start !important;
+  font-size: 0.68rem !important;
+  font-weight: 850 !important;
+  line-height: 1 !important;
+}
+
+.south-contact-card-top p {
+  margin: 0 !important;
+  color: #111 !important;
+}
+
+.south-contact-card-top-center {
+  text-align: center !important;
+}
+
+.south-contact-card-top-right {
+  text-align: right !important;
+}
+
+.south-contact-card-grid {
+  display: grid !important;
+  grid-template-columns: minmax(13rem, 16rem) minmax(24rem, 33rem) !important;
+  align-items: center !important;
+  justify-content: start !important;
+  gap: clamp(5rem, 13vw, 14rem) !important;
+  width: min(100%, 84rem) !important;
+  align-self: center !important;
+}
+
+.south-contact-portrait-wrap {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+}
+
+.south-contact-portrait {
+  position: relative !important;
+  width: clamp(12rem, 15vw, 15rem) !important;
+  aspect-ratio: auto !important;
+  overflow: visible !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+  outline: none !important;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.south-contact-portrait::after {
+  display: none !important;
+  content: none !important;
+}
+
+.south-contact-portrait:hover {
+  transform: translateY(-4px) scale(1.015) !important;
+  box-shadow: none !important;
+}
+
+.south-contact-portrait img {
+  width: 100% !important;
+  height: auto !important;
+  object-fit: contain !important;
+  display: block !important;
+  background: transparent !important;
+  filter: none !important;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.south-contact-portrait:hover img {
+  transform: scale(1.02) !important;
+  filter: none !important;
+}
+
+.south-contact-info {
+  max-width: 31rem !important;
+}
+
+.south-contact-lead {
+  margin: 0 0 2.5rem !important;
+  max-width: 30rem !important;
+  color: #111 !important;
+  font-size: clamp(1rem, 1.35vw, 1.36rem) !important;
+  line-height: 1.25 !important;
+  font-weight: 850 !important;
+}
+
+.south-contact-links {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0.5rem !important;
+  margin-bottom: 2.3rem !important;
+}
+
+.south-contact-link {
+  position: relative !important;
+  display: inline-flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 0.08rem !important;
+  width: fit-content !important;
+  color: #111 !important;
+  text-decoration: none !important;
+  will-change: transform !important;
+}
+
+.south-contact-link::after {
+  content: "↗";
+  position: absolute;
+  right: -1.25rem;
+  top: 0.05rem;
+  color: #314028;
+  font-size: 0.75rem;
+  opacity: 0;
+  transform: translate(-6px, 4px);
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
+}
+
+.south-contact-link:hover::after {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+.south-contact-link-text {
+  color: #111 !important;
+  font-size: 0.82rem !important;
+  line-height: 1.2 !important;
+  font-weight: 850 !important;
+  transition: color 0.3s ease !important;
+}
+
+.south-contact-link-meta {
+  color: rgba(17, 17, 17, 0.42) !important;
+  font-size: 0.62rem !important;
+  line-height: 1.1 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  transition: color 0.3s ease !important;
+}
+
+.south-contact-link:hover .south-contact-link-text {
+  color: #314028 !important;
+}
+
+.south-contact-link:hover .south-contact-link-meta {
+  color: rgba(49, 64, 40, 0.72) !important;
+}
+
+.south-contact-service-list {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0.25rem !important;
+}
+
+.south-contact-service-item {
+  position: relative !important;
+  display: grid !important;
+  grid-template-columns: 2rem 1fr auto !important;
+  align-items: center !important;
+  gap: 0.8rem !important;
+
+  width: 100% !important;
+  margin-left: -0.7rem !important;
+  padding: 0.48rem 0.7rem !important;
+
+  overflow: hidden !important;
+  border-radius: 999px !important;
+  color: #111 !important;
+  text-decoration: none !important;
+  will-change: transform !important;
+}
+
+.south-contact-service-item::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: rgba(49, 64, 40, 0.075);
+  transform: scaleX(0.26);
+  transform-origin: left center;
+  opacity: 0;
+  transition:
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.35s ease;
+}
+
+.south-contact-service-item:hover::before {
+  transform: scaleX(1);
+  opacity: 1;
+}
+
+.south-contact-service-index,
+.south-contact-service-label,
+.south-contact-service-arrow {
+  position: relative !important;
+  z-index: 1 !important;
+}
+
+.south-contact-service-index {
+  color: rgba(17, 17, 17, 0.42) !important;
+  font-size: 0.62rem !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+}
+
+.south-contact-service-label {
+  color: #111 !important;
+  font-size: 0.8rem !important;
+  line-height: 1.2 !important;
+  font-weight: 850 !important;
+  transition: color 0.3s ease !important;
+}
+
+.south-contact-service-arrow {
+  color: #314028 !important;
+  font-size: 0.8rem !important;
+  opacity: 0;
+  transform: rotate(-8deg);
+}
+
+.south-contact-service-item:hover .south-contact-service-label {
+  color: #314028 !important;
+}
+
+.south-contact-card-bottom {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr 1fr !important;
+  align-items: end !important;
+  font-size: 0.68rem !important;
+}
+
+.south-contact-card-bottom p,
+.south-contact-card-bottom a {
+  margin: 0 !important;
+  color: #111 !important;
+  font-size: 0.68rem !important;
+  font-weight: 850 !important;
+  text-decoration: none !important;
+}
+
+.south-contact-card-bottom a {
+  transition:
+    color 0.3s ease,
+    transform 0.3s ease,
+    opacity 0.3s ease !important;
+}
+
+.south-contact-card-bottom a:hover {
+  color: #314028 !important;
+  transform: translateY(-1px) !important;
+}
+
+.south-contact-card-bottom a:nth-child(2) {
+  justify-self: center !important;
+}
+
+.south-contact-card-bottom a:nth-child(3) {
+  justify-self: end !important;
+}
+
+@media (max-width: 768px) {
+  .south-contact-page {
+    overflow: auto !important;
+  }
+
+  .south-contact-card {
+    position: relative !important;
+    min-height: 100svh !important;
+    height: auto !important;
+    padding: 5.2rem 1.25rem 1.6rem !important;
+    overflow: visible !important;
+  }
+
+  .south-contact-back {
+    top: 1rem !important;
+    left: 1rem !important;
+  }
+
+  .south-contact-card-top {
+    grid-template-columns: 1fr !important;
+    gap: 0.75rem !important;
+  }
+
+  .south-contact-card-top-center,
+  .south-contact-card-top-right {
+    text-align: left !important;
+  }
+
+  .south-contact-card-grid {
+    grid-template-columns: 1fr !important;
+    gap: 2.5rem !important;
+    width: 100% !important;
+    margin-top: 3rem !important;
+  }
+
+  .south-contact-portrait {
+    width: 11rem !important;
+  }
+
+  .south-contact-portrait-wrap {
+    justify-content: flex-start !important;
+  }
+  .south-contact-info {
+    max-width: 100% !important;
+  }
+
+  .south-contact-lead {
+    max-width: 100% !important;
+    font-size: 1rem !important;
+  }
+
+  .south-contact-service-item {
+    grid-template-columns: 1.75rem 1fr auto !important;
+    padding: 0.55rem 0.7rem !important;
+  }
+
+  .south-contact-card-bottom {
+    grid-template-columns: 1fr !important;
+    gap: 0.75rem !important;
+    margin-top: 4rem !important;
+  }
+
+  .south-contact-card-bottom a:nth-child(2),
+  .south-contact-card-bottom a:nth-child(3) {
+    justify-self: start !important;
+  }
+}
+
+/* =========================================================
+   ABOUT SECTION — SINGLE CONTACT CTA
+   removes footer nav feel and places contact in blank space
+   ========================================================= */
+
+.studio-footer-nav {
+  display: none !important;
+}
+
+.about-contact-cta-wrap {
+  grid-column: 2 !important;
+  grid-row: 2 !important;
+  align-self: start !important;
+  justify-self: start !important;
+  margin-top: clamp(2.4rem, 6vh, 5rem) !important;
+  position: relative !important;
+  z-index: 8 !important;
+}
+
+.about-contact-cta {
+  position: relative !important;
+  display: grid !important;
+  grid-template-columns: auto auto auto !important;
+  align-items: center !important;
+  gap: 1rem !important;
+
+  width: fit-content !important;
+  min-width: clamp(12rem, 17vw, 17rem) !important;
+
+  padding: 1rem 1.1rem !important;
+  border: 1px solid rgba(232, 222, 207, 0.12) !important;
+  background: rgba(232, 222, 207, 0.025) !important;
+  color: rgba(232, 222, 207, 0.82) !important;
+
+  text-decoration: none !important;
+  overflow: hidden !important;
+
+  transition:
+    transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.35s ease,
+    background 0.35s ease,
+    color 0.35s ease !important;
+}
+
+.about-contact-cta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(156, 171, 130, 0.12);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.about-contact-cta::after {
+  content: "";
+  position: absolute;
+  left: 1.1rem;
+  right: 1.1rem;
+  bottom: 0.72rem;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.28;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.about-contact-cta:hover {
+  transform: translateY(-0.25rem) !important;
+  border-color: rgba(156, 171, 130, 0.42) !important;
+  background: rgba(156, 171, 130, 0.06) !important;
+  color: rgba(232, 222, 207, 0.96) !important;
+}
+
+.about-contact-cta:hover::before {
+  transform: scaleX(1);
+}
+
+.about-contact-cta:hover::after {
+  transform: scaleX(1);
+}
+
+.about-contact-cta-index,
+.about-contact-cta-text,
+.about-contact-cta-arrow {
+  position: relative;
+  z-index: 1;
+}
+
+.about-contact-cta-index {
+  font-size: 0.62rem;
+  font-weight: 850;
+  letter-spacing: 0.14em;
+  color: rgba(156, 171, 130, 0.7);
+}
+
+.about-contact-cta-text {
+  font-size: clamp(0.78rem, 0.92vw, 0.95rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.about-contact-cta-arrow {
+  justify-self: end;
+  font-size: 0.78rem;
+  opacity: 0.7;
+  transform: translate(-0.2rem, 0.2rem);
+  transition:
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.35s ease;
+}
+
+.about-contact-cta:hover .about-contact-cta-arrow {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+/* Sand mode */
+:root:not([data-south-theme="forest"]) .about-contact-cta {
+  border-color: rgba(49, 64, 40, 0.14) !important;
+  background: rgba(49, 64, 40, 0.025) !important;
+  color: #314028 !important;
+}
+
+:root:not([data-south-theme="forest"]) .about-contact-cta::before {
+  background: rgba(122, 139, 105, 0.11);
+}
+
+:root:not([data-south-theme="forest"]) .about-contact-cta:hover {
+  border-color: rgba(49, 64, 40, 0.34) !important;
+  background: rgba(122, 139, 105, 0.065) !important;
+}
+
+:root:not([data-south-theme="forest"]) .about-contact-cta-index {
+  color: rgba(49, 64, 40, 0.52);
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .about-contact-cta-wrap {
+    grid-column: 1 !important;
+    grid-row: auto !important;
+    margin-top: 1.5rem !important;
+  }
+
+  .about-contact-cta {
+    width: 100% !important;
+    min-width: 0 !important;
+    padding: 1rem !important;
+  }
+}
+
+/* make the about section a positioning context */
+.about-section {
+  position: relative;
+}
+
+.about-grid {
+  position: relative;
+}
+
+/* move the contact button into the open blank area */
+.about-contact-cta-wrap {
+  position: absolute !important;
+  left: clamp(52rem, 62vw, 66rem) !important;
+  top: clamp(24rem, 31vw, 30rem) !important;
+  z-index: 20 !important;
+  margin: 0 !important;
+  align-self: unset !important;
+  justify-self: unset !important;
+}
+
+.about-contact-cta {
+  position: relative !important;
+  display: grid !important;
+  grid-template-columns: auto 1fr auto !important;
+  align-items: center !important;
+  gap: 1rem !important;
+  min-width: 14rem !important;
+  padding: 1rem 1.2rem !important;
+  border: 1px solid rgba(49, 64, 40, 0.14) !important;
+  background: rgba(49, 64, 40, 0.025) !important;
+  color: #314028 !important;
+  text-decoration: none !important;
+  transition:
+    transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.3s ease,
+    background 0.3s ease,
+    box-shadow 0.3s ease !important;
+}
+
+.about-contact-cta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(122, 139, 105, 0.08);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.about-contact-cta:hover {
+  transform: translateY(-4px) !important;
+  border-color: rgba(49, 64, 40, 0.3) !important;
+  background: rgba(122, 139, 105, 0.08) !important;
+  box-shadow: 0 10px 30px rgba(49, 64, 40, 0.08) !important;
+}
+
+.about-contact-cta:hover::before {
+  transform: scaleX(1);
+}
+
+.about-contact-cta-index,
+.about-contact-cta-text,
+.about-contact-cta-arrow {
+  position: relative;
+  z-index: 1;
+}
+
+.about-contact-cta-index {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: rgba(49, 64, 40, 0.52);
+}
+
+.about-contact-cta-text {
+  font-size: 0.88rem;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.about-contact-cta-arrow {
+  font-size: 0.8rem;
+  opacity: 0.7;
+  transition:
+    transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.3s ease;
+}
+
+.about-contact-cta:hover .about-contact-cta-arrow {
+  opacity: 1;
+  transform: translate(3px, -2px);
+}
+
+/* forest mode */
+:root[data-south-theme="forest"] .about-contact-cta {
+  border-color: rgba(232, 222, 207, 0.12) !important;
+  background: rgba(232, 222, 207, 0.025) !important;
+  color: rgba(232, 222, 207, 0.9) !important;
+}
+
+:root[data-south-theme="forest"] .about-contact-cta::before {
+  background: rgba(156, 171, 130, 0.12);
+}
+
+:root[data-south-theme="forest"] .about-contact-cta-index {
+  color: rgba(156, 171, 130, 0.75);
+}
+
+/* mobile fallback */
+@media (max-width: 1100px) {
+  .about-contact-cta-wrap {
+    position: static !important;
+    margin-top: 1.8rem !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .about-contact-cta {
+    min-width: 0 !important;
+    width: 100% !important;
+  }
+}
+
+/* =========================================================
+   FOREST MODE — CONTACT CTA + CONTACT PAGE OVERRIDE
+   keeps contact styling aligned with dark forest mode
+   ========================================================= */
+
+/* About section Contact button in forest mode */
+:root[data-south-theme="forest"] .about-contact-cta {
+  border-color: rgba(232, 222, 207, 0.14) !important;
+  background: rgba(232, 222, 207, 0.035) !important;
+  color: rgba(232, 222, 207, 0.9) !important;
+  box-shadow: none !important;
+}
+
+:root[data-south-theme="forest"] .about-contact-cta::before {
+  background: rgba(156, 171, 130, 0.14) !important;
+}
+
+:root[data-south-theme="forest"] .about-contact-cta::after {
+  background: rgba(232, 222, 207, 0.48) !important;
+}
+
+:root[data-south-theme="forest"] .about-contact-cta:hover {
+  border-color: rgba(156, 171, 130, 0.48) !important;
+  background: rgba(156, 171, 130, 0.08) !important;
+  color: rgba(232, 222, 207, 1) !important;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.24) !important;
+}
+
+:root[data-south-theme="forest"] .about-contact-cta-index {
+  color: rgba(156, 171, 130, 0.8) !important;
+}
+
+:root[data-south-theme="forest"] .about-contact-cta-text {
+  color: rgba(232, 222, 207, 0.92) !important;
+}
+
+:root[data-south-theme="forest"] .about-contact-cta-arrow {
+  color: rgba(232, 222, 207, 0.76) !important;
+}
+
+/* make sure inner spans do not inherit sand green */
+:root[data-south-theme="forest"] .about-contact-cta span {
+  color: inherit;
+}
+
+:root[data-south-theme="forest"] .about-contact-cta .about-contact-cta-index {
+  color: rgba(156, 171, 130, 0.8) !important;
+}
+
+/* Contact page forest mode */
+:root[data-south-theme="forest"] .south-contact-page,
+:root[data-south-theme="forest"] .south-contact-card {
+  background: #06100d !important;
+  color: rgba(232, 222, 207, 0.92) !important;
+}
+
+:root[data-south-theme="forest"] .south-contact-page::after {
+  background: radial-gradient(
+    circle,
+    rgba(156, 171, 130, 0.12) 0%,
+    rgba(156, 171, 130, 0.045) 36%,
+    transparent 68%
+  ) !important;
+  mix-blend-mode: screen !important;
+}
+
+:root[data-south-theme="forest"] .south-contact-card::before {
+  background-image:
+    linear-gradient(to right, rgba(232, 222, 207, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(232, 222, 207, 0.045) 1px, transparent 1px) !important;
+  opacity: 0.4 !important;
+}
+
+:root[data-south-theme="forest"] .south-contact-back {
+  color: rgba(232, 222, 207, 0.92) !important;
+}
+
+:root[data-south-theme="forest"] .south-contact-back:hover {
+  color: #9cab82 !important;
+}
+
+:root[data-south-theme="forest"] .south-contact-card-top p,
+:root[data-south-theme="forest"] .south-contact-lead,
+:root[data-south-theme="forest"] .south-contact-link-text,
+:root[data-south-theme="forest"] .south-contact-service-label,
+:root[data-south-theme="forest"] .south-contact-card-bottom p,
+:root[data-south-theme="forest"] .south-contact-card-bottom a {
+  color: rgba(232, 222, 207, 0.9) !important;
+}
+
+:root[data-south-theme="forest"] .south-contact-link-meta,
+:root[data-south-theme="forest"] .south-contact-service-index {
+  color: rgba(232, 222, 207, 0.38) !important;
+}
+
+:root[data-south-theme="forest"]
+  .south-contact-link:hover
+  .south-contact-link-text,
+:root[data-south-theme="forest"]
+  .south-contact-service-item:hover
+  .south-contact-service-label,
+:root[data-south-theme="forest"] .south-contact-card-bottom a:hover {
+  color: #9cab82 !important;
+}
+
+:root[data-south-theme="forest"] .south-contact-service-item::before {
+  background: rgba(156, 171, 130, 0.12) !important;
+}
+
+:root[data-south-theme="forest"] .south-contact-service-arrow,
+:root[data-south-theme="forest"] .south-contact-link::after {
+  color: #9cab82 !important;
+}
+
+:root[data-south-theme="forest"] .south-contact-portrait {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* =========================================================
+   SOUTH SIDE — GLOBAL PAGE TRANSITION
+   adaptive to sand / forest theme
+   ========================================================= */
+
+:root {
+  --south-transition-bg: #f3f0e8;
+  --south-transition-grid: rgba(17, 17, 17, 0.045);
+  --south-transition-mark: rgba(164, 27, 21, 0.96);
+  --south-transition-shadow: 0 22px 60px rgba(0, 0, 0, 0.12);
+}
+
+:root[data-south-theme="forest"] {
+  --south-transition-bg: #05110d;
+  --south-transition-grid: rgba(232, 222, 207, 0.05);
+  --south-transition-mark: rgba(156, 171, 130, 0.92);
+  --south-transition-shadow: 0 24px 64px rgba(0, 0, 0, 0.36);
+}
+
+.south-transition-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: block;
+  background: var(--south-transition-bg);
+  pointer-events: auto;
+  opacity: 1;
+  visibility: visible;
+  overflow: hidden;
+}
+
+.south-transition-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(
+      to right,
+      var(--south-transition-grid) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      var(--south-transition-grid) 1px,
+      transparent 1px
+    );
+  background-size: minmax(0, 1fr);
+  background-size: 7.2rem 7.2rem;
+  opacity: 0.3;
+}
+
+.south-transition-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.south-transition-media {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: clamp(180px, 18vw, 340px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform, opacity;
+  filter: var(--south-transition-shadow);
+}
+
+.south-transition-image {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  user-select: none;
+  pointer-events: none;
+}
+
+.south-transition-mark {
+  position: absolute;
+  right: clamp(2.8rem, 8vw, 8rem);
+  top: 50%;
+  transform: translateY(-50%);
+  width: clamp(38px, 3vw, 52px);
+  height: clamp(38px, 3vw, 52px);
+  color: var(--south-transition-mark);
+  will-change: transform, opacity;
+}
+
+.south-transition-mark-line,
+.south-transition-mark-ring {
+  position: absolute;
+  display: block;
+}
+
+.south-transition-mark-line-h {
+  left: 0;
+  top: 50%;
+  width: 100%;
+  height: 2px;
+  background: currentColor;
+  transform: translateY(-50%);
+}
+
+.south-transition-mark-line-v {
+  left: 50%;
+  top: 0;
+  width: 2px;
+  height: 100%;
+  background: currentColor;
+  transform: translateX(-50%);
+}
+
+.south-transition-mark-ring-outer {
+  inset: 7px;
+  border: 2px solid currentColor;
+  border-radius: 999px;
+}
+
+.south-transition-mark-ring-inner {
+  inset: 16px;
+  border: 2px solid currentColor;
+  border-radius: 999px;
+}
+
+@media (max-width: 900px) {
+  .south-transition-media {
+    width: clamp(160px, 38vw, 260px);
+  }
+
+  .south-transition-mark {
+    right: 2rem;
+    top: auto;
+    bottom: 2.4rem;
+    transform: none;
+    width: 40px;
+    height: 40px;
+  }
+
+  .south-transition-grid {
+    background-size: 4.4rem 4.4rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .south-transition-overlay,
+  .south-transition-media,
+  .south-transition-mark,
+  .south-transition-grid {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.philosophy-image-stack {
+  position: absolute;
+  top: 8.5rem;
+  right: 3.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.9rem;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.philosophy-thumb {
+  position: relative;
+  width: clamp(96px, 9vw, 168px);
+  aspect-ratio: 3 / 4;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  overflow: visible;
+}
+
+.philosophy-thumb-one {
+  transform: translateX(0);
+}
+
+.philosophy-thumb-two {
+  transform: translateX(-0.35rem);
+}
+
+.philosophy-thumb-three {
+  transform: translateX(-0.7rem);
+}
+
+.philosophy-thumb-image {
+  object-fit: contain;
+  object-position: center;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  filter: none !important;
+  mix-blend-mode: normal !important;
+  opacity: 1 !important;
+}
+
+.philosophy-thumb::before,
+.philosophy-thumb::after {
+  display: none !important;
+  content: none !important;
+}
+
+@media (max-width: 1100px) {
+  .philosophy-image-stack {
+    top: 7rem;
+    right: 2rem;
+    gap: 0.75rem;
+  }
+
+  .philosophy-thumb {
+    width: clamp(82px, 10vw, 132px);
+  }
+}
+
+@media (max-width: 900px) {
+  .philosophy-image-stack {
+    position: static;
+    margin-top: 2rem;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: flex-end;
+    gap: 0.75rem;
+    pointer-events: none;
+  }
+
+  .philosophy-thumb,
+  .philosophy-thumb-one,
+  .philosophy-thumb-two,
+  .philosophy-thumb-three {
+    transform: none;
+  }
+
+  .philosophy-thumb {
+    width: 84px;
+  }
+}
+
+.philosophy-image-stack {
+  position: absolute;
+  top: 7.5rem;
+  right: 2.75rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1rem;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.philosophy-thumb {
+  position: relative;
+  width: clamp(92px, 8vw, 148px);
+  height: clamp(132px, 11vw, 220px);
+  flex: none;
+  overflow: visible !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.philosophy-thumb-image {
+  object-fit: contain !important;
+  object-position: center center !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  filter: none !important;
+}
+
+.philosophy-thumb::before,
+.philosophy-thumb::after {
+  display: none !important;
+  content: none !important;
+}
+
+.philosophy-thumb-one {
+  transform: translateX(0);
+}
+
+.philosophy-thumb-two {
+  transform: translateX(-0.15rem);
+}
+
+.philosophy-thumb-three {
+  transform: translateX(-0.3rem);
+}
+
+/* make sure no parent is clipping them */
+.philosophy-page,
+.philosophy-layout,
+.philosophy-panel,
+.philosophy-main {
+  overflow: visible;
+}
+
+@media (max-width: 1100px) {
+  .philosophy-image-stack {
+    right: 1.75rem;
+    gap: 0.85rem;
+  }
+
+  .philosophy-thumb {
+    width: clamp(82px, 9vw, 118px);
+    height: clamp(118px, 13vw, 170px);
+  }
+}
+
+@media (max-width: 900px) {
+  .philosophy-image-stack {
+    position: static;
+    margin-top: 2rem;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: flex-end;
+    gap: 0.75rem;
+  }
+
+  .philosophy-thumb,
+  .philosophy-thumb-one,
+  .philosophy-thumb-two,
+  .philosophy-thumb-three {
+    transform: none;
+  }
+
+  .philosophy-thumb {
+    width: 82px;
+    height: 112px;
+  }
+}
+
+/* =========================================================
+   PHILOSOPHY IMAGE STACK — CONTROLLED ROTATING IMAGES
+   frameless / colour / individual 3s transitions
+   ========================================================= */
+
+.philosophy-image-stack {
+  position: absolute;
+  top: 7.5rem;
+  right: 2.75rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1.15rem;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.philosophy-thumb {
+  position: relative;
+  width: clamp(92px, 8vw, 148px);
+  height: clamp(132px, 11vw, 220px);
+  flex: none;
+  overflow: visible !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.philosophy-thumb-1 {
+  transform: translateX(0);
+}
+
+.philosophy-thumb-2 {
+  transform: translateX(-0.2rem);
+}
+
+.philosophy-thumb-3 {
+  transform: translateX(-0.4rem);
+}
+
+.philosophy-thumb-image {
+  object-fit: contain !important;
+  object-position: center center !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  filter: none !important;
+  mix-blend-mode: normal !important;
+  opacity: 1 !important;
+  animation: philosophyImageReveal 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.philosophy-thumb::before,
+.philosophy-thumb::after {
+  display: none !important;
+  content: none !important;
+}
+
+.philosophy-thumb-dot {
+  position: absolute;
+  right: -0.65rem;
+  top: 50%;
+  width: 0.22rem;
+  height: 0.22rem;
+  border-radius: 999px;
+  background: rgba(49, 64, 40, 0.48);
+  transform: translateY(-50%) scale(0.7);
+  opacity: 0.55;
+  animation: philosophyDotPulse 3s ease-in-out infinite;
+}
+
+:root[data-south-theme="forest"] .philosophy-thumb-dot {
+  background: rgba(156, 171, 130, 0.7);
+}
+
+@keyframes philosophyImageReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+    filter: blur(8px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes philosophyDotPulse {
+  0%,
+  100% {
+    opacity: 0.38;
+    transform: translateY(-50%) scale(0.7);
+  }
+
+  50% {
+    opacity: 1;
+    transform: translateY(-50%) scale(1);
+  }
+}
+
+/* make sure no parent clips the images */
+.philosophy-page,
+.philosophy-layout,
+.philosophy-panel,
+.philosophy-main {
+  overflow: visible !important;
+}
+
+@media (max-width: 1100px) {
+  .philosophy-image-stack {
+    right: 1.75rem;
+    gap: 0.85rem;
+  }
+
+  .philosophy-thumb {
+    width: clamp(82px, 9vw, 118px);
+    height: clamp(118px, 13vw, 170px);
+  }
+}
+
+@media (max-width: 900px) {
+  .philosophy-image-stack {
+    position: static;
+    margin-top: 2rem;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: flex-end;
+    gap: 0.75rem;
+  }
+
+  .philosophy-thumb,
+  .philosophy-thumb-1,
+  .philosophy-thumb-2,
+  .philosophy-thumb-3 {
+    transform: none;
+  }
+
+  .philosophy-thumb {
+    width: 82px;
+    height: 112px;
+  }
+}
+
+/* =========================================================
+   SOUTH SIDE — INITIAL + PAGE TRANSITION LOADER
+   10 second first opening / faster page transitions
+   ========================================================= */
+
+.south-loader {
+  --loader-bg: #f5f1ea;
+  --loader-text: #314028;
+  --loader-muted: rgba(49, 64, 40, 0.5);
+  --loader-grid: rgba(49, 64, 40, 0.045);
+  --loader-mark: #a41b15;
+  --loader-line: rgba(49, 64, 40, 0.18);
+
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--loader-bg);
+  color: var(--loader-text);
+  pointer-events: auto;
+}
+
+.south-loader[data-theme="forest"] {
+  --loader-bg: #06100d;
+  --loader-text: rgba(232, 222, 207, 0.92);
+  --loader-muted: rgba(232, 222, 207, 0.46);
+  --loader-grid: rgba(232, 222, 207, 0.05);
+  --loader-mark: #9cab82;
+  --loader-line: rgba(232, 222, 207, 0.14);
+}
+
+.south-loader-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, var(--loader-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--loader-grid) 1px, transparent 1px);
+  background-size: 7.2rem 7.2rem;
+  opacity: 0.75;
+}
+
+.south-loader-inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+}
+
+.south-loader-brand {
+  position: absolute;
+  top: clamp(1.5rem, 2.3vw, 2.3rem);
+  left: 50%;
+  margin: 0;
+  transform: translateX(-50%);
+  color: var(--loader-text);
+  font-size: clamp(1rem, 1.45vw, 1.5rem);
+  font-weight: 950;
+  line-height: 0.9;
+  letter-spacing: -0.065em;
+  text-transform: uppercase;
+}
+
+.south-loader-image-shell {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: clamp(11rem, 18vw, 22rem);
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform, opacity;
+}
+
+.south-loader-image {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  filter: none !important;
+  mix-blend-mode: normal !important;
+  user-select: none;
+  pointer-events: none;
+}
+
+.south-loader-mark {
+  position: absolute;
+  right: clamp(2.2rem, 9vw, 10rem);
+  top: 50%;
+  width: clamp(2.4rem, 3.4vw, 4rem);
+  height: clamp(2.4rem, 3.4vw, 4rem);
+  color: var(--loader-mark);
+  transform: translateY(-50%);
+  will-change: transform, opacity;
+}
+
+.south-loader-mark-line,
+.south-loader-mark-ring {
+  position: absolute;
+  display: block;
+}
+
+.south-loader-mark-line-h {
+  left: 0;
+  top: 50%;
+  width: 100%;
+  height: 2px;
+  background: currentColor;
+  transform: translateY(-50%);
+}
+
+.south-loader-mark-line-v {
+  left: 50%;
+  top: 0;
+  width: 2px;
+  height: 100%;
+  background: currentColor;
+  transform: translateX(-50%);
+}
+
+.south-loader-mark-ring-outer {
+  inset: 0.42rem;
+  border: 2px solid currentColor;
+  border-radius: 999px;
+}
+
+.south-loader-mark-ring-inner {
+  inset: 1.05rem;
+  border: 2px solid currentColor;
+  border-radius: 999px;
+}
+
+.south-loader-meta {
+  position: absolute;
+  left: clamp(1.5rem, 2.5vw, 2.5rem);
+  bottom: clamp(1.5rem, 2.5vw, 2.5rem);
+  display: flex;
+  align-items: center;
+  gap: clamp(1.4rem, 3vw, 3rem);
+  color: var(--loader-muted);
+  font-size: 0.68rem;
+  font-weight: 850;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.south-loader-progress {
+  position: absolute;
+  left: clamp(1.5rem, 2.5vw, 2.5rem);
+  right: clamp(1.5rem, 2.5vw, 2.5rem);
+  bottom: clamp(4.25rem, 5.5vw, 5.8rem);
+  height: 1px;
+  background: var(--loader-line);
+  overflow: hidden;
+}
+
+.south-loader-progress span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--loader-text);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+/* Disable the old orange Contact word loader */
+.south-contact-intro {
+  display: none !important;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .south-loader-grid {
+    background-size: 4.4rem 4.4rem;
+  }
+
+  .south-loader-image-shell {
+    width: clamp(10rem, 44vw, 16rem);
+  }
+
+  .south-loader-mark {
+    right: 1.4rem;
+    top: auto;
+    bottom: 6.2rem;
+    transform: none;
+    width: 2.6rem;
+    height: 2.6rem;
+  }
+
+  .south-loader-meta {
+    left: 1.25rem;
+    right: 1.25rem;
+    bottom: 1.35rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.45rem;
+    font-size: 0.58rem;
+  }
+
+  .south-loader-progress {
+    left: 1.25rem;
+    right: 1.25rem;
+    bottom: 5.1rem;
+  }
+}
+
+/* =========================================================
+   SOUTH SIDE — STABLE CUSTOM CURSOR FIX
+   prevents cursor disappearing / keeps it above all layers
+   ========================================================= */
+
+@media (pointer: fine) {
+  html.south-cursor-ready,
+  html.south-cursor-ready body,
+  html.south-cursor-ready a,
+  html.south-cursor-ready button,
+  html.south-cursor-ready input,
+  html.south-cursor-ready textarea,
+  html.south-cursor-ready select,
+  html.south-cursor-ready summary,
+  html.south-cursor-ready [role="button"] {
+    cursor: none !important;
+  }
+}
+
+.south-custom-cursor {
+  --cursor-color: #a41b15;
+  --cursor-size: 3.75rem;
+
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 2147483647;
+  width: var(--cursor-size);
+  height: var(--cursor-size);
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  color: var(--cursor-color);
+  transform: translate3d(-100px, -100px, 0);
+  transform-origin: center;
+  transition:
+    opacity 0.18s ease,
+    visibility 0.18s ease,
+    color 0.25s ease,
+    filter 0.25s ease;
+  will-change: transform, opacity;
+  mix-blend-mode: normal;
+}
+
+.south-custom-cursor[data-visible="true"] {
+  opacity: 1;
+  visibility: visible;
+}
+
+.south-custom-cursor[data-pointer="true"] {
+  filter: drop-shadow(0 8px 18px rgba(164, 27, 21, 0.22));
+}
+
+.south-custom-cursor[data-pressed="true"] {
+  filter: drop-shadow(0 4px 10px rgba(164, 27, 21, 0.2));
+}
+
+.south-custom-cursor-line,
+.south-custom-cursor-ring,
+.south-custom-cursor-dot {
+  position: absolute;
+  display: block;
+}
+
+.south-custom-cursor-line-h {
+  left: 0;
+  top: 50%;
+  width: 100%;
+  height: 2px;
+  background: currentColor;
+  transform: translateY(-50%);
+}
+
+.south-custom-cursor-line-v {
+  left: 50%;
+  top: 0;
+  width: 2px;
+  height: 100%;
+  background: currentColor;
+  transform: translateX(-50%);
+}
+
+.south-custom-cursor-ring-outer {
+  inset: 0.55rem;
+  border: 2px solid currentColor;
+  border-radius: 999px;
+}
+
+.south-custom-cursor-ring-inner {
+  inset: 1.28rem;
+  border: 2px solid currentColor;
+  border-radius: 999px;
+}
+
+.south-custom-cursor-dot {
+  left: 50%;
+  top: 50%;
+  width: 0.32rem;
+  height: 0.32rem;
+  border-radius: 999px;
+  background: currentColor;
+  transform: translate(-50%, -50%);
+}
+
+:root[data-south-theme="forest"] .south-custom-cursor {
+  --cursor-color: #9cab82;
+}
+
+.south-loader ~ .south-custom-cursor,
+.south-custom-cursor {
+  z-index: 2147483647 !important;
+}
+
+/* Mobile / touch devices should use normal browser behaviour */
+@media (pointer: coarse), (max-width: 1024px) {
+  .south-custom-cursor {
+    display: none !important;
+  }
+
+  html,
+  body,
+  a,
+  button,
+  input,
+  textarea,
+  select,
+  summary,
+  [role="button"] {
+    cursor: auto !important;
+  }
+}
+
+

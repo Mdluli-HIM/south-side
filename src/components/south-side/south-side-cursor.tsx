@@ -1,144 +1,129 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import gsap from "gsap";
-
-type CursorMode = "default" | "active" | "drag";
+import { useEffect, useRef } from "react";
 
 export default function SouthSideCursor() {
-  const cursorRef = useRef<HTMLDivElement>(null);
-  const [mode, setMode] = useState<CursorMode>("default");
+  const cursorRef = useRef<HTMLDivElement | null>(null);
+  const rafRef = useRef<number | null>(null);
+
+  const target = useRef({ x: 0, y: 0 });
+  const current = useRef({ x: 0, y: 0 });
+  const isPointer = useRef(false);
+  const isPressed = useRef(false);
 
   useEffect(() => {
-    const cursorElement = cursorRef.current;
+    const cursor = cursorRef.current;
+    if (!cursor) return;
 
-    if (!cursorElement) return;
+    const isFinePointer = window.matchMedia("(pointer: fine)").matches;
 
-    const canUseCursor =
-      window.matchMedia("(hover: hover)").matches &&
-      window.matchMedia("(pointer: fine)").matches;
+    if (!isFinePointer) {
+      cursor.style.display = "none";
+      return;
+    }
 
-    if (!canUseCursor) return;
+    document.documentElement.classList.add("south-cursor-ready");
 
-    const cursor = cursorElement;
+    const clickableSelector =
+      'a, button, input, textarea, select, summary, [role="button"], [data-cursor], .cross-nav-button, .about-contact-cta, .south-contact-service-item, .south-contact-link';
 
-    const moveX = gsap.quickTo(cursor, "x", {
-      duration: 0.18,
-      ease: "power3.out",
-    });
-
-    const moveY = gsap.quickTo(cursor, "y", {
-      duration: 0.18,
-      ease: "power3.out",
-    });
-
-    gsap.set(cursor, {
-      xPercent: -50,
-      yPercent: -50,
-      opacity: 1,
-    });
-
-    function getCursorMode(target: EventTarget | null): CursorMode {
-      if (!(target instanceof HTMLElement)) return "default";
-
-      const interactive = target.closest(
-        "a, button, [data-cursor], input, textarea, select",
-      ) as HTMLElement | null;
-
-      if (!interactive) return "default";
-
-      const customCursor = interactive.getAttribute("data-cursor");
-
-      if (customCursor?.toLowerCase() === "drag") {
-        return "drag";
+    const setCursorState = (eventTarget: EventTarget | null) => {
+      if (!(eventTarget instanceof HTMLElement)) {
+        isPointer.current = false;
+        cursor.dataset.pointer = "false";
+        return;
       }
 
-      return "active";
-    }
+      const clickable = eventTarget.closest(clickableSelector);
+      isPointer.current = Boolean(clickable);
+      cursor.dataset.pointer = clickable ? "true" : "false";
+    };
 
-    function handleMouseMove(event: MouseEvent) {
-      moveX(event.clientX);
-      moveY(event.clientY);
-      setMode(getCursorMode(event.target));
-    }
+    const handlePointerMove = (event: PointerEvent) => {
+      target.current.x = event.clientX;
+      target.current.y = event.clientY;
 
-    function handleMouseDown() {
-      cursor.classList.add("is-pressed");
-    }
+      cursor.dataset.visible = "true";
+      setCursorState(event.target);
+    };
 
-    function handleMouseUp() {
-      cursor.classList.remove("is-pressed");
-    }
+    const handlePointerOver = (event: PointerEvent) => {
+      cursor.dataset.visible = "true";
+      setCursorState(event.target);
+    };
 
-    function handleWindowLeave() {
-      cursor.classList.add("is-hidden");
-      cursor.classList.remove("is-pressed");
-      setMode("default");
-    }
+    const handlePointerLeaveWindow = () => {
+      cursor.dataset.visible = "false";
+    };
 
-    function handleWindowEnter() {
-      cursor.classList.remove("is-hidden");
-    }
+    const handlePointerEnterWindow = () => {
+      cursor.dataset.visible = "true";
+    };
 
-    window.addEventListener("mousemove", handleMouseMove);
-    window.addEventListener("mousedown", handleMouseDown);
-    window.addEventListener("mouseup", handleMouseUp);
-    document.addEventListener("mouseleave", handleWindowLeave);
-    document.addEventListener("mouseenter", handleWindowEnter);
+    const handlePointerDown = () => {
+      isPressed.current = true;
+      cursor.dataset.pressed = "true";
+    };
 
-    gsap.fromTo(
-      cursor,
-      {
-        opacity: 0,
-        scale: 0.72,
-      },
-      {
-        opacity: 1,
-        scale: 1,
-        duration: 0.5,
-        ease: "power3.out",
-      },
-    );
+    const handlePointerUp = () => {
+      isPressed.current = false;
+      cursor.dataset.pressed = "false";
+    };
+
+    const animate = () => {
+      const speed = isPointer.current ? 0.32 : 0.22;
+
+      current.current.x += (target.current.x - current.current.x) * speed;
+      current.current.y += (target.current.y - current.current.y) * speed;
+
+      const pointerScale = isPointer.current ? 1.18 : 1;
+      const pressedScale = isPressed.current ? 0.86 : 1;
+      const scale = pointerScale * pressedScale;
+
+      cursor.style.transform = `translate3d(${current.current.x}px, ${current.current.y}px, 0) translate(-50%, -50%) scale(${scale})`;
+
+      rafRef.current = window.requestAnimationFrame(animate);
+    };
+
+    document.addEventListener("pointermove", handlePointerMove);
+    document.addEventListener("pointerover", handlePointerOver);
+    document.addEventListener("pointerdown", handlePointerDown);
+    document.addEventListener("pointerup", handlePointerUp);
+    document.addEventListener("mouseleave", handlePointerLeaveWindow);
+    document.addEventListener("mouseenter", handlePointerEnterWindow);
+
+    rafRef.current = window.requestAnimationFrame(animate);
 
     return () => {
-      window.removeEventListener("mousemove", handleMouseMove);
-      window.removeEventListener("mousedown", handleMouseDown);
-      window.removeEventListener("mouseup", handleMouseUp);
-      document.removeEventListener("mouseleave", handleWindowLeave);
-      document.removeEventListener("mouseenter", handleWindowEnter);
+      document.documentElement.classList.remove("south-cursor-ready");
+
+      document.removeEventListener("pointermove", handlePointerMove);
+      document.removeEventListener("pointerover", handlePointerOver);
+      document.removeEventListener("pointerdown", handlePointerDown);
+      document.removeEventListener("pointerup", handlePointerUp);
+      document.removeEventListener("mouseleave", handlePointerLeaveWindow);
+      document.removeEventListener("mouseenter", handlePointerEnterWindow);
+
+      if (rafRef.current) {
+        window.cancelAnimationFrame(rafRef.current);
+      }
     };
   }, []);
 
   return (
     <div
       ref={cursorRef}
-      className={`south-cursor south-cursor-${mode}`}
+      className="south-custom-cursor"
+      data-visible="false"
+      data-pointer="false"
+      data-pressed="false"
       aria-hidden="true"
     >
-      <svg
-        className="south-cursor-mark"
-        viewBox="0 0 120 120"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        {/* outer cross lines */}
-        <path d="M60 3 L60 25" />
-        <path d="M60 95 L60 117" />
-        <path d="M3 60 L25 60" />
-        <path d="M95 60 L117 60" />
-
-        {/* outer ring */}
-        <circle cx="60" cy="60" r="33" />
-
-        {/* inner ring */}
-        <circle cx="60" cy="60" r="16.5" />
-
-        {/* inner cross spokes */}
-        <path d="M60 27 L60 43" />
-        <path d="M60 77 L60 93" />
-        <path d="M27 60 L43 60" />
-        <path d="M77 60 L93 60" />
-      </svg>
+      <span className="south-custom-cursor-line south-custom-cursor-line-h" />
+      <span className="south-custom-cursor-line south-custom-cursor-line-v" />
+      <span className="south-custom-cursor-ring south-custom-cursor-ring-outer" />
+      <span className="south-custom-cursor-ring south-custom-cursor-ring-inner" />
+      <span className="south-custom-cursor-dot" />
     </div>
   );
 }

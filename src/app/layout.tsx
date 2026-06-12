@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import "./globals.css";
+
+import { SouthSideLoaderSystem } from "@/components/south-side/south-side-loader-system";
 import SouthSideGlobalNav from "@/components/south-side/south-side-global-nav";
 import SouthSideCursor from "@/components/south-side/south-side-cursor";
 
 export const metadata: Metadata = {
   title: "South Side",
-  description: "Cape Town clothing design company.",
+  description: "South Side clothing studio",
 };
 
 export default function RootLayout({
@@ -15,7 +17,8 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body>
+      <body suppressHydrationWarning>
+        <SouthSideLoaderSystem />
         <SouthSideGlobalNav />
         <SouthSideCursor />
         {children}

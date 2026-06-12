@@ -9,7 +9,7 @@ const globalMenuLinks = [
   {
     label: "Shop",
     href: "/shop",
-    image: "/images/sections/hero/hero-look-02.png",
+    image: "/images/sections/philosophy/philosophy-03.png",
   },
   {
     label: "Studio",
@@ -24,7 +24,7 @@ const globalMenuLinks = [
   {
     label: "Archive",
     href: "/studio/archive",
-    image: "/images/sections/studio/gallery/studio-gallery-07.png",
+    image: "/images/sections/collection/collection-look-01.png",
   },
 ];
 

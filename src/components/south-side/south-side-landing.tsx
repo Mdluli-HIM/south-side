@@ -58,6 +58,51 @@ const products = [
   },
 ];
 
+const philosophyImageSets = [
+  [
+    {
+      src: "/images/sections/philosophy/philosophy-01.png",
+      alt: "South Side philosophy dark garment",
+    },
+    {
+      src: "/images/sections/hero/hero-look-01.png",
+      alt: "South Side dark hero look",
+    },
+    {
+      src: "/images/collection/collection-image.png",
+      alt: "South Side collection study",
+    },
+  ],
+  [
+    {
+      src: "/images/sections/philosophy/philosophy-02.png",
+      alt: "South Side philosophy white garment",
+    },
+    {
+      src: "/images/sections/hero/hero-look-02.png",
+      alt: "South Side white hero look",
+    },
+    {
+      src: "/images/collection/collection-image.png",
+      alt: "South Side collection look",
+    },
+  ],
+  [
+    {
+      src: "/images/collection/collection-image.png",
+      alt: "South Side collection figure",
+    },
+    {
+      src: "/images/sections/philosophy/philosophy-01.png",
+      alt: "South Side archive garment",
+    },
+    {
+      src: "/images/sections/philosophy/philosophy-02.png",
+      alt: "South Side uniform garment",
+    },
+  ],
+];
+
 const menuLinks = [
   {
     label: "Shop",
@@ -160,6 +205,40 @@ export default function SouthSideLanding() {
   const [collectionView, setCollectionView] = useState<"main" | "hidden">(
     "main",
   );
+
+  const [philosophyImageIndexes, setPhilosophyImageIndexes] = useState([
+    0, 0, 0,
+  ]);
+
+  useEffect(() => {
+    const timers = philosophyImageSets.map((_, imageSlot) => {
+      const startDelay = imageSlot * 700;
+
+      let interval: ReturnType<typeof setInterval>;
+
+      const timeout = setTimeout(() => {
+        interval = setInterval(() => {
+          setPhilosophyImageIndexes((current) => {
+            const next = [...current];
+
+            next[imageSlot] =
+              (next[imageSlot] + 1) % philosophyImageSets[imageSlot].length;
+
+            return next;
+          });
+        }, 3000);
+      }, startDelay);
+
+      return () => {
+        clearTimeout(timeout);
+        clearInterval(interval);
+      };
+    });
+
+    return () => {
+      timers.forEach((cleanup) => cleanup());
+    };
+  }, []);
 
   const methodPrinciples = [
     {
@@ -1544,33 +1623,26 @@ export default function SouthSideLanding() {
             </p>
           </div>
 
-          <div className="philosophy-image-stack">
-            <div className="philosophy-thumb philosophy-thumb-one">
-              <Image
-                src="/images/sections/philosophy/philosophy-01.png"
-                alt="South Side philosophy detail"
-                fill
-                sizes="120px"
-              />
-            </div>
+          <div className="philosophy-image-stack" aria-hidden="true">
+            {philosophyImageSets.map((imageSet, stackIndex) => {
+              const activeImage = imageSet[philosophyImageIndexes[stackIndex]];
 
-            <div className="philosophy-thumb philosophy-thumb-two">
-              <Image
-                src="/images/sections/philosophy/philosophy-02.png"
-                alt="South Side philosophy garment"
-                fill
-                sizes="120px"
-              />
-            </div>
-
-            <div className="philosophy-thumb philosophy-thumb-three">
-              <Image
-                src="/images/sections/philosophy/philosophy-03.png"
-                alt="South Side philosophy texture"
-                fill
-                sizes="120px"
-              />
-            </div>
+              return (
+                <div
+                  key={`philosophy-stack-${stackIndex}`}
+                  className={`philosophy-thumb philosophy-thumb-${stackIndex + 1}`}
+                >
+                  <Image
+                    key={`${stackIndex}-${activeImage.src}`}
+                    src={activeImage.src}
+                    alt={activeImage.alt}
+                    fill
+                    className="philosophy-thumb-image"
+                    sizes="(max-width: 900px) 88px, 180px"
+                  />
+                </div>
+              );
+            })}
           </div>
 
           <div className="philosophy-page-footer">
@@ -1587,8 +1659,6 @@ export default function SouthSideLanding() {
 
           <div className="method-editorial-grid">
             <div className="method-copy method-copy-main">
-              <p className="method-kicker">South Side / Motion language</p>
-
               <h2 className="philosophy-title method-heading">
                 <span className="method-heading-line">
                   <span>How</span>
@@ -1705,40 +1775,17 @@ export default function SouthSideLanding() {
             <div className="studio-video-scan" aria-hidden="true" />
           </div>
         </div>
-
-        <footer
-          className="south-footer south-footer-compact"
-          aria-label="South Side footer navigation"
-        >
-          <nav className="south-footer-nav" aria-label="Footer links">
-            <Link href="/contact" className="south-footer-link">
-              Contact
-            </Link>
-
-            <Link href="/terms" className="south-footer-link">
-              Terms
-            </Link>
-
-            <Link href="/privacy" className="south-footer-link">
-              Privacy
-            </Link>
-
-            <Link href="/accessibility" className="south-footer-link">
-              Accessibility
-            </Link>
-
-            <Link href="/do-not-sell" className="south-footer-link">
-              DNSMPI
-            </Link>
-
-            <button
-              type="button"
-              className="south-footer-link south-footer-button"
-            >
-              Cookies
-            </button>
-          </nav>
-        </footer>
+        <div className="about-contact-cta-wrap">
+          <Link
+            href="/contact"
+            className="about-contact-cta"
+            data-cursor="CONTACT"
+          >
+            <span className="about-contact-cta-index">01</span>
+            <span className="about-contact-cta-text">Contact</span>
+            <span className="about-contact-cta-arrow">↗</span>
+          </Link>
+        </div>
       </section>
 
       {menuOpen && (

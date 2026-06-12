@@ -425,7 +425,6 @@ export default function SouthSideProductDetail({
         data-cursor="PREVIOUS PRODUCT"
         onClick={() => navigateProduct("previous")}
       >
-        <span>Previous product</span>
         <strong>{previousProduct.code}</strong>
       </button>
 
@@ -435,7 +434,6 @@ export default function SouthSideProductDetail({
         data-cursor="NEXT PRODUCT"
         onClick={() => navigateProduct("next")}
       >
-        <span>Next product</span>
         <strong>{nextProduct.code}</strong>
       </button>
 
@@ -506,10 +504,7 @@ export default function SouthSideProductDetail({
               aria-label={
                 detailsOpen ? "Close product details" : "Open product details"
               }
-            >
-              <span />
-              <span />
-            </button>
+            ></button>
           </div>
         </div>
       </section>
