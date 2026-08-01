@@ -39,19 +39,19 @@ function getProductStory(product: ShopProduct) {
     year: editorialProduct.year || "2026",
     story:
       editorialProduct.story ||
-      `${product.name} is built through South Side's quiet design language — controlled proportion, minimal styling, and everyday street presence.`,
+      `${product.name} is crafted through Xibelani's traditional design language — gathered volume, vibrant colour, rhythmic motion, and Tsonga heritage.`,
     note:
       editorialProduct.note ||
-      "Designed as a quiet object first. Worn as a garment second.",
+      "Designed for dance first. Worn for celebration second.",
     materials: editorialProduct.materials || [
-      "Heavy cotton surface",
-      "Muted colour treatment",
-      "Soft structure",
+      "Salempur or wool fabric",
+      "Vibrant colour treatment",
+      "Gathered waist construction",
     ],
     details: editorialProduct.details || [
-      "Minimal construction",
-      "Quiet streetwear silhouette",
-      "Cape Town design language",
+      "Traditional tiered structure",
+      "Rhythmic dance silhouette",
+      "Limpopo & Mpumalanga heritage",
       "Order through Instagram",
     ],
   };
@@ -100,7 +100,7 @@ export default function SouthSideProductDetail({
   const thirdImage = galleryImages[2] || secondImage;
 
   const instagramOrderUrl = useMemo(() => {
-    const message = `Hi South Side, I want to order ${product.code} (${product.name}). My size is:`;
+    const message = `Hi Xibelani, I want to order ${product.code} (${product.name}). My size is:`;
     return `${instagramUrl}?text=${encodeURIComponent(message)}`;
   }, [product.code, product.name]);
 
@@ -378,7 +378,7 @@ export default function SouthSideProductDetail({
       tabIndex={-1}
     >
       <Link href="/" className="product-detail-brand" data-cursor="HOME">
-        SOUTH SIDE
+        XIBELANI
       </Link>
 
       <a

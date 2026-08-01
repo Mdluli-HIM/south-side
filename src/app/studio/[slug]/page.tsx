@@ -40,12 +40,12 @@ export async function generateMetadata({ params }: StudioPageProps) {
 
   if (!item) {
     return {
-      title: "Studio Archive — South Side",
+      title: "Heritage Archive — Xibelani",
     };
   }
 
   return {
-    title: `${item.title} — South Side Studio`,
+    title: `${item.title} — Xibelani Heritage`,
     description: item.intro,
   };
 }

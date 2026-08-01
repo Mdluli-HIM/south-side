@@ -1,10 +1,10 @@
-export const instagramUrl = "https://www.instagram.com/southside.studio/";
+export const instagramUrl = "https://www.instagram.com/xibelani.traditional/";
 
 export type ShopCategory =
   | "new"
-  | "outerwear"
-  | "tops"
-  | "bottoms"
+  | "traditional"
+  | "modern"
+  | "bridal"
   | "accessories";
 
 export type ProductCategory = Exclude<ShopCategory, "new">;
@@ -22,19 +22,19 @@ export type ShopProduct = {
 
 export const categories = [
   { label: "New", value: "new" },
-  { label: "Outerwear", value: "outerwear" },
-  { label: "Tops", value: "tops" },
-  { label: "Bottoms", value: "bottoms" },
+  { label: "Traditional", value: "traditional" },
+  { label: "Modern", value: "modern" },
+  { label: "Bridal", value: "bridal" },
   { label: "Accessories", value: "accessories" },
 ] as const;
 
 export const shopProducts: ShopProduct[] = [
   {
-    code: "SS-01",
-    slug: "ss-01",
-    name: "Dove Hoodie",
-    category: "tops",
-    price: "R 1,500",
+    code: "XB-01",
+    slug: "xb-01",
+    name: "Classic Xibelani",
+    category: "traditional",
+    price: "R 2,800",
     image: "/images/shop/ss-01.png",
     gallery: [
       "/images/shop/ss-01.png",
@@ -44,11 +44,11 @@ export const shopProducts: ShopProduct[] = [
     isNew: true,
   },
   {
-    code: "SS-02",
-    slug: "ss-02",
-    name: "Cape Utility Tee",
-    category: "tops",
-    price: "R 650",
+    code: "XB-02",
+    slug: "xb-02",
+    name: "Nceka Waist Layer",
+    category: "traditional",
+    price: "R 1,200",
     image: "/images/shop/ss-02.png",
     gallery: [
       "/images/shop/ss-02.png",
@@ -58,11 +58,11 @@ export const shopProducts: ShopProduct[] = [
     isNew: true,
   },
   {
-    code: "SS-03",
-    slug: "ss-03",
-    name: "Puffer Jacket",
-    category: "outerwear",
-    price: "R 1,850",
+    code: "XB-03",
+    slug: "xb-03",
+    name: "Mini-Xibelani",
+    category: "modern",
+    price: "R 2,400",
     image: "/images/shop/ss-03.png",
     gallery: [
       "/images/shop/ss-03.png",
@@ -72,11 +72,11 @@ export const shopProducts: ShopProduct[] = [
     isNew: true,
   },
   {
-    code: "SS-04",
-    slug: "ss-04",
-    name: "Cropped Bomber",
-    category: "outerwear",
-    price: "R 1,500",
+    code: "XB-04",
+    slug: "xb-04",
+    name: "Disco Mini Set",
+    category: "modern",
+    price: "R 2,600",
     image: "/images/shop/ss-04.png",
     gallery: [
       "/images/shop/ss-04.png",
@@ -86,11 +86,11 @@ export const shopProducts: ShopProduct[] = [
     isNew: true,
   },
   {
-    code: "SS-05",
-    slug: "ss-05",
-    name: "Utility Jacket",
-    category: "outerwear",
-    price: "R 1,650",
+    code: "XB-05",
+    slug: "xb-05",
+    name: "Bridal Couture Set",
+    category: "bridal",
+    price: "R 8,500",
     image: "/images/shop/ss-05.png",
     gallery: [
       "/images/shop/ss-05.png",
@@ -100,11 +100,11 @@ export const shopProducts: ShopProduct[] = [
     isNew: true,
   },
   {
-    code: "SS-06",
-    slug: "ss-06",
-    name: "Shield Glasses",
-    category: "accessories",
-    price: "R 420",
+    code: "XB-06",
+    slug: "xb-06",
+    name: "Beaded Corset",
+    category: "bridal",
+    price: "R 3,200",
     image: "/images/shop/ss-06.png",
     gallery: [
       "/images/shop/ss-06.png",
@@ -114,11 +114,11 @@ export const shopProducts: ShopProduct[] = [
     isNew: true,
   },
   {
-    code: "SS-07",
-    slug: "ss-07",
-    name: "Daily Pack",
-    category: "accessories",
-    price: "R 750",
+    code: "XB-07",
+    slug: "xb-07",
+    name: "Fuchsia Celebration",
+    category: "traditional",
+    price: "R 3,100",
     image: "/images/shop/ss-07.png",
     gallery: [
       "/images/shop/ss-07.png",
@@ -127,11 +127,11 @@ export const shopProducts: ShopProduct[] = [
     ],
   },
   {
-    code: "SS-08",
-    slug: "ss-08",
-    name: "Dove Hoodie Back",
-    category: "tops",
-    price: "R 1,500",
+    code: "XB-08",
+    slug: "xb-08",
+    name: "Harvest Yellow Set",
+    category: "traditional",
+    price: "R 2,900",
     image: "/images/shop/ss-08.png",
     gallery: [
       "/images/shop/ss-08.png",
@@ -140,11 +140,11 @@ export const shopProducts: ShopProduct[] = [
     ],
   },
   {
-    code: "SS-09",
-    slug: "ss-09",
-    name: "Concrete Sweatpant",
-    category: "bottoms",
-    price: "R 1,100",
+    code: "XB-09",
+    slug: "xb-09",
+    name: "Ancestral Blue Set",
+    category: "traditional",
+    price: "R 3,000",
     image: "/images/shop/ss-09.png",
     gallery: [
       "/images/shop/ss-09.png",
@@ -153,11 +153,11 @@ export const shopProducts: ShopProduct[] = [
     ],
   },
   {
-    code: "SS-10",
-    slug: "ss-10",
-    name: "Foam Slide",
-    category: "accessories",
-    price: "R 650",
+    code: "XB-10",
+    slug: "xb-10",
+    name: "Royal Purple Set",
+    category: "bridal",
+    price: "R 3,400",
     image: "/images/shop/ss-10.png",
     gallery: [
       "/images/shop/ss-10.png",
@@ -166,11 +166,11 @@ export const shopProducts: ShopProduct[] = [
     ],
   },
   {
-    code: "SS-11",
-    slug: "ss-11",
-    name: "Field Parka",
-    category: "outerwear",
-    price: "R 1,950",
+    code: "XB-11",
+    slug: "xb-11",
+    name: "Clan Green Set",
+    category: "traditional",
+    price: "R 2,850",
     image: "/images/shop/ss-11.png",
     gallery: [
       "/images/shop/ss-11.png",
@@ -179,11 +179,11 @@ export const shopProducts: ShopProduct[] = [
     ],
   },
   {
-    code: "SS-12",
-    slug: "ss-12",
-    name: "Studio Tote",
-    category: "accessories",
-    price: "R 550",
+    code: "XB-12",
+    slug: "xb-12",
+    name: "Salempur Volume Skirt",
+    category: "traditional",
+    price: "R 2,700",
     image: "/images/shop/ss-12.png",
     gallery: [
       "/images/shop/ss-12.png",
@@ -192,11 +192,11 @@ export const shopProducts: ShopProduct[] = [
     ],
   },
   {
-    code: "SS-13",
-    slug: "ss-13",
-    name: "Washed Tee",
-    category: "tops",
-    price: "R 650",
+    code: "XB-13",
+    slug: "xb-13",
+    name: "Wool Gathered Skirt",
+    category: "traditional",
+    price: "R 3,200",
     image: "/images/shop/ss-13.png",
     gallery: [
       "/images/shop/ss-13.png",
@@ -205,11 +205,11 @@ export const shopProducts: ShopProduct[] = [
     ],
   },
   {
-    code: "SS-14",
-    slug: "ss-14",
-    name: "Stone Crew",
-    category: "tops",
-    price: "R 950",
+    code: "XB-14",
+    slug: "xb-14",
+    name: "Tiered Traditional",
+    category: "traditional",
+    price: "R 3,500",
     image: "/images/shop/ss-14.png",
     gallery: [
       "/images/shop/ss-14.png",
@@ -218,11 +218,11 @@ export const shopProducts: ShopProduct[] = [
     ],
   },
   {
-    code: "SS-15",
-    slug: "ss-15",
-    name: "Zip Hoodie",
-    category: "tops",
-    price: "R 1,300",
+    code: "XB-15",
+    slug: "xb-15",
+    name: "Wedding Ensemble",
+    category: "bridal",
+    price: "R 9,800",
     image: "/images/shop/ss-15.png",
     gallery: [
       "/images/shop/ss-15.png",
@@ -231,11 +231,11 @@ export const shopProducts: ShopProduct[] = [
     ],
   },
   {
-    code: "SS-16",
-    slug: "ss-16",
-    name: "Brown Shell",
-    category: "outerwear",
-    price: "R 1,600",
+    code: "XB-16",
+    slug: "xb-16",
+    name: "Heritage Celebration",
+    category: "traditional",
+    price: "R 3,600",
     image: "/images/shop/ss-16.png",
     gallery: [
       "/images/shop/ss-16.png",
@@ -244,11 +244,11 @@ export const shopProducts: ShopProduct[] = [
     ],
   },
   {
-    code: "SS-17",
-    slug: "ss-17",
-    name: "Washed Denim",
-    category: "bottoms",
-    price: "R 1,250",
+    code: "XB-17",
+    slug: "xb-17",
+    name: "Rites of Passage Set",
+    category: "traditional",
+    price: "R 4,200",
     image: "/images/shop/ss-17.png",
     gallery: [
       "/images/shop/ss-17.png",
@@ -257,11 +257,11 @@ export const shopProducts: ShopProduct[] = [
     ],
   },
   {
-    code: "SS-18",
-    slug: "ss-18",
-    name: "Cap",
+    code: "XB-18",
+    slug: "xb-18",
+    name: "Dance Bead Set",
     category: "accessories",
-    price: "R 380",
+    price: "R 850",
     image: "/images/shop/ss-18.png",
     gallery: [
       "/images/shop/ss-18.png",

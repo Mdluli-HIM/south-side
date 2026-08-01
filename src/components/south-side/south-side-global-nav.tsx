@@ -12,7 +12,7 @@ const globalMenuLinks = [
     image: "/images/sections/philosophy/philosophy-03.png",
   },
   {
-    label: "Studio",
+    label: "Heritage",
     href: "/studio",
     image: "/images/sections/studio/gallery/studio-gallery-02.png",
   },
@@ -23,7 +23,7 @@ const globalMenuLinks = [
   },
   {
     label: "Archive",
-    href: "/studio/archive",
+    href: "/archive",
     image: "/images/sections/collection/collection-look-01.png",
   },
 ];
@@ -278,17 +278,17 @@ export default function SouthSideGlobalNav() {
 
           <div className="south-global-menu-bottom">
             <p>
-              Clothing design company based in Cape Town. Minimal garments.
-              Strong silhouettes. Quiet street energy.
+              Traditional Tsonga attire from Limpopo and Mpumalanga. Voluminous
+              skirts. Vibrant colours. Rhythmic dance energy.
             </p>
 
             <div>
-              <Link href="/shop" onClick={closeMenu}>
-                View drop
+              <Link href="/archive" onClick={closeMenu}>
+                View collection
               </Link>
 
               <Link href="/studio" onClick={closeMenu}>
-                Studio archive
+                Heritage archive
               </Link>
             </div>
           </div>

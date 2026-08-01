@@ -12118,4 +12118,103 @@ a {
   }
 }
 
+/* =========================================================
+   XIBELANI — ARCHIVE PAGE
+   ========================================================= */
 
+.archive-page {
+  min-height: 100vh;
+  padding-top: 5.5rem;
+}
+
+.archive-page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0 clamp(1.25rem, 4vw, 3rem) 2rem;
+}
+
+.archive-home-link {
+  font-size: 0.72rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  font-weight: 700;
+  text-decoration: none;
+  color: inherit;
+}
+
+.archive-page-meta {
+  margin: 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.72;
+}
+
+.archive-page .collection-copy p {
+  margin: 1.25rem 0 0;
+  max-width: 34rem;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  opacity: 0.82;
+}
+
+.archive-details-section {
+  padding: clamp(3rem, 8vw, 6rem) clamp(1.25rem, 4vw, 3rem)
+    clamp(4rem, 10vw, 7rem);
+}
+
+.archive-styles-grid,
+.archive-colors-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 1.75rem);
+  margin-top: 2rem;
+}
+
+.archive-colors-topline {
+  margin-top: clamp(3rem, 7vw, 5rem);
+}
+
+.archive-style-item,
+.archive-color-item {
+  padding: 1.25rem 0;
+  border-top: 1px solid rgba(49, 64, 40, 0.14);
+}
+
+.archive-style-item span {
+  display: block;
+  margin-bottom: 0.75rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  opacity: 0.55;
+}
+
+.archive-style-item h3,
+.archive-color-item h3 {
+  margin: 0 0 0.65rem;
+  font-size: 1rem;
+  letter-spacing: -0.03em;
+}
+
+.archive-style-item p,
+.archive-color-item p {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  opacity: 0.78;
+}
+
+@media (max-width: 900px) {
+  .archive-styles-grid,
+  .archive-colors-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .archive-page-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

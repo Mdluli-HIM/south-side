@@ -267,12 +267,12 @@ export function SouthSideLoaderSystem() {
       <div className="south-loader-grid" />
 
       <div className="south-loader-inner">
-        <p className="south-loader-brand">South Side</p>
+        <p className="south-loader-brand">Xibelani</p>
 
         <div ref={imageShellRef} className="south-loader-image-shell">
           <Image
             src="/images/collection/collection-image.png"
-            alt="South Side loading image"
+            alt="Xibelani loading image"
             width={520}
             height={720}
             priority
@@ -288,8 +288,8 @@ export function SouthSideLoaderSystem() {
         </div>
 
         <div className="south-loader-meta">
-          <span>Collection system</span>
-          <span>Cape Town / South Side</span>
+          <span>Heritage system</span>
+          <span>Limpopo / Xibelani</span>
           <span>
             Loading <span ref={countRef}>00</span>
           </span>

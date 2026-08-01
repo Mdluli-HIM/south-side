@@ -149,7 +149,7 @@ export default function SouthSideShop() {
 
       <section className="south-shop-shell">
         <div className="south-shop-meta-row">
-          <p className="south-shop-meta-left">South Side / Shop / Cape Town</p>
+          <p className="south-shop-meta-left">Xibelani / Shop / Limpopo</p>
           <p className="south-shop-meta-right">
             {String(visibleProducts.length).padStart(2, "0")} Pieces
           </p>
@@ -194,7 +194,7 @@ export default function SouthSideShop() {
       <aside className="south-shop-order-note">
         <div className="south-shop-order-copy">
           <p>Buy / Order via Instagram</p>
-          <span>DM @southside.studio with item code + size.</span>
+          <span>DM @xibelani.traditional with item code + size.</span>
         </div>
 
         <a

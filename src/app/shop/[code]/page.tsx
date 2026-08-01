@@ -26,13 +26,13 @@ export async function generateMetadata({
 
   if (!product) {
     return {
-      title: "Product — South Side",
+      title: "Product — Xibelani",
     };
   }
 
   return {
-    title: `${product.code} — South Side`,
-    description: `View ${product.name} by South Side. Order via Instagram using item code ${product.code}.`,
+    title: `${product.code} — Xibelani`,
+    description: `View ${product.name} by Xibelani. Order via Instagram using item code ${product.code}.`,
   };
 }
 

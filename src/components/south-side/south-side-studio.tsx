@@ -18,12 +18,12 @@ const infiniteGallery = [
 ];
 
 const studioImageFallbacks: Record<string, string> = {
-  texture: "/images/sections/hero/hero-look-01.png",
-  object: "/images/sections/hero/hero-look-02.png",
-  body: "/images/sections/hero/hero-look-01.png",
-  material: "/images/sections/hero/hero-look-01.png",
-  shadow: "/images/sections/hero/hero-look-02.png",
-  shape: "/images/sections/hero/hero-look-01.png",
+  color: "/images/sections/hero/hero-look-01.png",
+  nceka: "/images/sections/hero/hero-look-02.png",
+  dance: "/images/sections/hero/hero-look-01.png",
+  fabric: "/images/sections/hero/hero-look-01.png",
+  modern: "/images/sections/hero/hero-look-02.png",
+  ceremony: "/images/sections/hero/hero-look-01.png",
 };
 
 function canUseDesktopGallery() {
@@ -372,17 +372,18 @@ export default function SouthSideStudio() {
 
       <section className="studio-page studio-page-one">
         <div className="studio-page-header">
-          <p className="studio-kicker">Residence / Fashion / Cape Town, ZA</p>
+          <p className="studio-kicker">Heritage / Tradition / Limpopo, ZA</p>
 
           <div className="studio-intro-copy">
             <p>
-              From South-Side garments to finished presentation, the studio is
-              where we reduce the idea until it becomes a quiet object.
+              From gathered salempur to finished celebration, the heritage
+              archive is where we preserve the rhythm until it becomes a living
+              garment.
             </p>
 
             <p>
-              Exploring the tension between uniform, architecture, street
-              memory, and the human body.
+              Exploring the tension between tradition, dance, ceremony, and the
+              vibrant spirit of Tsonga women.
             </p>
           </div>
         </div>
@@ -390,7 +391,7 @@ export default function SouthSideStudio() {
         <div
           ref={galleryViewportRef}
           className="studio-infinite-gallery"
-          aria-label="Infinite South Side studio archive"
+          aria-label="Infinite Xibelani heritage archive"
           onWheel={handleGalleryWheel}
           onPointerDown={handleGalleryPointerDown}
           onPointerMove={handleGalleryPointerMove}
@@ -418,7 +419,7 @@ export default function SouthSideStudio() {
                 <div className="studio-gallery-image-wrap">
                   <Image
                     src={getStudioImage(item)}
-                    alt={`South Side studio ${item.title}`}
+                    alt={`Xibelani heritage ${item.title}`}
                     fill
                     sizes="(max-width: 900px) 44vw, 220px"
                     className="studio-gallery-image"
@@ -439,41 +440,41 @@ export default function SouthSideStudio() {
         </div>
 
         <div className="studio-footer-line">
-          <p>South Side Collection</p>
-          <p>Fashion & Design</p>
+          <p>Xibelani Collection</p>
+          <p>Heritage & Tradition</p>
           <p>©2026</p>
         </div>
       </section>
 
       <section className="studio-page studio-page-two">
-        <nav className="studio-mini-nav" aria-label="Studio secondary nav">
+        <nav className="studio-mini-nav" aria-label="Heritage secondary nav">
           <Link href="/shop">Shop</Link>
           <Link href="/studio">Archive</Link>
-          <Link href="/#philosophy">Journal</Link>
+          <Link href="/#philosophy">Philosophy</Link>
           <Link href="/#about">About</Link>
         </nav>
 
         <div className="studio-detail-layout studio-detail-layout-frameless">
           <aside className="studio-detail-left">
             <p>Curated by</p>
-            <p>South Side Collection</p>
+            <p>Xibelani Collection</p>
 
             <span />
 
-            <p>South Collection</p>
+            <p>Tsonga Heritage</p>
           </aside>
 
           <div className="studio-detail-meta">
-            <p>Residence / Fashion / Cape Town ZA</p>
+            <p>Heritage / Tradition / Limpopo ZA</p>
 
             <div>
               <span>Curated by</span>
-              <strong>South Collection</strong>
+              <strong>Xibelani Collection</strong>
             </div>
 
             <div>
               <span>Type</span>
-              <strong>Fashion</strong>
+              <strong>Traditional Attire</strong>
             </div>
 
             <div>
@@ -485,7 +486,7 @@ export default function SouthSideStudio() {
           <div className="studio-large-image-wrap studio-frameless-image-wrap">
             <Image
               src={featuredStudioImage}
-              alt="South Side studio feature"
+              alt="Xibelani heritage feature"
               fill
               priority
               sizes="(max-width: 900px) 92vw, 620px"
@@ -493,12 +494,12 @@ export default function SouthSideStudio() {
             />
           </div>
 
-          <h1 className="studio-wordmark">SOMA</h1>
+          <h1 className="studio-wordmark">XIBELANI</h1>
 
           <div className="studio-detail-small-image-wrap studio-frameless-image-wrap">
             <Image
               src={secondaryStudioImage}
-              alt="South Side secondary studio feature"
+              alt="Xibelani secondary heritage feature"
               fill
               sizes="(max-width: 900px) 92vw, 620px"
               className="studio-detail-small-image studio-frameless-image"

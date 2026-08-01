@@ -13,19 +13,19 @@ type TransitionAsset = {
 const TRANSITION_ASSETS = {
   default: {
     src: "/images/sections/hero/hero-look-01.png",
-    alt: "South Side transition image",
+    alt: "Xibelani transition image",
   },
   contact: {
     src: "/images/sections/hero/hero-look-02.png",
-    alt: "South Side contact transition image",
+    alt: "Xibelani contact transition image",
   },
   shop: {
     src: "/images/sections/hero/hero-look-01.png",
-    alt: "South Side shop transition image",
+    alt: "Xibelani shop transition image",
   },
   studio: {
     src: "/images/sections/hero/hero-look-02.png",
-    alt: "South Side studio transition image",
+    alt: "Xibelani heritage transition image",
   },
 };
 

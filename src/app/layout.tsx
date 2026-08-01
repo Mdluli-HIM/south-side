@@ -6,8 +6,9 @@ import SouthSideGlobalNav from "@/components/south-side/south-side-global-nav";
 import SouthSideCursor from "@/components/south-side/south-side-cursor";
 
 export const metadata: Metadata = {
-  title: "South Side",
-  description: "South Side clothing studio",
+  title: "Xibelani",
+  description:
+    "Traditional knee-length pleated skirts and indigenous dance attire of Tsonga women from Limpopo and Mpumalanga, South Africa.",
 };
 
 export default function RootLayout({

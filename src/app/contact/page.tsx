@@ -9,32 +9,32 @@ const contactServices = [
   {
     id: "01",
     label: "Shop enquiries",
-    href: "mailto:studio@southside.co.za?subject=Shop%20enquiries",
+    href: "mailto:studio@xibelani.co.za?subject=Shop%20enquiries",
   },
   {
     id: "02",
-    label: "Garment availability",
-    href: "mailto:studio@southside.co.za?subject=Garment%20availability",
+    label: "Custom xibelani orders",
+    href: "mailto:studio@xibelani.co.za?subject=Custom%20xibelani%20orders",
   },
   {
     id: "03",
-    label: "Studio collaborations",
-    href: "mailto:studio@southside.co.za?subject=Studio%20collaborations",
+    label: "Wedding & bridal sets",
+    href: "mailto:studio@xibelani.co.za?subject=Wedding%20%26%20bridal%20sets",
   },
   {
     id: "04",
-    label: "Editorial direction",
-    href: "mailto:studio@southside.co.za?subject=Editorial%20direction",
+    label: "Heritage collaborations",
+    href: "mailto:studio@xibelani.co.za?subject=Heritage%20collaborations",
   },
   {
     id: "05",
-    label: "Archive requests",
-    href: "mailto:studio@southside.co.za?subject=Archive%20requests",
+    label: "Ceremony styling",
+    href: "mailto:studio@xibelani.co.za?subject=Ceremony%20styling",
   },
   {
     id: "06",
-    label: "Lookbook / campaign work",
-    href: "mailto:studio@southside.co.za?subject=Lookbook%20%2F%20campaign%20work",
+    label: "Cultural event bookings",
+    href: "mailto:studio@xibelani.co.za?subject=Cultural%20event%20bookings",
   },
 ];
 
@@ -320,7 +320,7 @@ export default function ContactPage() {
   return (
     <main ref={pageRef} className="south-contact-page">
       <div ref={introRef} className="south-contact-intro" aria-hidden="true">
-        <p className="south-contact-intro-side">Welcome to South Side</p>
+        <p className="south-contact-intro-side">Welcome to Xibelani</p>
         <h1 ref={wordRef}>Contact.</h1>
       </div>
 
@@ -333,9 +333,9 @@ export default function ContactPage() {
 
       <section className="south-contact-card">
         <div className="south-contact-card-top">
-          <p className="south-contact-card-top-left">South Side</p>
+          <p className="south-contact-card-top-left">Xibelani</p>
           <p className="south-contact-card-top-center">Index</p>
-          <p className="south-contact-card-top-right">Cape Town, ZA</p>
+          <p className="south-contact-card-top-right">Limpopo, ZA</p>
         </div>
 
         <div className="south-contact-card-grid">
@@ -343,7 +343,7 @@ export default function ContactPage() {
             <div className="south-contact-portrait">
               <Image
                 src="/images/contact/contact-portrait.jpg"
-                alt="South Side contact portrait"
+                alt="Xibelani contact portrait"
                 width={320}
                 height={400}
                 priority
@@ -353,23 +353,24 @@ export default function ContactPage() {
 
           <div className="south-contact-info">
             <p className="south-contact-lead">
-              Cape Town based clothing studio working within quiet streetwear,
-              garment systems, and visual archive direction.
+              Limpopo and Mpumalanga based traditional attire studio working
+              within xibelani skirts, Tsonga dance garments, ceremony styling,
+              and heritage archive direction.
             </p>
 
             <div className="south-contact-links">
               <a
-                href="mailto:studio@southside.co.za"
+                href="mailto:studio@xibelani.co.za"
                 className="south-contact-link"
               >
                 <span className="south-contact-link-text">
-                  studio@southside.co.za
+                  studio@xibelani.co.za
                 </span>
                 <span className="south-contact-link-meta">Email</span>
               </a>
 
               <a
-                href="https://www.instagram.com/southside.studio/"
+                href="https://www.instagram.com/xibelani.traditional/"
                 target="_blank"
                 rel="noreferrer"
                 className="south-contact-link"
@@ -402,7 +403,7 @@ export default function ContactPage() {
         </div>
 
         <div className="south-contact-card-bottom">
-          <p>© 2026 South Side</p>
+          <p>© 2026 Xibelani</p>
 
           <Link href="/" className="south-contact-footer-link">
             Back to index

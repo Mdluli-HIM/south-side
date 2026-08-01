@@ -132,7 +132,7 @@ export default function SouthSideStudioDetail({
         <div className="studio-archive-main-image-wrap">
           <Image
             src={item.image}
-            alt={`South Side Studio ${item.title}`}
+            alt={`Xibelani Heritage ${item.title}`}
             fill
             priority
             sizes="(max-width: 900px) 84vw, 620px"
@@ -142,10 +142,10 @@ export default function SouthSideStudioDetail({
 
         <div className="studio-archive-hero-bottom">
           <div>
-            <p>South Side Studio is a design system that creates</p>
+            <p>Xibelani Heritage is a cultural system that creates</p>
             <span>
-              Digital and physical experiences for garment language, image
-              systems, object studies, and visual archives.
+              Traditional and contemporary experiences for Tsonga dance attire,
+              ceremony styling, fabric studies, and heritage archives.
             </span>
           </div>
 
@@ -165,7 +165,7 @@ export default function SouthSideStudioDetail({
 
       <section className="studio-archive-info-page">
         <aside className="studio-service-brand">
-          <h1>South Side</h1>
+          <h1>Xibelani</h1>
 
           <p>
             {item.title} / {item.category} / {item.location}
@@ -187,7 +187,7 @@ export default function SouthSideStudioDetail({
           <div className="studio-service-press">
             <p>Press</p>
             <p>Visual Journal</p>
-            <p>[South Side Studio] {item.year}</p>
+            <p>[Xibelani Heritage] {item.year}</p>
           </div>
         </section>
 

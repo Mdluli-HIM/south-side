@@ -20,39 +20,39 @@ gsap.registerPlugin(ScrollTrigger);
 
 const products = [
   {
-    name: "Concrete Sweatpant",
-    code: "SS-003",
-    price: "R 1,100",
-    fit: "Wide leg",
-    material: "Brushed fleece",
+    name: "Classic Xibelani",
+    code: "XB-01",
+    price: "R 2,800",
+    fit: "Knee-length tiered",
+    material: "Salempur gathered",
     image: "/images/products/concrete-sweatpant/concrete-sweatpant-front.png",
     hiddenImage:
       "/images/products/concrete-sweatpant/concrete-sweatpant-back.png",
   },
   {
-    name: "Dove Hoodie",
-    code: "SS-001",
-    price: "R 1,500",
-    fit: "Oversized cropped",
-    material: "Heavy cotton fleece",
+    name: "Fuchsia Celebration",
+    code: "XB-07",
+    price: "R 3,100",
+    fit: "Full volume",
+    material: "Bright pink salempur",
     image: "/images/products/dove-hoodie/dove-hoodie-back.png",
     hiddenImage: "/images/products/dove-hoodie/dove-hoodie-hidden.png",
   },
   {
-    name: "Cape Utility Tee",
-    code: "SS-002",
-    price: "R 650",
-    fit: "Box fit",
-    material: "Washed cotton jersey",
+    name: "Mini-Xibelani",
+    code: "XB-03",
+    price: "R 2,400",
+    fit: "Mid-thigh modern",
+    material: "Lightweight wool",
     image: "/images/products/cape-utility-tee/cape-utility-tee-front.png",
     hiddenImage: "/images/products/cape-utility-tee/cape-utility-tee-back.png",
   },
   {
-    name: "Sock Set",
-    code: "SS-004",
-    price: "R 240",
-    fit: "Ribbed cotton",
-    material: "Cotton blend",
+    name: "Bridal Couture Set",
+    code: "XB-05",
+    price: "R 8,500",
+    fit: "Custom couture",
+    material: "Beadwork and wool",
     image: "/images/products/sock-set/sock-set-white.png",
     hiddenImage: "/images/products/sock-set/sock-set-black.png",
   },
@@ -62,43 +62,43 @@ const philosophyImageSets = [
   [
     {
       src: "/images/sections/philosophy/philosophy-01.png",
-      alt: "South Side philosophy dark garment",
+      alt: "Xibelani traditional skirt in deep colour",
     },
     {
       src: "/images/sections/hero/hero-look-01.png",
-      alt: "South Side dark hero look",
+      alt: "Xibelani dancer in vibrant skirt",
     },
     {
       src: "/images/collection/collection-image.png",
-      alt: "South Side collection study",
+      alt: "Xibelani collection study",
     },
   ],
   [
     {
       src: "/images/sections/philosophy/philosophy-02.png",
-      alt: "South Side philosophy white garment",
+      alt: "Xibelani tiered skirt detail",
     },
     {
       src: "/images/sections/hero/hero-look-02.png",
-      alt: "South Side white hero look",
+      alt: "Xibelani celebration look",
     },
     {
       src: "/images/collection/collection-image.png",
-      alt: "South Side collection look",
+      alt: "Xibelani heritage collection",
     },
   ],
   [
     {
       src: "/images/collection/collection-image.png",
-      alt: "South Side collection figure",
+      alt: "Xibelani dancer in motion",
     },
     {
       src: "/images/sections/philosophy/philosophy-01.png",
-      alt: "South Side archive garment",
+      alt: "Xibelani archive garment",
     },
     {
       src: "/images/sections/philosophy/philosophy-02.png",
-      alt: "South Side uniform garment",
+      alt: "Xibelani traditional garment",
     },
   ],
 ];
@@ -107,25 +107,25 @@ const menuLinks = [
   {
     label: "Shop",
     href: "/shop",
-    note: "Drop 01",
+    note: "Collection 01",
     image: "/images/sections/hero/hero-look-02.png",
   },
   {
-    label: "Studio",
+    label: "Heritage",
     href: "/studio",
-    note: "Cape Town",
-    image: "/images/sections/studio/studio-01.png",
+    note: "Limpopo",
+    image: "/images/sections/studio/gallery/studio-gallery-01.png",
   },
   {
     label: "Philosophy",
     href: "#philosophy",
-    note: "Design language",
+    note: "Tsonga tradition",
     image: "/images/sections/collection/collection-look-01.png",
   },
   {
     label: "Archive",
-    href: "#collection",
-    note: "Objects",
+    href: "/archive",
+    note: "Ceremony",
     image: "/images/products/dove-hoodie/dove-hoodie-back.png",
   },
 ];
@@ -133,15 +133,15 @@ const menuLinks = [
 const heroLooks = [
   {
     id: "sand",
-    label: "Sand",
-    note: "sand mode / quiet silhouette",
+    label: "Fuchsia",
+    note: "fuchsia mode / joy and celebration",
     src: "/images/sections/hero/hero-look-01.png",
     theme: "sand",
   },
   {
     id: "forest",
-    label: "Forest",
-    note: "forest mode / hidden study",
+    label: "Turquoise",
+    note: "turquoise mode / peace and ancestry",
     src: "/images/sections/hero/hero-look-02.png",
     theme: "forest",
   },
@@ -243,23 +243,23 @@ export default function SouthSideLanding() {
   const methodPrinciples = [
     {
       id: "01",
-      title: "Silhouette before graphic.",
-      body: "The form must speak first. Branding only supports the shape.",
+      title: "Rhythm before decoration.",
+      body: "The dance must speak first. Colour and beadwork only support the motion.",
     },
     {
       id: "02",
-      title: "Texture before trend.",
-      body: "Material and finish matter more than hype or seasonal noise.",
+      title: "Volume before trend.",
+      body: "Gathered fabric and tiered structure matter more than seasonal fashion.",
     },
     {
       id: "03",
-      title: "Fit before attention.",
-      body: "A garment should feel resolved on the body before it asks to be seen.",
+      title: "Motion before stillness.",
+      body: "A xibelani should amplify the hips before it asks to be admired standing still.",
     },
     {
       id: "04",
-      title: "Silence before noise.",
-      body: "We build presence through restraint, not visual overload.",
+      title: "Heritage before noise.",
+      body: "We build celebration through tradition, not visual overload.",
     },
   ];
 
@@ -1320,24 +1320,25 @@ export default function SouthSideLanding() {
       </header>
 
       <Link href="/" className="south-fixed-brand" data-cursor="HOME">
-        SOUTH SIDE
+        XIBELANI
       </Link>
       <section className="hero">
         <div className="hero-grid">
           <div className="hero-copy">
-            <p className="tiny-label">South Side / Profile</p>
+            <p className="tiny-label">Xibelani / Profile</p>
 
-            <h1 className="hero-brand">Quiet streetwear for the South.</h1>
+            <h1 className="hero-brand">Nkarhi waku china nyana.</h1>
 
             <p className="hero-description">
-              South Side is a Cape Town based clothing design company creating
-              minimal streetwear with strong silhouettes, muted tones, and a
-              refined street identity.
+              Xibelani is a traditional knee-length pleated skirt and indigenous
+              dance of Tsonga women from Limpopo and Mpumalanga — the word
+              translates to hitting to the rhythm, representing both the
+              voluminous vibrant skirt and the dynamic hip-shaking dance style.
             </p>
 
             <div className="hero-links">
               <Link href="/shop">View collection</Link>
-              <a href="#about">About studio</a>
+              <a href="#about">About heritage</a>
             </div>
           </div>
 
@@ -1349,7 +1350,7 @@ export default function SouthSideLanding() {
                 key={heroLooks[activeHeroLook].src}
                 className="hero-image"
                 src={heroLooks[activeHeroLook].src}
-                alt="South Side model wearing featured garment"
+                alt="Xibelani dancer wearing traditional skirt"
                 width={470}
                 height={720}
                 priority
@@ -1383,7 +1384,7 @@ export default function SouthSideLanding() {
                     className={`hero-toggle-button ${
                       activeHeroLook === index ? "is-active" : ""
                     }`}
-                    data-cursor={look.theme === "forest" ? "FOREST" : "SAND"}
+                    data-cursor={look.theme === "forest" ? "TURQUOISE" : "FUCHSIA"}
                     onClick={() => selectHeroLook(index)}
                   >
                     <span className="hero-toggle-index">
@@ -1403,7 +1404,7 @@ export default function SouthSideLanding() {
         </div>
 
         <div className="hero-footer-links">
-          <a href="#collection">Product view</a>
+          <a href="/archive">Product view</a>
           <a href="#philosophy">Philosophy</a>
           <a href="#about">Company</a>
         </div>
@@ -1412,14 +1413,13 @@ export default function SouthSideLanding() {
       <section id="collection" className="collection-section" data-fade>
         <div className="section-topline">
           <span>Collection</span>
-          <span>Drop 01 / Uniforms</span>
+          <span>Collection 01 / Traditional</span>
         </div>
 
         <div className="collection-grid">
           <div className="collection-copy">
             <h2>
-              Clothing designed like objects, shaped by silence and street
-              culture.
+              Skirts designed for motion, shaped by rhythm and Tsonga heritage.
             </h2>
           </div>
 
@@ -1431,8 +1431,8 @@ export default function SouthSideLanding() {
             data-cursor={collectionView === "main" ? "ARCHIVE" : "RETURN"}
             aria-label={
               collectionView === "main"
-                ? "Reveal hidden South Side collection archive image"
-                : "Return to main South Side collection image"
+                ? "Reveal hidden Xibelani collection archive image"
+                : "Return to main Xibelani collection image"
             }
             onClick={toggleCollectionView}
           >
@@ -1446,8 +1446,8 @@ export default function SouthSideLanding() {
               }
               alt={
                 collectionView === "main"
-                  ? "South Side collection look"
-                  : "South Side hidden collection archive look"
+                  ? "Xibelani collection look"
+                  : "Xibelani hidden collection archive look"
               }
               fill
               sizes="(max-width: 900px) 90vw, 520px"
@@ -1592,34 +1592,34 @@ export default function SouthSideLanding() {
         <article className="philosophy-page philosophy-page-one">
           <div className="philosophy-page-top">
             <p>01 / Philosophy</p>
-            <p>South Side Clothing Company</p>
+            <p>Xibelani Traditional Attire</p>
           </div>
 
           <h2 className="philosophy-title">
-            We don’t design noise. We design presence.
+            We don&apos;t dress for attention. We dress for rhythm.
           </h2>
 
           <div className="philosophy-scatter philosophy-scatter-one">
             <span>01</span>
             <p>
-              Clothing is not decoration. It is posture, silence, movement, and
-              memory.
+              The skirt is not decoration. It is posture, celebration, movement,
+              and ancestral memory.
             </p>
           </div>
 
           <div className="philosophy-scatter philosophy-scatter-two">
             <span>02</span>
             <p>
-              Every piece must feel simple from far away and intentional up
-              close.
+              Every piece must feel vibrant from far away and carry cultural
+              meaning up close.
             </p>
           </div>
 
           <div className="philosophy-scatter philosophy-scatter-three">
             <span>03</span>
             <p>
-              We build uniforms for people who do not need to announce
-              themselves.
+              We craft attire for women who celebrate through dance, not through
+              words.
             </p>
           </div>
 
@@ -1646,15 +1646,15 @@ export default function SouthSideLanding() {
           </div>
 
           <div className="philosophy-page-footer">
-            <p>© South Side / Cape Town</p>
-            <a href="#about">Studio</a>
+            <p>© Xibelani / Limpopo & Mpumalanga</p>
+            <a href="#about">Heritage</a>
           </div>
         </article>
 
         <article className="philosophy-page philosophy-page-two method-editorial">
           <div className="philosophy-page-top method-page-top">
             <p>02 / Method</p>
-            <p>Garment logic / Cape Town energy</p>
+            <p>Garment logic / Tsonga energy</p>
           </div>
 
           <div className="method-editorial-grid">
@@ -1673,21 +1673,21 @@ export default function SouthSideLanding() {
 
               <div className="method-body">
                 <p>
-                  South Side works from restraint. We remove until only the
-                  necessary remains: shape, weight, proportion, tone, and
-                  attitude.
+                  Xibelani works from tradition. We gather fabric tightly at the
+                  waist until only volume, colour, rhythm, and celebration
+                  remain.
                 </p>
 
                 <p>
-                  The result is not loud streetwear. It is controlled street
-                  language — clothing that feels architectural, wearable, and
-                  slightly outside the present.
+                  The result is not quiet fashion. It is controlled cultural
+                  language — attire that feels ceremonial, wearable, and deeply
+                  rooted in Tsonga heritage.
                 </p>
               </div>
 
               <div className="method-meta">
-                <span>Silence / Structure / Street</span>
-                <span>Cape Town, ZA</span>
+                <span>Rhythm / Volume / Heritage</span>
+                <span>Limpopo & Mpumalanga, ZA</span>
               </div>
             </div>
 
@@ -1707,7 +1707,7 @@ export default function SouthSideLanding() {
                 <div className="method-image-wrap">
                   <Image
                     src="/images/sections/philosophy/philosophy-large-01.png"
-                    alt="South Side method image"
+                    alt="Xibelani method image"
                     fill
                     sizes="(max-width: 900px) 90vw, 620px"
                     className="method-image"
@@ -1734,22 +1734,24 @@ export default function SouthSideLanding() {
 
       <section id="about" className="about-section" data-fade>
         <div className="about-topline">
-          <span>Studio</span>
-          <span>South Africa / Cape Town</span>
+          <span>Heritage</span>
+          <span>South Africa / Limpopo & Mpumalanga</span>
         </div>
 
         <div className="about-grid">
-          <h2>SOUTH SIDE</h2>
+          <h2>XIBELANI</h2>
 
           <div className="about-copy">
             <p>
-              A clothing design company focused on clean silhouettes, elevated
-              everyday pieces, and a strong visual identity.
+              A traditional attire house focused on knee-length pleated skirts,
+              indigenous dance garments, and the vibrant cultural identity of
+              Tsonga women.
             </p>
 
             <p>
-              The experience should feel premium, quiet, and intentional — more
-              like a fashion publication than a typical e-commerce homepage.
+              Made from salempur or wool, gathered tightly at the waist to
+              create a full voluminous shape — designed to accentuate the rapid,
+              rhythmic movement of the dancer&apos;s hips.
             </p>
           </div>
 
@@ -1761,15 +1763,15 @@ export default function SouthSideLanding() {
               loop
               playsInline
               preload="metadata"
-              poster="/images/sections/studio/studio-01.png"
-              aria-label="South Side studio mood film"
+              poster="/images/sections/studio/gallery/studio-gallery-01.png"
+              aria-label="Xibelani heritage mood film"
             >
               <source src="/videos/south-side-studio.mp4" type="video/mp4" />
             </video>
 
             <div className="studio-video-meta" aria-hidden="true">
-              <span>Studio film</span>
-              <span>Cape Town / South Side</span>
+              <span>Heritage film</span>
+              <span>Limpopo / Xibelani</span>
             </div>
 
             <div className="studio-video-scan" aria-hidden="true" />
@@ -1848,26 +1850,26 @@ export default function SouthSideLanding() {
 
           <div className="menu-bottom">
             <p>
-              Clothing design company based in Cape Town. Minimal garments.
-              Strong silhouettes. Quiet street energy.
+              Traditional Tsonga attire from Limpopo and Mpumalanga. Voluminous
+              skirts. Vibrant colours. Rhythmic dance energy.
             </p>
 
             <div>
-              <a href="#collection" onClick={closeMenu}>
-                View drop
-              </a>
+              <Link href="/archive" onClick={closeMenu}>
+                View collection
+              </Link>
 
               <Link href="/studio" onClick={closeMenu}>
-                About studio
+                About heritage
               </Link>
 
               <button
                 type="button"
                 className="theme-forest-toggle"
-                data-cursor="FOREST"
+                data-cursor="TURQUOISE"
                 onClick={toggleForestMode}
               >
-                Forest mode
+                Turquoise mode
               </button>
             </div>
           </div>
