@@ -14,7 +14,6 @@ export function SouthSideLoaderSystem() {
   const imageShellRef = useRef<HTMLDivElement | null>(null);
   const progressRef = useRef<HTMLSpanElement | null>(null);
   const countRef = useRef<HTMLSpanElement | null>(null);
-  const markRef = useRef<HTMLDivElement | null>(null);
   const hasMountedRef = useRef(false);
 
   useEffect(() => {
@@ -22,9 +21,8 @@ export function SouthSideLoaderSystem() {
     const imageShell = imageShellRef.current;
     const progress = progressRef.current;
     const count = countRef.current;
-    const mark = markRef.current;
 
-    if (!root || !imageShell || !progress || !count || !mark) return;
+    if (!root || !imageShell || !progress || !count) return;
 
     const isFirstRender = !hasMountedRef.current;
     hasMountedRef.current = true;
@@ -67,7 +65,7 @@ export function SouthSideLoaderSystem() {
     }
 
     const ctx = gsap.context(() => {
-      gsap.killTweensOf([root, imageShell, progress, count, mark]);
+      gsap.killTweensOf([root, imageShell, progress, count]);
 
       const counter = {
         value: 0,
@@ -92,12 +90,6 @@ export function SouthSideLoaderSystem() {
         y: 28,
         scale: 0.88,
         rotate: -2,
-      });
-
-      gsap.set(mark, {
-        autoAlpha: 0,
-        scale: 0.82,
-        rotate: -10,
       });
 
       gsap.set(".south-loader-brand, .south-loader-meta span", {
@@ -176,17 +168,6 @@ export function SouthSideLoaderSystem() {
           0.05,
         )
         .to(
-          mark,
-          {
-            autoAlpha: 1,
-            scale: 1,
-            rotate: 0,
-            duration: 0.55,
-            ease: "expo.out",
-          },
-          0.18,
-        )
-        .to(
           ".south-loader-meta span",
           {
             autoAlpha: 1,
@@ -194,7 +175,7 @@ export function SouthSideLoaderSystem() {
             stagger: 0.08,
             duration: 0.75,
           },
-          0.25,
+          0.18,
         )
         .to(
           imageShell,
@@ -207,32 +188,12 @@ export function SouthSideLoaderSystem() {
           1.05,
         )
         .to(
-          mark,
-          {
-            rotate: 90,
-            scale: 0.92,
-            duration: isInitialLoader ? 1.4 : 0.34,
-            ease: "power3.inOut",
-          },
-          exitStart - 0.28,
-        )
-        .to(
           imageShell,
           {
             autoAlpha: 0,
             y: -22,
             scale: 0.96,
             duration: 0.42,
-            ease: "power2.in",
-          },
-          exitStart,
-        )
-        .to(
-          mark,
-          {
-            autoAlpha: 0,
-            scale: 0.75,
-            duration: 0.28,
             ease: "power2.in",
           },
           exitStart,
@@ -278,13 +239,6 @@ export function SouthSideLoaderSystem() {
             priority
             className="south-loader-image"
           />
-        </div>
-
-        <div ref={markRef} className="south-loader-mark">
-          <span className="south-loader-mark-line south-loader-mark-line-h" />
-          <span className="south-loader-mark-line south-loader-mark-line-v" />
-          <span className="south-loader-mark-ring south-loader-mark-ring-outer" />
-          <span className="south-loader-mark-ring south-loader-mark-ring-inner" />
         </div>
 
         <div className="south-loader-meta">

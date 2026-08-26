@@ -42,7 +42,6 @@ export function SouthSidePageTransition() {
   const overlayRef = useRef<HTMLDivElement | null>(null);
   const mediaRef = useRef<HTMLDivElement | null>(null);
   const gridRef = useRef<HTMLDivElement | null>(null);
-  const markRef = useRef<HTMLDivElement | null>(null);
   const firstLoadRef = useRef(true);
 
   const asset = getTransitionAsset(pathname || "/");
@@ -51,9 +50,8 @@ export function SouthSidePageTransition() {
     const overlay = overlayRef.current;
     const media = mediaRef.current;
     const grid = gridRef.current;
-    const mark = markRef.current;
 
-    if (!overlay || !media || !grid || !mark) return;
+    if (!overlay || !media || !grid) return;
 
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({
@@ -82,10 +80,6 @@ export function SouthSidePageTransition() {
         scale: 0.92,
         rotate: -2,
       });
-      gsap.set(mark, {
-        autoAlpha: 0,
-        scale: 0.84,
-      });
 
       tl.to(grid, {
         autoAlpha: 1,
@@ -101,15 +95,6 @@ export function SouthSidePageTransition() {
             duration: 0.7,
           },
           0.04,
-        )
-        .to(
-          mark,
-          {
-            autoAlpha: 1,
-            scale: 1,
-            duration: 0.42,
-          },
-          0.12,
         )
         .to(
           media,
@@ -139,14 +124,6 @@ export function SouthSidePageTransition() {
             ease: "power2.in",
           },
           "<",
-        )
-        .to(
-          mark,
-          {
-            autoAlpha: 0,
-            duration: 0.18,
-          },
-          "<",
         );
     }, overlay);
 
@@ -173,13 +150,6 @@ export function SouthSidePageTransition() {
             priority
             className="south-transition-image"
           />
-        </div>
-
-        <div ref={markRef} className="south-transition-mark">
-          <span className="south-transition-mark-line south-transition-mark-line-h" />
-          <span className="south-transition-mark-line south-transition-mark-line-v" />
-          <span className="south-transition-mark-ring south-transition-mark-ring-outer" />
-          <span className="south-transition-mark-ring south-transition-mark-ring-inner" />
         </div>
       </div>
     </div>

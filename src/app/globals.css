@@ -322,7 +322,7 @@ a {
   border: 0;
   background: transparent;
   padding: 0;
-  cursor: none;
+  cursor: pointer;
 }
 
 .hero-easter-egg::before {
@@ -521,7 +521,7 @@ a {
   border: 0;
   background: transparent;
   padding: 0;
-  cursor: none;
+  cursor: pointer;
 }
 
 .collection-easter::before {
@@ -803,7 +803,7 @@ a {
   border: 0;
   background: transparent;
   padding: 0;
-  cursor: none;
+  cursor: pointer;
 }
 
 .product-stage-easter::before {
@@ -1168,7 +1168,7 @@ a {
   border-left: 0;
   border-right: 0;
   background: transparent;
-  cursor: none;
+  cursor: pointer;
 }
 
 .menu-bottom a:hover,
@@ -1905,20 +1905,35 @@ a {
 }
 
 /* =========================
-   CUSTOM CURSOR
+   INTERACTIVE CURSORS
    ========================= */
 
-@media (hover: hover) and (pointer: fine) {
-  html,
-  body,
-  a,
-  button,
-  [data-cursor],
-  input,
-  textarea,
-  select {
-    cursor: none !important;
-  }
+a,
+button,
+[role="button"],
+input[type="submit"],
+input[type="button"],
+label[for],
+select,
+summary,
+.theme-forest-toggle,
+.collection-image-wrap,
+.product-stage-image-wrap,
+.product-stage-item,
+.product-detail-image-wrap,
+.south-shop-filter-item,
+.south-global-nav-button,
+.cross-nav-button {
+  cursor: pointer;
+}
+
+.studio-infinite-gallery.is-dragging,
+.studio-gallery-card {
+  cursor: grab;
+}
+
+.studio-infinite-gallery.is-dragging {
+  cursor: grabbing;
 }
 
 .south-cursor {
@@ -2414,7 +2429,7 @@ a {
   letter-spacing: 0.16em;
   font-weight: 800;
   color: rgba(15, 16, 14, 0.32);
-  cursor: none;
+  cursor: pointer;
   transition:
     color 0.3s ease,
     transform 0.3s ease,
@@ -2865,7 +2880,7 @@ a {
   appearance: none;
   border: 0;
   background: transparent;
-  cursor: none;
+  cursor: pointer;
 }
 
 .product-detail-image {
@@ -3356,7 +3371,7 @@ a {
   letter-spacing: 0.16em;
   font-weight: 850;
   color: rgba(15, 16, 14, 0.26);
-  cursor: none;
+  cursor: pointer;
   position: relative;
   transition:
     color 0.28s ease,
@@ -3860,7 +3875,7 @@ a {
   border: 0;
   background: transparent;
   padding: 0.15rem 0 0.55rem;
-  cursor: none;
+  cursor: pointer;
   transition:
     opacity 0.28s ease,
     transform 0.28s ease,
@@ -5143,7 +5158,7 @@ a {
   border: 0;
   background: transparent;
   color: #080908;
-  cursor: none;
+  cursor: pointer;
   pointer-events: auto;
 }
 
@@ -5413,7 +5428,8 @@ a {
   }
 
   .south-global-menu-label {
-    font-size: clamp(4rem, 17vw, 7rem);
+    font-size: clamp(2.85rem, 13vw, 5rem);
+    max-width: calc(100vw - 8rem);
   }
 
   .south-global-menu-note {
@@ -5421,12 +5437,13 @@ a {
   }
 
   .south-global-menu-preview {
-    position: absolute;
-    right: 1.2rem;
-    bottom: 7.5rem;
-    width: 34vw;
-    height: 28vh;
-    opacity: 0.85;
+    position: relative;
+    right: auto;
+    bottom: auto;
+    width: min(52vw, 240px);
+    height: min(34vh, 280px);
+    margin: 1.25rem auto 0;
+    opacity: 1;
   }
 
   .south-global-menu-floor-preview {
@@ -5471,7 +5488,7 @@ a {
   border: 0;
   background: transparent;
   color: #080908;
-  cursor: none;
+  cursor: pointer;
   pointer-events: auto;
 }
 
@@ -5741,7 +5758,8 @@ a {
   }
 
   .south-global-menu-label {
-    font-size: clamp(4rem, 17vw, 7rem);
+    font-size: clamp(2.85rem, 13vw, 5rem);
+    max-width: calc(100vw - 8rem);
   }
 
   .south-global-menu-note {
@@ -5749,12 +5767,13 @@ a {
   }
 
   .south-global-menu-preview {
-    position: absolute;
-    right: 1.2rem;
-    bottom: 7.5rem;
-    width: 34vw;
-    height: 28vh;
-    opacity: 0.85;
+    position: relative;
+    right: auto;
+    bottom: auto;
+    width: min(52vw, 240px);
+    height: min(34vh, 280px);
+    margin: 1.25rem auto 0;
+    opacity: 1;
   }
 
   .south-global-menu-floor-preview {
@@ -5904,7 +5923,7 @@ a {
   appearance: none;
   border: 0;
   background: transparent;
-  cursor: none;
+  cursor: pointer;
   z-index: 2;
 }
 
@@ -6358,7 +6377,7 @@ a {
   font-weight: 900;
   border-bottom: 1px solid currentColor;
   padding: 0 0 0.25rem;
-  cursor: none;
+  cursor: pointer;
   transition:
     color 0.3s ease,
     transform 0.3s ease;
@@ -6759,11 +6778,12 @@ a {
 
   .south-global-menu-label {
     display: block !important;
-    max-width: 100% !important;
-    font-size: clamp(4.4rem, 19vw, 6.8rem) !important;
+    max-width: calc(100vw - 7.5rem) !important;
+    font-size: clamp(2.65rem, 12.8vw, 4.6rem) !important;
     line-height: 0.78 !important;
-    letter-spacing: -0.105em !important;
+    letter-spacing: -0.075em !important;
     white-space: nowrap !important;
+    overflow: hidden !important;
     transform: none !important;
   }
 
@@ -6787,13 +6807,15 @@ a {
   }
 
   .south-global-menu-preview {
-    position: absolute !important;
-    right: 1.4rem !important;
-    bottom: calc(env(safe-area-inset-bottom) + 12rem) !important;
-    width: 28vw !important;
-    height: 24vh !important;
-    max-height: 190px !important;
-    opacity: 0.95 !important;
+    position: relative !important;
+    right: auto !important;
+    bottom: auto !important;
+    width: min(52vw, 210px) !important;
+    height: min(34vh, 240px) !important;
+    max-height: none !important;
+    margin: 1.25rem auto 0 !important;
+    justify-self: center !important;
+    opacity: 1 !important;
     pointer-events: none !important;
   }
 
@@ -6849,7 +6871,7 @@ a {
 /* smaller iPhones */
 @media (max-width: 430px) {
   .south-global-menu-label {
-    font-size: clamp(4rem, 18vw, 5.7rem) !important;
+    font-size: clamp(2.35rem, 11.5vw, 3.9rem) !important;
   }
 
   .south-global-menu-layout {
@@ -6858,9 +6880,8 @@ a {
   }
 
   .south-global-menu-preview {
-    width: 30vw !important;
-    height: 20vh !important;
-    bottom: calc(env(safe-area-inset-bottom) + 12.5rem) !important;
+    width: min(48vw, 190px) !important;
+    height: min(30vh, 210px) !important;
   }
 
   .south-global-menu-bottom p {
@@ -11987,134 +12008,85 @@ a {
 }
 
 /* =========================================================
-   SOUTH SIDE — STABLE CUSTOM CURSOR FIX
-   prevents cursor disappearing / keeps it above all layers
+   DECORATIVE MARKS — DISABLED
    ========================================================= */
 
-@media (pointer: fine) {
-  html.south-cursor-ready,
-  html.south-cursor-ready body,
-  html.south-cursor-ready a,
-  html.south-cursor-ready button,
-  html.south-cursor-ready input,
-  html.south-cursor-ready textarea,
-  html.south-cursor-ready select,
-  html.south-cursor-ready summary,
-  html.south-cursor-ready [role="button"] {
-    cursor: none !important;
-  }
+.south-custom-cursor,
+.south-cursor,
+.hero-accent-mark,
+.method-crosshair,
+.south-loader-mark,
+.south-transition-mark {
+  display: none !important;
 }
 
-.south-custom-cursor {
-  --cursor-color: #a41b15;
-  --cursor-size: 3.75rem;
+/* =========================================================
+   GLOBAL MOBILE MENU — BRAND + OVERFLOW FIX
+   ========================================================= */
 
+.south-global-menu-brand {
   position: fixed;
-  left: 0;
-  top: 0;
-  z-index: 2147483647;
-  width: var(--cursor-size);
-  height: var(--cursor-size);
+  top: calc(env(safe-area-inset-top) + 1.35rem);
+  left: 50%;
+  z-index: 8903;
+  transform: translateX(-50%);
+  margin: 0;
+  font-size: clamp(1rem, 3.2vw, 1.35rem);
+  font-weight: 950;
+  letter-spacing: -0.065em;
+  text-transform: uppercase;
   pointer-events: none;
+}
+
+body:has(.south-global-nav.is-open) .south-fixed-brand {
   opacity: 0;
   visibility: hidden;
-  color: var(--cursor-color);
-  transform: translate3d(-100px, -100px, 0);
-  transform-origin: center;
-  transition:
-    opacity 0.18s ease,
-    visibility 0.18s ease,
-    color 0.25s ease,
-    filter 0.25s ease;
-  will-change: transform, opacity;
-  mix-blend-mode: normal;
+  pointer-events: none;
 }
 
-.south-custom-cursor[data-visible="true"] {
-  opacity: 1;
-  visibility: visible;
+.south-global-menu-bottom-links {
+  display: flex;
+  align-items: center;
+  gap: 1.6rem;
+  flex-wrap: wrap;
 }
 
-.south-custom-cursor[data-pointer="true"] {
-  filter: drop-shadow(0 8px 18px rgba(164, 27, 21, 0.22));
-}
-
-.south-custom-cursor[data-pressed="true"] {
-  filter: drop-shadow(0 4px 10px rgba(164, 27, 21, 0.2));
-}
-
-.south-custom-cursor-line,
-.south-custom-cursor-ring,
-.south-custom-cursor-dot {
-  position: absolute;
-  display: block;
-}
-
-.south-custom-cursor-line-h {
-  left: 0;
-  top: 50%;
-  width: 100%;
-  height: 2px;
-  background: currentColor;
-  transform: translateY(-50%);
-}
-
-.south-custom-cursor-line-v {
-  left: 50%;
-  top: 0;
-  width: 2px;
-  height: 100%;
-  background: currentColor;
-  transform: translateX(-50%);
-}
-
-.south-custom-cursor-ring-outer {
-  inset: 0.55rem;
-  border: 2px solid currentColor;
-  border-radius: 999px;
-}
-
-.south-custom-cursor-ring-inner {
-  inset: 1.28rem;
-  border: 2px solid currentColor;
-  border-radius: 999px;
-}
-
-.south-custom-cursor-dot {
-  left: 50%;
-  top: 50%;
-  width: 0.32rem;
-  height: 0.32rem;
-  border-radius: 999px;
-  background: currentColor;
-  transform: translate(-50%, -50%);
-}
-
-:root[data-south-theme="forest"] .south-custom-cursor {
-  --cursor-color: #9cab82;
-}
-
-.south-loader ~ .south-custom-cursor,
-.south-custom-cursor {
-  z-index: 2147483647 !important;
-}
-
-/* Mobile / touch devices should use normal browser behaviour */
-@media (pointer: coarse), (max-width: 1024px) {
-  .south-custom-cursor {
-    display: none !important;
+@media (max-width: 760px) {
+  .south-global-menu-label {
+    font-size: clamp(2.65rem, 12.8vw, 4.6rem) !important;
+    letter-spacing: -0.075em !important;
+    white-space: nowrap !important;
+    max-width: calc(100vw - 7.5rem) !important;
+    overflow: hidden !important;
+    text-overflow: clip !important;
   }
 
-  html,
-  body,
-  a,
-  button,
-  input,
-  textarea,
-  select,
-  summary,
-  [role="button"] {
-    cursor: auto !important;
+  .south-global-menu-preview {
+    position: relative !important;
+    right: auto !important;
+    bottom: auto !important;
+    width: min(52vw, 210px) !important;
+    height: min(34vh, 240px) !important;
+    max-height: none !important;
+    margin: 1.25rem auto 0 !important;
+    justify-self: center !important;
+    opacity: 1 !important;
+  }
+
+  .south-global-menu-layout {
+    align-content: start !important;
+    padding-bottom: calc(env(safe-area-inset-bottom) + 10rem) !important;
+    overflow-y: auto !important;
+  }
+
+  .south-global-menu-bottom {
+    position: fixed !important;
+  }
+}
+
+@media (max-width: 430px) {
+  .south-global-menu-label {
+    font-size: clamp(2.35rem, 11.5vw, 3.9rem) !important;
   }
 }
 

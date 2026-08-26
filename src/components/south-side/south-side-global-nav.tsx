@@ -228,6 +228,8 @@ export default function SouthSideGlobalNav() {
 
       {menuOpen && (
         <div className="south-global-menu-panel">
+          <p className="south-global-menu-brand">XIBELANI</p>
+
           <div className="south-global-menu-layout">
             <nav className="south-global-menu-nav" aria-label="Main navigation">
               {globalMenuLinks.map((link, index) => (
@@ -239,7 +241,10 @@ export default function SouthSideGlobalNav() {
                   key={link.label}
                   onMouseEnter={() => setActiveMenuImage(index)}
                   onFocus={() => setActiveMenuImage(index)}
-                  onClick={closeMenu}
+                  onClick={() => {
+                    setActiveMenuImage(index);
+                    closeMenu();
+                  }}
                   data-cursor="OPEN"
                 >
                   <span className="south-global-menu-count">
@@ -260,7 +265,7 @@ export default function SouthSideGlobalNav() {
                 src={globalMenuLinks[activeMenuImage].image}
                 alt={`${globalMenuLinks[activeMenuImage].label} preview`}
                 fill
-                sizes="(max-width: 900px) 80vw, 360px"
+                sizes="(max-width: 760px) 55vw, 360px"
                 className="south-global-menu-preview-image"
               />
             </div>
@@ -282,13 +287,13 @@ export default function SouthSideGlobalNav() {
               skirts. Vibrant colours. Rhythmic dance energy.
             </p>
 
-            <div>
+            <div className="south-global-menu-bottom-links">
               <Link href="/archive" onClick={closeMenu}>
-                View collection
+                Archive
               </Link>
 
               <Link href="/studio" onClick={closeMenu}>
-                Heritage archive
+                Heritage
               </Link>
             </div>
           </div>

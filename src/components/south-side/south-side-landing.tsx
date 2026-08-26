@@ -118,7 +118,7 @@ const menuLinks = [
   },
   {
     label: "Philosophy",
-    href: "#philosophy",
+    href: "/#philosophy",
     note: "Tsonga tradition",
     image: "/images/sections/collection/collection-look-01.png",
   },
@@ -431,8 +431,6 @@ export default function SouthSideLanding() {
       const shellElement =
         document.querySelector<HTMLElement>(".hero-image-shell");
       const imageElement = document.querySelector<HTMLElement>(".hero-image");
-      const targetElement =
-        document.querySelector<HTMLElement>(".hero-accent-mark");
       const toggleElement =
         document.querySelector<HTMLElement>(".hero-toggle-dock");
 
@@ -441,7 +439,6 @@ export default function SouthSideLanding() {
       const stage = stageElement;
       const shell = shellElement;
       const image = imageElement;
-      const target = targetElement;
       const toggle = toggleElement;
 
       gsap.set(stage, {
@@ -511,19 +508,6 @@ export default function SouthSideLanding() {
         ease: "power3.out",
       });
 
-      const targetX = target
-        ? gsap.quickTo(target, "x", {
-            duration: 0.8,
-            ease: "power3.out",
-          })
-        : null;
-
-      const targetY = target
-        ? gsap.quickTo(target, "y", {
-            duration: 0.8,
-            ease: "power3.out",
-          })
-        : null;
 
       const toggleX = toggle
         ? gsap.quickTo(toggle, "x", {
@@ -552,8 +536,6 @@ export default function SouthSideLanding() {
         imageX(clampedX * 5);
         imageY(clampedY * 3);
 
-        targetX?.(clampedX * -18);
-        targetY?.(clampedY * -12);
         toggleX?.(clampedX * 6);
 
         stage.style.setProperty("--hero-light-x", `${50 + clampedX * 10}%`);
@@ -569,8 +551,6 @@ export default function SouthSideLanding() {
         shellRotateY(0);
         imageX(0);
         imageY(0);
-        targetX?.(0);
-        targetY?.(0);
         toggleX?.(0);
 
         stage.style.setProperty("--hero-light-x", "50%");
@@ -829,17 +809,6 @@ export default function SouthSideLanding() {
         },
       });
 
-      gsap.from(".method-crosshair", {
-        scale: 0.8,
-        opacity: 0,
-        duration: 1,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: ".philosophy-page-two",
-          start: "top 75%",
-        },
-      });
-
       gsap.from(".method-stage-glow", {
         opacity: 0,
         scale: 0.86,
@@ -885,14 +854,6 @@ export default function SouthSideLanding() {
         },
       });
 
-      gsap.to(".method-crosshair", {
-        rotate: 8,
-        duration: 7,
-        repeat: -1,
-        yoyo: true,
-        ease: "sine.inOut",
-      });
-
       gsap.to(".method-orbit-one", {
         y: -8,
         duration: 4.8,
@@ -936,10 +897,6 @@ export default function SouthSideLanding() {
         methodStageElement?.querySelector<HTMLElement>(".method-stage-glow") ??
         null;
 
-      const methodCrosshairElement =
-        methodStageElement?.querySelector<HTMLElement>(".method-crosshair") ??
-        null;
-
       const methodOrbitElements = methodStageElement
         ? Array.from(
             methodStageElement.querySelectorAll<HTMLElement>(".method-orbit"),
@@ -948,16 +905,10 @@ export default function SouthSideLanding() {
 
       let removeMethodListeners: (() => void) | undefined;
 
-      if (
-        methodStageElement &&
-        methodFigureElement &&
-        methodGlowElement &&
-        methodCrosshairElement
-      ) {
+      if (methodStageElement && methodFigureElement && methodGlowElement) {
         const methodStage = methodStageElement;
         const methodFigure = methodFigureElement;
         const methodGlow = methodGlowElement;
-        const methodCrosshair = methodCrosshairElement;
         const methodOrbits = methodOrbitElements;
 
         const handleMethodPointerMove = (event: PointerEvent) => {
@@ -984,14 +935,6 @@ export default function SouthSideLanding() {
             scale: 1.04,
             opacity: 0.92,
             duration: 0.7,
-            ease: "power3.out",
-            overwrite: "auto",
-          });
-
-          gsap.to(methodCrosshair, {
-            x: px * 14,
-            y: py * 12,
-            duration: 0.55,
             ease: "power3.out",
             overwrite: "auto",
           });
@@ -1025,14 +968,6 @@ export default function SouthSideLanding() {
             y: 0,
             scale: 1,
             opacity: 0.82,
-            duration: 0.9,
-            ease: "expo.out",
-            overwrite: "auto",
-          });
-
-          gsap.to(methodCrosshair, {
-            x: 0,
-            y: 0,
             duration: 0.9,
             ease: "expo.out",
             overwrite: "auto",
@@ -1355,13 +1290,6 @@ export default function SouthSideLanding() {
                 height={720}
                 priority
               />
-            </div>
-
-            <div className="hero-accent-mark" aria-hidden="true">
-              <span className="hero-accent-line hero-accent-line-h" />
-              <span className="hero-accent-line hero-accent-line-v" />
-              <span className="hero-accent-ring hero-accent-ring-outer" />
-              <span className="hero-accent-ring hero-accent-ring-inner" />
             </div>
 
             <div className="hero-toggle-dock">
@@ -1697,13 +1625,6 @@ export default function SouthSideLanding() {
                 <div className="method-stage-glow" aria-hidden="true" />
                 <div className="method-stage-shadow" aria-hidden="true" />
 
-                <div className="method-crosshair" aria-hidden="true">
-                  <span className="method-crosshair-line method-crosshair-line-h" />
-                  <span className="method-crosshair-line method-crosshair-line-v" />
-                  <span className="method-crosshair-ring method-crosshair-ring-outer" />
-                  <span className="method-crosshair-ring method-crosshair-ring-inner" />
-                </div>
-
                 <div className="method-image-wrap">
                   <Image
                     src="/images/sections/philosophy/philosophy-large-01.png"
@@ -1856,11 +1777,11 @@ export default function SouthSideLanding() {
 
             <div>
               <Link href="/archive" onClick={closeMenu}>
-                View collection
+                Archive
               </Link>
 
               <Link href="/studio" onClick={closeMenu}>
-                About heritage
+                Heritage
               </Link>
 
               <button
