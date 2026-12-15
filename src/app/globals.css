@@ -12340,3 +12340,54 @@ body:has(.south-global-nav.is-open) .south-fixed-brand {
   }
 }
 
+/* =========================================================
+   SITE POLISH — product gallery dots
+   Same 4px dots, now drawn inside a 24x24 tap area. Negative
+   block margins keep the meta column's spacing unchanged.
+   ========================================================= */
+
+.product-detail-dots {
+  gap: 0;
+  height: 24px;
+  margin-block: -8px;
+}
+
+.product-detail-dots button {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent !important;
+  transform: none !important;
+  cursor: pointer;
+}
+
+.product-detail-dots button::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 4px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(15, 16, 14, 0.18);
+  transform: translate(-50%, -50%);
+  transition:
+    background 0.25s ease,
+    transform 0.25s ease;
+}
+
+.product-detail-dots button.is-active::before {
+  background: var(--ink);
+  transform: translate(-50%, -50%) scale(1.05);
+}
+
+:root[data-south-theme="forest"] .product-detail-dots button::before {
+  background: rgba(214, 202, 188, 0.22);
+}
+
+:root[data-south-theme="forest"] .product-detail-dots button.is-active::before {
+  background: var(--sand);
+}
