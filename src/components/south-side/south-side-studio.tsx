@@ -18,12 +18,8 @@ const infiniteGallery = [
 ];
 
 const studioImageFallbacks: Record<string, string> = {
-  color: "/images/sections/hero/hero-look-01.png",
-  nceka: "/images/sections/hero/hero-look-02.png",
-  dance: "/images/sections/hero/hero-look-01.png",
   fabric: "/images/sections/hero/hero-look-01.png",
   modern: "/images/sections/hero/hero-look-02.png",
-  ceremony: "/images/sections/hero/hero-look-01.png",
 };
 
 function canUseDesktopGallery() {

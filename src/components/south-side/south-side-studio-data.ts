@@ -69,34 +69,6 @@ export const studioArchiveItems: StudioArchiveItem[] = [
   },
   {
     id: "03",
-    slug: "color",
-    title: "Color",
-    type: "Cultural Meaning",
-    year: "2026",
-    location: "Limpopo, ZA",
-    image: "/images/sections/studio/gallery/studio-gallery-03.png",
-    intro:
-      "Tsonga traditional attire is famously vibrant, and each color chosen for a xibelani set carries deep cultural meaning.",
-    story:
-      "Bright pink symbolises ultimate joy and femininity. Yellow represents wealth and harvest. Blue signifies peace and ancestral connection. Purple is royalty. Green is fertility and new beginnings for the clan.",
-    services: [
-      "Color Research",
-      "Cultural Consultation",
-      "Palette Direction",
-      "Ceremony Styling",
-      "Heritage Documentation",
-      "Custom Color Matching",
-    ],
-    materials: [
-      "Bright fuchsia pink",
-      "Harvest yellow",
-      "Ancestral turquoise",
-      "Royal purple",
-      "Clan green",
-    ],
-  },
-  {
-    id: "04",
     slug: "motion",
     title: "Motion",
     type: "Body Study",
@@ -123,7 +95,7 @@ export const studioArchiveItems: StudioArchiveItem[] = [
     ],
   },
   {
-    id: "05",
+    id: "04",
     slug: "limpopo",
     title: "Limpopo",
     type: "Homeland Study",
@@ -150,34 +122,7 @@ export const studioArchiveItems: StudioArchiveItem[] = [
     ],
   },
   {
-    id: "06",
-    slug: "nceka",
-    title: "Nceka",
-    type: "Layer Study",
-    year: "2026",
-    location: "Limpopo, ZA",
-    image: "/images/sections/studio/gallery/studio-gallery-06.png",
-    intro:
-      "The nceka is the short top waist layer that wraps tightly over the longer, highly gathered base layer.",
-    story:
-      "Traditional xibelani consists of two layers working in harmony. The nceka holds the waist while the base layer creates volume — together they form the classic knee-length, tiered structure.",
-    services: [
-      "Layer Construction",
-      "Waist Wrap Design",
-      "Traditional Patterning",
-      "Heritage Techniques",
-      "Custom Fitting",
-      "Ceremony Preparation",
-    ],
-    materials: [
-      "Tight waist wrap",
-      "Short top layer",
-      "Gathered base skirt",
-      "Tiered knee-length structure",
-    ],
-  },
-  {
-    id: "07",
+    id: "05",
     slug: "heritage",
     title: "Heritage",
     type: "Memory System",
@@ -204,7 +149,7 @@ export const studioArchiveItems: StudioArchiveItem[] = [
     ],
   },
   {
-    id: "08",
+    id: "06",
     slug: "bridal",
     title: "Bridal",
     type: "Couture Study",
@@ -231,34 +176,7 @@ export const studioArchiveItems: StudioArchiveItem[] = [
     ],
   },
   {
-    id: "09",
-    slug: "dance",
-    title: "Dance",
-    type: "Performance Study",
-    year: "2026",
-    location: "Mpumalanga, ZA",
-    image: "/images/sections/studio/gallery/studio-gallery-09.png",
-    intro:
-      "The indigenous dance of Tsonga women is inseparable from the xibelani skirt.",
-    story:
-      "Xibelani keeps the human figure in constant motion. The styling is not about standing still — it is about stance, rhythm, celebration, and how clothing creates identity through the dynamic hip-shaking dance style.",
-    services: [
-      "Dance Direction",
-      "Performance Styling",
-      "Ceremony Production",
-      "Cultural Events",
-      "Heritage Photography",
-      "Community Engagement",
-    ],
-    materials: [
-      "Performance-weight fabric",
-      "Movement-optimized tiers",
-      "Secure waist construction",
-      "Vibrant dance colours",
-    ],
-  },
-  {
-    id: "10",
+    id: "07",
     slug: "fabric",
     title: "Fabric",
     type: "Material Study",
@@ -280,7 +198,7 @@ export const studioArchiveItems: StudioArchiveItem[] = [
     materials: ["Salempur", "Wool blend", "Gathered cotton", "Matte finish"],
   },
   {
-    id: "11",
+    id: "08",
     slug: "modern",
     title: "Modern",
     type: "Contemporary Study",
@@ -304,33 +222,6 @@ export const studioArchiveItems: StudioArchiveItem[] = [
       "Mid-thigh length",
       "High-energy cut",
       "Contemporary colourways",
-    ],
-  },
-  {
-    id: "12",
-    slug: "ceremony",
-    title: "Ceremony",
-    type: "Occasion Study",
-    year: "2026",
-    location: "Limpopo, ZA",
-    image: "/images/sections/studio/gallery/studio-gallery-12.png",
-    intro:
-      "Worn during weddings, heritage celebrations, and rites of passage — every occasion has its xibelani.",
-    story:
-      "This study focuses on occasion and meaning. The xibelani must read as celebration from far away and carry ancestral intention up close — whether at a wedding, a heritage day, or a young woman's rite of passage.",
-    services: [
-      "Ceremony Direction",
-      "Wedding Styling",
-      "Heritage Event Planning",
-      "Rites of Passage Consultation",
-      "Community Celebrations",
-      "Cultural Production",
-    ],
-    materials: [
-      "Ceremonial salempur",
-      "Wedding beadwork",
-      "Heritage colour sets",
-      "Rite of passage styling",
     ],
   },
 ];
