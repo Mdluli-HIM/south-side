@@ -486,7 +486,7 @@ export default function SouthSideStudio() {
           <div className="studio-large-image-wrap studio-frameless-image-wrap">
             <Image
               src={featuredStudioImage}
-              alt="Xibelani heritage feature"
+              alt="Dancer in a maroon and cream tiered xibelani, gathered tight at the waist"
               fill
               priority
               sizes="(max-width: 900px) 92vw, 620px"
@@ -499,7 +499,7 @@ export default function SouthSideStudio() {
           <div className="studio-detail-small-image-wrap studio-frameless-image-wrap">
             <Image
               src={secondaryStudioImage}
-              alt="Xibelani secondary heritage feature"
+              alt="Dancer in a red pleated xibelani with cream trim and a white crop top"
               fill
               sizes="(max-width: 900px) 92vw, 620px"
               className="studio-detail-small-image studio-frameless-image"

@@ -177,6 +177,8 @@ export default function SouthSideShop() {
       </header>
 
       <section className="south-shop-shell">
+        <h1 className="south-sr-only">Xibelani shop</h1>
+
         <div className="south-shop-meta-row">
           <p className="south-shop-meta-left">Xibelani / Shop / Limpopo</p>
           <p className="south-shop-meta-right">
@@ -190,7 +192,7 @@ export default function SouthSideShop() {
               key={product.code}
               href={`/shop/${product.slug}`}
               className="south-shop-card"
-              aria-label={`View ${product.name}`}
+              aria-label={`${product.code} ${product.name}, ${product.price}`}
               data-cursor="VIEW"
             >
               <div className="south-shop-card-media">

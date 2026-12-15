@@ -161,8 +161,14 @@ export default function SouthSideArchive() {
 
   return (
     <main ref={root} className="south-side archive-page">
+      <h1 className="south-sr-only">Xibelani archive</h1>
+
       <header className="archive-page-header">
-        <Link href="/" className="archive-home-link" aria-label="Back to home">
+        <Link
+          href="/"
+          className="archive-home-link"
+          aria-label="Xibelani, back to home"
+        >
           XIBELANI
         </Link>
 

@@ -1642,7 +1642,7 @@ export default function SouthSideLanding() {
                 <div className="method-image-wrap">
                   <Image
                     src="/images/sections/philosophy/philosophy-large-01.png"
-                    alt="Xibelani method image"
+                    alt="Dancer in a blue and white tiered xibelani with beaded necklace and anklets"
                     fill
                     sizes="(max-width: 900px) 90vw, 620px"
                     className="method-image"
