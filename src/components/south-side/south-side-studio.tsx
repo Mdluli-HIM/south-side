@@ -222,8 +222,10 @@ export default function SouthSideStudio() {
     }, 100);
   }
 
-  function handleMobileGalleryClick(slug: string) {
-    if (canUseDesktopGallery()) return;
+  function handleMobileGalleryClick(slug: string, isKeyboard: boolean) {
+    // Desktop mouse clicks open stories from the drag handlers instead;
+    // keyboard activation (Enter/Space, detail 0) must always open.
+    if (canUseDesktopGallery() && !isKeyboard) return;
 
     router.push(`/studio/${slug}`);
   }
@@ -418,7 +420,9 @@ export default function SouthSideStudio() {
                   aria-label={`${item.id} ${item.title}, open archive story`}
                   aria-hidden={isLoopCopy || undefined}
                   tabIndex={isLoopCopy ? -1 : undefined}
-                  onClick={() => handleMobileGalleryClick(item.slug)}
+                  onClick={(event) =>
+                    handleMobileGalleryClick(item.slug, event.detail === 0)
+                  }
                 >
                   <p>{item.id}</p>
 
