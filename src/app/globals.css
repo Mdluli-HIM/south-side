@@ -3973,7 +3973,7 @@ summary,
   text-transform: uppercase;
   letter-spacing: 0.15em;
   font-weight: 850;
-  color: var(--soft);
+  color: var(--muted);
 }
 
 .south-shop-grid {
@@ -4045,7 +4045,7 @@ summary,
   text-transform: uppercase;
   letter-spacing: 0.14em;
   font-weight: 850;
-  color: rgba(15, 16, 14, 0.42);
+  color: rgba(15, 16, 14, 0.62);
   opacity: 0;
   transform: translateY(4px);
   transition:
@@ -4054,7 +4054,7 @@ summary,
 }
 
 .south-shop-card-price {
-  color: rgba(15, 16, 14, 0.58);
+  color: rgba(15, 16, 14, 0.7);
 }
 
 .south-shop-card:hover .south-shop-card-name,
@@ -4116,7 +4116,7 @@ summary,
   text-transform: uppercase;
   letter-spacing: 0.13em;
   font-weight: 800;
-  color: rgba(15, 16, 14, 0.48);
+  color: rgba(15, 16, 14, 0.62);
 }
 
 .south-shop-order-link {
@@ -4206,11 +4206,11 @@ summary,
 :root[data-south-theme="forest"] .south-shop-card-name,
 :root[data-south-theme="forest"] .south-shop-empty p,
 :root[data-south-theme="forest"] .south-shop-order-copy span {
-  color: rgba(214, 202, 188, 0.42);
+  color: rgba(214, 202, 188, 0.64);
 }
 
 :root[data-south-theme="forest"] .south-shop-card-price {
-  color: rgba(214, 202, 188, 0.56);
+  color: rgba(214, 202, 188, 0.74);
 }
 
 :root[data-south-theme="forest"] .south-shop-card-image {
@@ -7576,7 +7576,7 @@ summary,
 :root[data-south-theme="forest"] .shop-categories a,
 :root[data-south-theme="forest"] .product-filter-nav button,
 :root[data-south-theme="forest"] .product-filter-nav a {
-  color: rgba(214, 202, 188, 0.36) !important;
+  color: rgba(214, 202, 188, 0.64) !important;
 }
 
 :root[data-south-theme="forest"] .south-shop-filters button.is-active,
@@ -7683,7 +7683,7 @@ summary,
 
 :root {
   --south-green: #87946f;
-  --south-green-strong: #72805c;
+  --south-green-strong: #4f5a3e;
   --south-green-soft: rgba(135, 148, 111, 0.14);
   --south-green-line: rgba(135, 148, 111, 0.58);
 }
@@ -7731,7 +7731,7 @@ summary,
   margin: 0 !important;
   border: 0 !important;
   background: transparent !important;
-  color: rgba(135, 148, 111, 0.52) !important;
+  color: #647052 !important;
   font-size: 0.67rem !important;
   line-height: 1 !important;
   text-transform: uppercase !important;
