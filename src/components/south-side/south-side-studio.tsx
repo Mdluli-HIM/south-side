@@ -411,7 +411,7 @@ export default function SouthSideStudio() {
                 key={`${item.id}-${index}`}
                 data-studio-slug={item.slug}
                 data-cursor="OPEN"
-                aria-label={`Open ${item.title} archive story`}
+                aria-label={`${item.id} ${item.title}, open archive story`}
                 onClick={() => handleMobileGalleryClick(item.slug)}
               >
                 <p>{item.id}</p>
