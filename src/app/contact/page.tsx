@@ -170,14 +170,18 @@ export default function ContactPage() {
           },
           "-=0.55",
         )
-        .from(
+        // fromTo with explicit end values: the footer links have a CSS
+        // opacity transition, which left a staggered from() stuck at 0.
+        .fromTo(
           ".south-contact-card-bottom > *",
+          { y: 12, opacity: 0 },
           {
-            y: 12,
-            opacity: 0,
+            y: 0,
+            opacity: 1,
             stagger: 0.06,
             duration: 0.75,
             ease: "power3.out",
+            clearProps: "opacity,transform",
           },
           "-=0.55",
         );
