@@ -12224,10 +12224,12 @@ body:has(.south-global-nav.is-open) .south-fixed-brand {
    label + code style as the shop order note and card codes.
    ========================================================= */
 
+/* !important matches the arrows/bag: a Turquoise-mode rule sets
+   position: relative on every child of the product page. */
 .product-detail-product-jump {
-  position: fixed;
+  position: fixed !important;
   bottom: 1.6rem;
-  z-index: 4500;
+  z-index: 4500 !important;
   display: grid;
   gap: 0.42rem;
   padding: 0;
