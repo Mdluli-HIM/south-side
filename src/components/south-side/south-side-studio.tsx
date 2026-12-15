@@ -400,32 +400,43 @@ export default function SouthSideStudio() {
           }}
         >
           <div ref={galleryTrackRef} className="studio-gallery-track">
-            {infiniteGallery.map((item, index) => (
-              <button
-                type="button"
-                className="studio-gallery-card"
-                key={`${item.id}-${index}`}
-                data-studio-slug={item.slug}
-                data-cursor="OPEN"
-                aria-label={`${item.id} ${item.title}, open archive story`}
-                onClick={() => handleMobileGalleryClick(item.slug)}
-              >
-                <p>{item.id}</p>
+            {infiniteGallery.map((item, index) => {
+              // The list is rendered three times for the endless loop. Only
+              // the middle copy (the one on screen at start) is exposed to
+              // keyboard and screen-reader users; the loop copies are not.
+              const isLoopCopy =
+                index < studioArchiveItems.length ||
+                index >= studioArchiveItems.length * 2;
 
-                <div className="studio-gallery-image-wrap">
-                  <Image
-                    src={getStudioImage(item)}
-                    alt={`Xibelani heritage ${item.title}`}
-                    fill
-                    sizes="(max-width: 900px) 44vw, 220px"
-                    className="studio-gallery-image"
-                    draggable={false}
-                  />
-                </div>
+              return (
+                <button
+                  type="button"
+                  className="studio-gallery-card"
+                  key={`${item.id}-${index}`}
+                  data-studio-slug={item.slug}
+                  data-cursor="OPEN"
+                  aria-label={`${item.id} ${item.title}, open archive story`}
+                  aria-hidden={isLoopCopy || undefined}
+                  tabIndex={isLoopCopy ? -1 : undefined}
+                  onClick={() => handleMobileGalleryClick(item.slug)}
+                >
+                  <p>{item.id}</p>
 
-                <span>{item.title}</span>
-              </button>
-            ))}
+                  <div className="studio-gallery-image-wrap">
+                    <Image
+                      src={getStudioImage(item)}
+                      alt={`Xibelani heritage ${item.title}`}
+                      fill
+                      sizes="(max-width: 900px) 44vw, 220px"
+                      className="studio-gallery-image"
+                      draggable={false}
+                    />
+                  </div>
+
+                  <span>{item.title}</span>
+                </button>
+              );
+            })}
           </div>
         </div>
 
