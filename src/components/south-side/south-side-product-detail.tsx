@@ -107,6 +107,11 @@ export default function SouthSideProductDetail({
   function animateImageTo(nextIndex: number) {
     if (nextIndex === currentImageIndex) return;
 
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setActiveImage(nextIndex);
+      return;
+    }
+
     gsap.to(".product-detail-image", {
       opacity: 0,
       x: nextIndex > currentImageIndex ? -28 : 28,
