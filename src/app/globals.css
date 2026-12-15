@@ -12372,7 +12372,7 @@ body:has(.south-global-nav.is-open) .south-fixed-brand {
   width: 4px;
   height: 4px;
   border-radius: 999px;
-  background: rgba(15, 16, 14, 0.18);
+  background: rgba(15, 16, 14, 0.5);
   transform: translate(-50%, -50%);
   transition:
     background 0.25s ease,
@@ -12385,7 +12385,7 @@ body:has(.south-global-nav.is-open) .south-fixed-brand {
 }
 
 :root[data-south-theme="forest"] .product-detail-dots button::before {
-  background: rgba(214, 202, 188, 0.22);
+  background: rgba(214, 202, 188, 0.5);
 }
 
 :root[data-south-theme="forest"] .product-detail-dots button.is-active::before {
