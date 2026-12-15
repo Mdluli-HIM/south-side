@@ -12190,3 +12190,14 @@ body:has(.south-global-nav.is-open) .south-fixed-brand {
     align-items: flex-start;
   }
 }
+
+/* =========================================================
+   SITE POLISH — colour mode boot
+   The server renders the Fuchsia hero; when a saved Turquoise
+   mode is applied before paint, keep the hero hidden until the
+   client swaps in the Turquoise look so the wrong image never shows.
+   ========================================================= */
+
+:root[data-south-theme="forest"] .hero-stage:not(.is-forest) {
+  visibility: hidden;
+}

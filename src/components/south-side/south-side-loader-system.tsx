@@ -27,16 +27,19 @@ export function SouthSideLoaderSystem() {
     const isFirstRender = !hasMountedRef.current;
     hasMountedRef.current = true;
 
-    const storedTheme =
-      typeof window !== "undefined"
-        ? window.localStorage.getItem("south-theme")
-        : null;
+    root.dataset.theme =
+      document.documentElement.dataset.southTheme === "forest"
+        ? "forest"
+        : "sand";
 
-    root.dataset.theme = storedTheme === "forest" ? "forest" : "sand";
+    let hasSeenInitialLoader = false;
 
-    const hasSeenInitialLoader =
-      typeof window !== "undefined" &&
-      window.sessionStorage.getItem(INITIAL_LOADER_KEY) === "true";
+    try {
+      hasSeenInitialLoader =
+        window.sessionStorage.getItem(INITIAL_LOADER_KEY) === "true";
+    } catch {
+      // Storage unavailable: show the loader as on a first visit.
+    }
 
     if (isFirstRender && hasSeenInitialLoader) {
       gsap.set(root, {
@@ -51,7 +54,11 @@ export function SouthSideLoaderSystem() {
     const isInitialLoader = isFirstRender && !hasSeenInitialLoader;
 
     if (isInitialLoader) {
-      window.sessionStorage.setItem(INITIAL_LOADER_KEY, "true");
+      try {
+        window.sessionStorage.setItem(INITIAL_LOADER_KEY, "true");
+      } catch {
+        // Ignore: the loader will simply show again next time.
+      }
     }
 
     const prefersReducedMotion = window.matchMedia(

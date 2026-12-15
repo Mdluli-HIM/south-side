@@ -154,14 +154,26 @@ const collectionLook = {
 
 type SouthTheme = "sand" | "forest";
 
+// The <html data-south-theme> attribute is the source of truth: the boot
+// script in the root layout sets it from localStorage before first paint.
 function getSouthThemeSnapshot(): SouthTheme {
-  if (typeof window === "undefined") return "sand";
+  if (typeof document === "undefined") return "sand";
 
-  return localStorage.getItem("south-theme") === "forest" ? "forest" : "sand";
+  return document.documentElement.dataset.southTheme === "forest"
+    ? "forest"
+    : "sand";
 }
 
 function getSouthThemeServerSnapshot(): SouthTheme {
   return "sand";
+}
+
+function applySouthTheme(theme: SouthTheme) {
+  if (theme === "forest") {
+    document.documentElement.dataset.southTheme = "forest";
+  } else {
+    delete document.documentElement.dataset.southTheme;
+  }
 }
 
 function subscribeToSouthTheme(callback: () => void) {
@@ -169,11 +181,19 @@ function subscribeToSouthTheme(callback: () => void) {
     return () => {};
   }
 
-  window.addEventListener("storage", callback);
+  // Keep other open tabs in sync when the mode changes in one of them.
+  function handleStorage(event: StorageEvent) {
+    if (event.key !== "south-theme") return;
+
+    applySouthTheme(event.newValue === "forest" ? "forest" : "sand");
+    callback();
+  }
+
+  window.addEventListener("storage", handleStorage);
   window.addEventListener("south-theme-change", callback);
 
   return () => {
-    window.removeEventListener("storage", callback);
+    window.removeEventListener("storage", handleStorage);
     window.removeEventListener("south-theme-change", callback);
   };
 }
@@ -181,7 +201,14 @@ function subscribeToSouthTheme(callback: () => void) {
 function setSouthThemeStorage(theme: SouthTheme) {
   if (typeof window === "undefined") return;
 
-  localStorage.setItem("south-theme", theme);
+  applySouthTheme(theme);
+
+  try {
+    localStorage.setItem("south-theme", theme);
+  } catch {
+    // Storage can be unavailable (private mode, blocked cookies).
+  }
+
   window.dispatchEvent(new Event("south-theme-change"));
 }
 
@@ -401,19 +428,6 @@ export default function SouthSideLanding() {
       closeMenu();
     }
   }
-
-  useEffect(() => {
-    const rootElement = document.documentElement;
-
-    if (southTheme === "forest") {
-      rootElement.dataset.southTheme = "forest";
-      localStorage.setItem("south-theme", "forest");
-      return;
-    }
-
-    delete rootElement.dataset.southTheme;
-    localStorage.setItem("south-theme", "sand");
-  }, [southTheme]);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
