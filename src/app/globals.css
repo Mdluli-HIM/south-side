@@ -12201,3 +12201,114 @@ body:has(.south-global-nav.is-open) .south-fixed-brand {
 :root[data-south-theme="forest"] .hero-stage:not(.is-forest) {
   visibility: hidden;
 }
+
+/* =========================================================
+   SITE POLISH — shared helpers
+   ========================================================= */
+
+.south-sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+/* =========================================================
+   SITE POLISH — product page previous / next product
+   Sits in the empty bottom corners, in the same small-caps
+   label + code style as the shop order note and card codes.
+   ========================================================= */
+
+.product-detail-product-jump {
+  position: fixed;
+  bottom: 1.6rem;
+  z-index: 4500;
+  display: grid;
+  gap: 0.42rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  transition:
+    color 0.3s ease,
+    transform 0.3s ease,
+    opacity 0.3s ease;
+}
+
+.product-detail-product-prev {
+  left: clamp(1.2rem, 2vw, 1.8rem);
+  justify-items: start;
+  text-align: left;
+}
+
+.product-detail-product-next {
+  right: clamp(1.2rem, 2vw, 1.8rem);
+  justify-items: end;
+  text-align: right;
+}
+
+.product-detail-product-jump > span {
+  font-size: 0.58rem;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  font-weight: 800;
+  color: rgba(15, 16, 14, 0.62);
+}
+
+.product-detail-product-jump strong {
+  font-size: 0.76rem;
+  line-height: 1;
+  letter-spacing: 0.11em;
+  font-weight: 700;
+}
+
+.product-detail-product-jump:hover {
+  color: var(--olive);
+}
+
+.product-detail-product-prev:hover {
+  transform: translateY(-2px);
+}
+
+.product-detail-product-next:hover {
+  transform: translateY(2px);
+}
+
+.product-detail-page.is-info-open .product-detail-product-jump {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+:root[data-south-theme="forest"] .product-detail-product-jump {
+  color: var(--sand);
+}
+
+:root[data-south-theme="forest"] .product-detail-product-jump > span {
+  color: rgba(214, 202, 188, 0.64);
+}
+
+:root[data-south-theme="forest"] .product-detail-product-jump:hover {
+  color: #9cab82;
+}
+
+@media (max-width: 560px) {
+  .product-detail-product-jump {
+    bottom: 1.1rem;
+  }
+
+  .product-detail-product-prev {
+    left: 1.2rem;
+  }
+
+  .product-detail-product-next {
+    right: 1.2rem;
+  }
+}

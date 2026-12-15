@@ -425,6 +425,9 @@ export default function SouthSideProductDetail({
         data-cursor="PREVIOUS PRODUCT"
         onClick={() => navigateProduct("previous")}
       >
+        <span>
+          Previous<span className="south-sr-only"> product</span>
+        </span>
         <strong>{previousProduct.code}</strong>
       </button>
 
@@ -434,6 +437,9 @@ export default function SouthSideProductDetail({
         data-cursor="NEXT PRODUCT"
         onClick={() => navigateProduct("next")}
       >
+        <span>
+          Next<span className="south-sr-only"> product</span>
+        </span>
         <strong>{nextProduct.code}</strong>
       </button>
 
