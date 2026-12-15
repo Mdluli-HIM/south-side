@@ -275,46 +275,68 @@ export default function SouthSideProductDetail({
 
   useGSAP(
     () => {
-      gsap.from(".product-detail-brand", {
-        y: -14,
-        opacity: 0,
-        duration: 0.8,
-        ease: "power3.out",
-      });
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        return;
+      }
 
-      gsap.from(".product-detail-bag", {
-        x: 14,
-        opacity: 0,
-        duration: 0.8,
-        ease: "power3.out",
-      });
+      // fromTo with explicit end values: the arrows have CSS transitions on
+      // opacity/transform, which made a staggered from() settle part-way
+      // (the arrows stayed nearly invisible).
+      const settle = { clearProps: "opacity,transform" };
 
-      gsap.from(".product-detail-stage-inner", {
-        y: 38,
-        opacity: 0,
-        scale: 0.96,
-        duration: 0.9,
-        delay: 0.08,
-        ease: "power3.out",
-      });
+      gsap.fromTo(
+        ".product-detail-brand",
+        { y: -14, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.8, ease: "power3.out", ...settle },
+      );
 
-      gsap.from(".product-detail-meta > *", {
-        y: 18,
-        opacity: 0,
-        stagger: 0.08,
-        duration: 0.75,
-        delay: 0.22,
-        ease: "power3.out",
-      });
+      gsap.fromTo(
+        ".product-detail-bag",
+        { x: 14, opacity: 0 },
+        { x: 0, opacity: 1, duration: 0.8, ease: "power3.out", ...settle },
+      );
 
-      gsap.from(".product-detail-arrow, .product-detail-swipe-hint", {
-        opacity: 0,
-        scale: 0.92,
-        stagger: 0.06,
-        duration: 0.65,
-        delay: 0.2,
-        ease: "power3.out",
-      });
+      gsap.fromTo(
+        ".product-detail-stage-inner",
+        { y: 38, opacity: 0, scale: 0.96 },
+        {
+          y: 0,
+          opacity: 1,
+          scale: 1,
+          duration: 0.9,
+          delay: 0.08,
+          ease: "power3.out",
+          ...settle,
+        },
+      );
+
+      gsap.fromTo(
+        ".product-detail-meta > *",
+        { y: 18, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          stagger: 0.08,
+          duration: 0.75,
+          delay: 0.22,
+          ease: "power3.out",
+          ...settle,
+        },
+      );
+
+      gsap.fromTo(
+        ".product-detail-arrow, .product-detail-product-jump",
+        { opacity: 0, scale: 0.92 },
+        {
+          opacity: 1,
+          scale: 1,
+          stagger: 0.06,
+          duration: 0.65,
+          delay: 0.2,
+          ease: "power3.out",
+          ...settle,
+        },
+      );
     },
     { scope: root },
   );

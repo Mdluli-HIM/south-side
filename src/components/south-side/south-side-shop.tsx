@@ -12,6 +12,13 @@ import {
   type ShopCategory,
 } from "./south-side-shop-data";
 
+function prefersReducedMotion() {
+  return (
+    typeof window !== "undefined" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
+}
+
 export default function SouthSideShop() {
   const root = useRef<HTMLElement>(null);
   const [selectedCategory, setSelectedCategory] = useState<ShopCategory>("new");
@@ -28,51 +35,73 @@ export default function SouthSideShop() {
 
   useGSAP(
     () => {
-      gsap.from(".south-shop-home", {
-        x: -14,
-        opacity: 0,
-        duration: 0.7,
-        ease: "power3.out",
-      });
+      if (prefersReducedMotion()) return;
 
-      gsap.from(".south-shop-filter-item", {
-        y: -10,
-        opacity: 0,
-        stagger: 0.05,
-        duration: 0.6,
-        ease: "power3.out",
-      });
+      // fromTo with explicit end values: these elements have CSS transitions
+      // on opacity/transform, which made staggered from() tweens settle
+      // part-way (the last tabs stayed nearly invisible).
+      const settle = { clearProps: "opacity,transform" };
 
-      gsap.from(".south-shop-bag", {
-        x: 14,
-        opacity: 0,
-        duration: 0.7,
-        ease: "power3.out",
-      });
+      gsap.fromTo(
+        ".south-shop-home",
+        { x: -14, opacity: 0 },
+        { x: 0, opacity: 1, duration: 0.7, ease: "power3.out", ...settle },
+      );
 
-      gsap.from(".south-shop-card", {
-        y: 20,
-        opacity: 0,
-        stagger: 0.025,
-        delay: 0.06,
-        duration: 0.65,
-        ease: "power3.out",
-      });
+      gsap.fromTo(
+        ".south-shop-filter-item",
+        { y: -10, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          stagger: 0.05,
+          duration: 0.6,
+          ease: "power3.out",
+          ...settle,
+        },
+      );
 
-      gsap.from(".south-shop-order-note > *", {
-        y: 10,
-        opacity: 0,
-        delay: 0.2,
-        stagger: 0.05,
-        duration: 0.55,
-        ease: "power3.out",
-      });
+      gsap.fromTo(
+        ".south-shop-bag",
+        { x: 14, opacity: 0 },
+        { x: 0, opacity: 1, duration: 0.7, ease: "power3.out", ...settle },
+      );
+
+      gsap.fromTo(
+        ".south-shop-card",
+        { y: 20, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          stagger: 0.025,
+          delay: 0.06,
+          duration: 0.65,
+          ease: "power3.out",
+          ...settle,
+        },
+      );
+
+      gsap.fromTo(
+        ".south-shop-order-note > *",
+        { y: 10, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          delay: 0.2,
+          stagger: 0.05,
+          duration: 0.55,
+          ease: "power3.out",
+          ...settle,
+        },
+      );
     },
     { scope: root },
   );
 
   function handleCategoryChange(category: ShopCategory) {
     setSelectedCategory(category);
+
+    if (prefersReducedMotion()) return;
 
     requestAnimationFrame(() => {
       gsap.fromTo(
