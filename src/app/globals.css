@@ -12391,3 +12391,22 @@ body:has(.south-global-nav.is-open) .south-fixed-brand {
 :root[data-south-theme="forest"] .product-detail-dots button.is-active::before {
   background: var(--sand);
 }
+
+/* =========================================================
+   SITE POLISH — heritage story Back / Next on phones
+   Both links share grid row 3, but without a column the second
+   one created an implicit column off the right edge (which also
+   squeezed the meta text). Pin both to the single column so
+   Back sits left and Next sits right on the same line.
+   ========================================================= */
+
+@media (max-width: 760px) {
+  .studio-archive-prev,
+  .studio-archive-next {
+    grid-column: 1 !important;
+  }
+
+  .studio-archive-next {
+    margin-top: 0 !important;
+  }
+}
