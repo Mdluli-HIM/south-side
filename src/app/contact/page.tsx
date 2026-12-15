@@ -332,6 +332,9 @@ export default function ContactPage() {
       </Link>
 
       <section className="south-contact-card">
+        {/* The visible "Contact." heading is part of the aria-hidden intro. */}
+        <h1 className="south-sr-only">Contact Xibelani</h1>
+
         <div className="south-contact-card-top">
           <p className="south-contact-card-top-left">Xibelani</p>
           <p className="south-contact-card-top-center">Index</p>
@@ -407,10 +410,6 @@ export default function ContactPage() {
 
           <Link href="/" className="south-contact-footer-link">
             Back to index
-          </Link>
-
-          <Link href="/privacy" className="south-contact-footer-link">
-            Privacy policy
           </Link>
         </div>
       </section>
