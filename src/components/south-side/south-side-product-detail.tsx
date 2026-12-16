@@ -356,15 +356,28 @@ export default function SouthSideProductDetail({
   );
 
   useEffect(() => {
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+
     if (!detailsOpen) {
-      gsap.to(".product-info-sheet", {
-        autoAlpha: 0,
-        yPercent: 4,
-        duration: 0.35,
-        ease: "power3.out",
-        pointerEvents: "none",
-        overwrite: true,
-      });
+      if (reduceMotion) {
+        gsap.set(".product-info-sheet", {
+          autoAlpha: 0,
+          yPercent: 4,
+          pointerEvents: "none",
+          overwrite: true,
+        });
+      } else {
+        gsap.to(".product-info-sheet", {
+          autoAlpha: 0,
+          yPercent: 4,
+          duration: 0.35,
+          ease: "power3.out",
+          pointerEvents: "none",
+          overwrite: true,
+        });
+      }
 
       // Only after a real close, not on first render.
       if (sheetWasOpen.current) {
@@ -379,6 +392,23 @@ export default function SouthSideProductDetail({
 
     // Always open at the top.
     if (sheetScrollRef.current) sheetScrollRef.current.scrollTop = 0;
+
+    if (reduceMotion) {
+      gsap.set(".product-info-sheet", {
+        opacity: 1,
+        visibility: "visible",
+        yPercent: 0,
+        pointerEvents: "auto",
+        overwrite: true,
+      });
+      gsap.set(".product-info-cell > *", {
+        clearProps: "opacity,transform",
+        overwrite: true,
+      });
+      closeButtonRef.current?.focus({ preventScroll: true });
+
+      return;
+    }
 
     // opacity + visibility (not autoAlpha) so the sheet is focusable from
     // the first frame of the fade.
