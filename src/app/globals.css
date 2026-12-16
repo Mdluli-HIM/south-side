@@ -3583,7 +3583,8 @@ summary,
   font-weight: 800;
 }
 
-.south-shop-order-note a {
+.south-shop-order-note a,
+.south-shop-order-note button {
   width: fit-content;
   display: inline-flex;
   align-items: center;
@@ -3602,13 +3603,16 @@ summary,
 }
 
 .south-shop-order-note a:hover,
-.south-shop-order-note a:focus-visible {
+.south-shop-order-note a:focus-visible,
+.south-shop-order-note button:hover,
+.south-shop-order-note button:focus-visible {
   color: var(--olive);
   transform: translateX(8px);
   outline: none;
 }
 
-.south-shop-order-note a svg {
+.south-shop-order-note a svg,
+.south-shop-order-note button svg {
   width: 14px;
   height: 14px;
   fill: none;
@@ -3725,7 +3729,8 @@ summary,
 :root[data-south-theme="forest"] .south-shop-filter.is-active,
 :root[data-south-theme="forest"] .south-shop-card-code,
 :root[data-south-theme="forest"] .south-shop-order-note p,
-:root[data-south-theme="forest"] .south-shop-order-note a {
+:root[data-south-theme="forest"] .south-shop-order-note a,
+:root[data-south-theme="forest"] .south-shop-order-note button {
   color: var(--sand);
 }
 
@@ -3738,7 +3743,8 @@ summary,
 :root[data-south-theme="forest"] .south-shop-filter.is-active,
 :root[data-south-theme="forest"] .south-shop-home:hover,
 :root[data-south-theme="forest"] .south-shop-bag:hover,
-:root[data-south-theme="forest"] .south-shop-order-note a:hover {
+:root[data-south-theme="forest"] .south-shop-order-note a:hover,
+:root[data-south-theme="forest"] .south-shop-order-note button:hover {
   color: #9cab82;
 }
 
@@ -12681,4 +12687,5 @@ body:has(.south-global-nav.is-open) .south-fixed-brand {
   ) {
   cursor: pointer;
   text-align: inherit;
+  text-rendering: inherit;
 }

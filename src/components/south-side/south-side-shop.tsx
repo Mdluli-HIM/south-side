@@ -5,9 +5,10 @@ import Image from "next/image";
 import Link from "next/link";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
+import { contact } from "@/config/contact";
+import { OrderAction } from "./south-side-soon-note";
 import {
   categories,
-  instagramUrl,
   shopProducts,
   type ShopCategory,
 } from "./south-side-shop-data";
@@ -161,19 +162,18 @@ export default function SouthSideShop() {
           </nav>
         </div>
 
-        <a
-          href={instagramUrl}
-          target="_blank"
-          rel="noreferrer"
+        <OrderAction
+          href={contact.instagramUrl}
+          external
           className="south-shop-bag"
-          aria-label="Open Instagram ordering page"
-          data-cursor="ORDER"
+          ariaLabel="Open Instagram ordering page"
+          cursor="ORDER"
         >
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M7.5 8.5H16.5L17.4 20H6.6L7.5 8.5Z" />
             <path d="M9 8.5V6.8C9 5.1 10.3 3.8 12 3.8C13.7 3.8 15 5.1 15 6.8V8.5" />
           </svg>
-        </a>
+        </OrderAction>
       </header>
 
       <section className="south-shop-shell">
@@ -225,22 +225,25 @@ export default function SouthSideShop() {
       <aside className="south-shop-order-note">
         <div className="south-shop-order-copy">
           <p>Buy / Order via Instagram</p>
-          <span>DM @xibelani.traditional with item code + size.</span>
+          <span>
+            {contact.instagramHandle
+              ? `DM @${contact.instagramHandle} with item code + size.`
+              : "Opening soon. Note your item code + size."}
+          </span>
         </div>
 
-        <a
-          href={instagramUrl}
-          target="_blank"
-          rel="noreferrer"
+        <OrderAction
+          href={contact.instagramUrl}
+          external
           className="south-shop-order-link"
-          data-cursor="INSTAGRAM"
+          cursor="INSTAGRAM"
         >
           Open Instagram
           <svg viewBox="0 0 20 20" aria-hidden="true">
             <path d="M5 15L15 5" />
             <path d="M8 5H15V12" />
           </svg>
-        </a>
+        </OrderAction>
       </aside>
     </main>
   );

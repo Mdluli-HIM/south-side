@@ -1,5 +1,3 @@
-export const instagramUrl = "https://www.instagram.com/xibelani.traditional/";
-
 export type ShopCategory =
   | "new"
   | "traditional"
