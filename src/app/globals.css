@@ -12510,3 +12510,175 @@ body:has(.south-global-nav.is-open) .south-fixed-brand {
     margin-top: 0 !important;
   }
 }
+
+/* =========================================================
+   ORDERING OPENS SOON — small note
+   Opened by every order / Instagram / enquiry control while
+   ordering is closed (src/config/contact.ts). Same paper, ink
+   lines and uppercase type as the About product sheet.
+   ========================================================= */
+
+.south-soon-note {
+  position: fixed;
+  inset: 0;
+  z-index: 9600; /* above the global + menu (9002) */
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+}
+
+.south-soon-note-scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 16, 14, 0.32);
+  animation: south-soon-note-fade 0.3s ease both;
+}
+
+.south-soon-note-card {
+  position: relative;
+  width: min(26rem, 100%);
+  padding: 1rem 1rem 1.35rem 1.25rem;
+  border: 1px solid rgba(15, 16, 14, 0.55);
+  background: #f0ebe1;
+  color: var(--ink);
+  animation: south-soon-note-rise 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.south-soon-note-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.6rem;
+}
+
+.south-soon-note-kicker {
+  margin: 0;
+  font-size: 0.65rem;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-weight: 900;
+}
+
+.south-soon-note-title {
+  margin: 0 0 0.85rem;
+  max-width: 20ch;
+  font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+  line-height: 0.98;
+  text-transform: uppercase;
+  letter-spacing: -0.04em;
+  font-weight: 950;
+}
+
+.south-soon-note-detail {
+  margin: 0;
+  font-size: 0.62rem;
+  line-height: 1.45;
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  font-weight: 800;
+  color: rgba(15, 16, 14, 0.72);
+}
+
+/* the site's + glyph turned into an x, scaled down for the note */
+.south-soon-note-close {
+  position: relative;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  margin: -0.55rem -0.55rem -0.55rem 0;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.south-soon-note-close:hover {
+  color: var(--olive);
+}
+
+.south-soon-note-close-glyph {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  display: block;
+}
+
+.south-soon-note-close-line {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 22px;
+  height: 2.4px;
+  border-radius: 999px;
+  background: currentColor;
+}
+
+.south-soon-note-close-line-one {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.south-soon-note-close-line-two {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+:root[data-south-theme="forest"] .south-soon-note-scrim {
+  background: rgba(0, 0, 0, 0.55);
+}
+
+:root[data-south-theme="forest"] .south-soon-note-card {
+  border-color: rgba(214, 202, 188, 0.28);
+  background: #07110b;
+  color: var(--sand);
+}
+
+:root[data-south-theme="forest"] .south-soon-note-detail {
+  color: rgba(214, 202, 188, 0.72);
+}
+
+:root[data-south-theme="forest"] .south-soon-note-close {
+  color: var(--sand);
+}
+
+:root[data-south-theme="forest"] .south-soon-note-close:hover {
+  color: #9cab82;
+}
+
+@keyframes south-soon-note-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes south-soon-note-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .south-soon-note-scrim,
+  .south-soon-note-card {
+    animation: none;
+  }
+}
+
+/* While ordering is closed the order links render as buttons. Give them
+   back what a link has (zero specificity, so every class rule still wins). */
+:where(
+    button.product-detail-bag,
+    button.product-detail-order-link,
+    button.south-shop-bag,
+    button.south-shop-order-link,
+    button.south-contact-link,
+    button.south-contact-service-item
+  ) {
+  cursor: pointer;
+  text-align: inherit;
+}

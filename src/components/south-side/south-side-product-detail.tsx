@@ -5,7 +5,6 @@ import {
   type PointerEvent,
   type WheelEvent,
   useEffect,
-  useMemo,
   useRef,
   useState,
 } from "react";
@@ -14,11 +13,9 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
-import {
-  instagramUrl,
-  shopProducts,
-  type ShopProduct,
-} from "./south-side-shop-data";
+import { contact, instagramOrderUrl } from "@/config/contact";
+import { OrderAction } from "./south-side-soon-note";
+import { shopProducts, type ShopProduct } from "./south-side-shop-data";
 
 type ProductDetailProps = {
   product: ShopProduct;
@@ -52,7 +49,7 @@ function getProductStory(product: ShopProduct) {
       "Traditional tiered structure",
       "Rhythmic dance silhouette",
       "Limpopo & Mpumalanga heritage",
-      "Order through Instagram",
+      contact.ordersOpen ? "Order through Instagram" : "Ordering opens soon",
     ],
   };
 }
@@ -104,10 +101,10 @@ export default function SouthSideProductDetail({
   const secondImage = galleryImages[1] || firstImage;
   const thirdImage = galleryImages[2] || secondImage;
 
-  const instagramOrderUrl = useMemo(() => {
-    const message = `Hi Xibelani, I want to order ${product.code} (${product.name}). My size is:`;
-    return `${instagramUrl}?text=${encodeURIComponent(message)}`;
-  }, [product.code, product.name]);
+  // Null while ordering is closed: the order controls then open the
+  // "opens soon" note (see src/config/contact.ts).
+  const orderUrl = instagramOrderUrl(product);
+  const orderNote = `This piece is ${product.code} (${product.name}).`;
 
   function animateImageTo(nextIndex: number) {
     if (nextIndex === currentImageIndex) return;
@@ -515,19 +512,19 @@ export default function SouthSideProductDetail({
         XIBELANI
       </Link>
 
-      <a
-        href={instagramOrderUrl}
-        target="_blank"
-        rel="noreferrer"
+      <OrderAction
+        href={orderUrl}
+        note={orderNote}
+        external
         className="product-detail-bag"
-        aria-label={`Order ${product.code} on Instagram`}
-        data-cursor="ORDER"
+        ariaLabel={`Order ${product.code} on Instagram`}
+        cursor="ORDER"
       >
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M7.5 8.5H16.5L17.4 20H6.6L7.5 8.5Z" />
           <path d="M9 8.5V6.8C9 5.1 10.3 3.8 12 3.8C13.7 3.8 15 5.1 15 6.8V8.5" />
         </svg>
-      </a>
+      </OrderAction>
 
       <button
         type="button"
@@ -614,15 +611,15 @@ export default function SouthSideProductDetail({
             <p>{product.price}</p>
 
             <div className="product-detail-action-stack">
-              <a
-                href={instagramOrderUrl}
-                target="_blank"
-                rel="noreferrer"
+              <OrderAction
+                href={orderUrl}
+                note={orderNote}
+                external
                 className="product-detail-order-link"
-                data-cursor="INSTAGRAM"
+                cursor="INSTAGRAM"
               >
                 Order on Instagram
-              </a>
+              </OrderAction>
 
               <button
                 ref={aboutButtonRef}
