@@ -6236,6 +6236,14 @@ summary,
   color: var(--sand);
 }
 
+/* The forest `.product-detail-page > *` rules (position: relative;
+   z-index: 1) also match the sheet, which pushed it below the fold where the
+   page's overflow: hidden clipped it. Keep it a fixed overlay, as in Fuchsia. */
+:root[data-south-theme="forest"] .product-info-sheet {
+  position: fixed;
+  z-index: 4300;
+}
+
 :root[data-south-theme="forest"] .product-detail-brand,
 :root[data-south-theme="forest"] .product-detail-bag,
 :root[data-south-theme="forest"] .product-detail-arrow,
