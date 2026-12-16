@@ -66,6 +66,7 @@ export default function SouthSideProductDetail({
   const aboutButtonRef = useRef<HTMLButtonElement>(null);
   const sheetRef = useRef<HTMLElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const sheetScrollRef = useRef<HTMLDivElement>(null);
   const sheetWasOpen = useRef(false);
 
   const gesture = useRef({
@@ -376,6 +377,9 @@ export default function SouthSideProductDetail({
 
     sheetWasOpen.current = true;
 
+    // Always open at the top.
+    if (sheetScrollRef.current) sheetScrollRef.current.scrollTop = 0;
+
     // opacity + visibility (not autoAlpha) so the sheet is focusable from
     // the first frame of the fade.
     gsap.fromTo(
@@ -638,62 +642,72 @@ export default function SouthSideProductDetail({
           </span>
         </button>
 
-        <div className="product-info-grid">
-          <div className="product-info-cell product-info-image-cell">
-            <p>Image 01</p>
+        {/* Scrolls on its own so the page behind stays put and Close stays
+            in view. Focusable so keyboard users can scroll it. */}
+        <div
+          ref={sheetScrollRef}
+          className="product-info-scroll"
+          role="region"
+          aria-label="Product details"
+          tabIndex={0}
+        >
+          <div className="product-info-grid">
+            <div className="product-info-cell product-info-image-cell">
+              <p>Image 01</p>
 
-            <div className="product-info-image-wrap">
-              <Image
-                src={firstImage}
-                alt={`${product.name} primary detail`}
-                fill
-                sizes="(max-width: 900px) 100vw, 50vw"
-                className="product-info-image"
-              />
-            </div>
-          </div>
-
-          <div className="product-info-cell product-info-texture-cell">
-            <p>Material</p>
-
-            <div className="product-info-texture-copy">
-              {productStory.materials.map((material) => (
-                <span key={material}>{material}</span>
-              ))}
-            </div>
-          </div>
-
-          <div className="product-info-cell product-info-copy-cell">
-            <p>{product.name}</p>
-
-            <h2>{productStory.year}</h2>
-
-            <h3>{product.code}</h3>
-
-            <div className="product-info-story">
-              <p>{productStory.story}</p>
-
-              <p>{productStory.note}</p>
+              <div className="product-info-image-wrap">
+                <Image
+                  src={firstImage}
+                  alt={`${product.name} primary detail`}
+                  fill
+                  sizes="(max-width: 900px) 100vw, 50vw"
+                  className="product-info-image"
+                />
+              </div>
             </div>
 
-            <div className="product-info-detail-list">
-              {productStory.details.map((detail) => (
-                <span key={detail}>{detail}</span>
-              ))}
+            <div className="product-info-cell product-info-texture-cell">
+              <p>Material</p>
+
+              <div className="product-info-texture-copy">
+                {productStory.materials.map((material) => (
+                  <span key={material}>{material}</span>
+                ))}
+              </div>
             </div>
-          </div>
 
-          <div className="product-info-cell product-info-secondary-cell">
-            <p>Image 02</p>
+            <div className="product-info-cell product-info-copy-cell">
+              <p>{product.name}</p>
 
-            <div className="product-info-image-wrap product-info-image-wrap-large">
-              <Image
-                src={secondImage || thirdImage}
-                alt={`${product.name} secondary detail`}
-                fill
-                sizes="(max-width: 900px) 100vw, 50vw"
-                className="product-info-image"
-              />
+              <h2>{productStory.year}</h2>
+
+              <h3>{product.code}</h3>
+
+              <div className="product-info-story">
+                <p>{productStory.story}</p>
+
+                <p>{productStory.note}</p>
+              </div>
+
+              <div className="product-info-detail-list">
+                {productStory.details.map((detail) => (
+                  <span key={detail}>{detail}</span>
+                ))}
+              </div>
+            </div>
+
+            <div className="product-info-cell product-info-secondary-cell">
+              <p>Image 02</p>
+
+              <div className="product-info-image-wrap product-info-image-wrap-large">
+                <Image
+                  src={secondImage || thirdImage}
+                  alt={`${product.name} secondary detail`}
+                  fill
+                  sizes="(max-width: 900px) 100vw, 50vw"
+                  className="product-info-image"
+                />
+              </div>
             </div>
           </div>
         </div>
