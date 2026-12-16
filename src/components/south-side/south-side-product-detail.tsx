@@ -63,6 +63,10 @@ export default function SouthSideProductDetail({
   const router = useRouter();
   const root = useRef<HTMLElement>(null);
   const wheelLocked = useRef(false);
+  const aboutButtonRef = useRef<HTMLButtonElement>(null);
+  const sheetRef = useRef<HTMLElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const sheetWasOpen = useRef(false);
 
   const gesture = useRef({
     startX: 0,
@@ -185,6 +189,10 @@ export default function SouthSideProductDetail({
 
   function toggleDetails() {
     setDetailsOpen((current) => !current);
+  }
+
+  function closeDetails() {
+    setDetailsOpen(false);
   }
 
   function handlePointerDown(event: PointerEvent<HTMLElement>) {
@@ -354,25 +362,41 @@ export default function SouthSideProductDetail({
         duration: 0.35,
         ease: "power3.out",
         pointerEvents: "none",
+        overwrite: true,
       });
+
+      // Only after a real close, not on first render.
+      if (sheetWasOpen.current) {
+        aboutButtonRef.current?.focus({ preventScroll: true });
+      }
+      sheetWasOpen.current = false;
 
       return;
     }
 
+    sheetWasOpen.current = true;
+
+    // opacity + visibility (not autoAlpha) so the sheet is focusable from
+    // the first frame of the fade.
     gsap.fromTo(
       ".product-info-sheet",
       {
-        autoAlpha: 0,
+        opacity: 0,
+        visibility: "visible",
         yPercent: 4,
       },
       {
-        autoAlpha: 1,
+        opacity: 1,
+        visibility: "visible",
         yPercent: 0,
         duration: 0.75,
         ease: "power4.out",
         pointerEvents: "auto",
+        overwrite: true,
       },
     );
+
+    closeButtonRef.current?.focus({ preventScroll: true });
 
     gsap.fromTo(
       ".product-info-cell > *",
@@ -389,6 +413,55 @@ export default function SouthSideProductDetail({
         ease: "power3.out",
       },
     );
+  }, [detailsOpen]);
+
+  // While the sheet is open: Escape closes it and Tab stays inside it.
+  useEffect(() => {
+    if (!detailsOpen) return;
+
+    function handleDocumentKeyDown(event: globalThis.KeyboardEvent) {
+      // Leave Escape to the site menu if it is open on top of the sheet.
+      if (document.querySelector(".south-global-nav.is-open")) return;
+
+      if (event.key === "Escape") {
+        event.preventDefault();
+        setDetailsOpen(false);
+        return;
+      }
+
+      if (event.key !== "Tab") return;
+
+      const sheet = sheetRef.current;
+      if (!sheet) return;
+
+      const focusable = Array.from(
+        sheet.querySelectorAll<HTMLElement>(
+          'button, a[href], [tabindex]:not([tabindex="-1"])',
+        ),
+      );
+      if (focusable.length === 0) return;
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      const active = document.activeElement;
+
+      if (!sheet.contains(active)) {
+        event.preventDefault();
+        first.focus();
+      } else if (event.shiftKey && active === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && active === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
+
+    document.addEventListener("keydown", handleDocumentKeyDown);
+
+    return () => {
+      document.removeEventListener("keydown", handleDocumentKeyDown);
+    };
   }, [detailsOpen]);
 
   return (
@@ -518,6 +591,7 @@ export default function SouthSideProductDetail({
               </a>
 
               <button
+                ref={aboutButtonRef}
                 type="button"
                 className="product-detail-info-link"
                 data-cursor="DETAILS"
@@ -542,7 +616,28 @@ export default function SouthSideProductDetail({
         </div>
       </section>
 
-      <section className="product-info-sheet" aria-hidden={!detailsOpen}>
+      <section
+        ref={sheetRef}
+        className="product-info-sheet"
+        role="dialog"
+        aria-modal="true"
+        aria-label={`About ${product.code}`}
+        aria-hidden={!detailsOpen}
+      >
+        <button
+          ref={closeButtonRef}
+          type="button"
+          className="product-info-close"
+          aria-label="Close"
+          data-cursor="CLOSE"
+          onClick={closeDetails}
+        >
+          <span className="product-info-close-glyph" aria-hidden="true">
+            <span className="product-info-close-line product-info-close-line-one" />
+            <span className="product-info-close-line product-info-close-line-two" />
+          </span>
+        </button>
+
         <div className="product-info-grid">
           <div className="product-info-cell product-info-image-cell">
             <p>Image 01</p>

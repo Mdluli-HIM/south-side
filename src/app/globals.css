@@ -6244,6 +6244,84 @@ summary,
   z-index: 4300;
 }
 
+/* sheet close button: the global + menu glyph, turned into an x.
+   Sits in the sheet's top-right corner, just under the header band. */
+
+.product-info-close {
+  position: absolute;
+  top: calc(4.8rem + 0.55rem);
+  right: 0.55rem;
+  z-index: 5; /* above the cell labels (z-index 3), which span full width */
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  appearance: none;
+  border: 0;
+  background: #f0ebe1;
+  color: #080908;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.product-info-close:hover {
+  color: var(--olive);
+}
+
+.product-info-close-glyph {
+  position: relative;
+  width: 30px;
+  height: 30px;
+  display: block;
+}
+
+.product-info-close-line {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 28px;
+  height: 3px;
+  border-radius: 999px;
+  background: currentColor;
+  transform-origin: center;
+}
+
+.product-info-close-line-one {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.product-info-close-line-two {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+:root[data-south-theme="forest"] .product-info-close {
+  background: #07110b;
+  color: var(--sand);
+}
+
+:root[data-south-theme="forest"] .product-info-close:hover {
+  color: #9cab82;
+}
+
+@media (max-width: 760px) {
+  .product-info-close-glyph {
+    width: 38px;
+    height: 38px;
+  }
+
+  .product-info-close-line {
+    width: 32px;
+    height: 3.5px;
+  }
+}
+
+@media (max-width: 560px) {
+  .product-info-close {
+    top: calc(4.2rem + 0.55rem);
+  }
+}
+
 :root[data-south-theme="forest"] .product-detail-brand,
 :root[data-south-theme="forest"] .product-detail-bag,
 :root[data-south-theme="forest"] .product-detail-arrow,
