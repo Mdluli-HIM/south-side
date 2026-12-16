@@ -9754,6 +9754,7 @@ summary,
 }
 
 .south-contact-links a,
+.south-contact-links button,
 .south-contact-info li,
 .south-contact-card-bottom a,
 .south-contact-card-bottom p {
@@ -9765,6 +9766,7 @@ summary,
 }
 
 .south-contact-links a:hover,
+.south-contact-links button:hover,
 .south-contact-card-bottom a:hover {
   text-decoration: none;
   opacity: 0.58;
@@ -9995,6 +9997,7 @@ summary,
 }
 
 .south-contact-links a,
+.south-contact-links button,
 .south-contact-info li {
   color: #111 !important;
   font-size: 0.76rem !important;
@@ -10003,7 +10006,8 @@ summary,
   text-decoration: none !important;
 }
 
-.south-contact-links a:hover {
+.south-contact-links a:hover,
+.south-contact-links button:hover {
   opacity: 0.55 !important;
 }
 

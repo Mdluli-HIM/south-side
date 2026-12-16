@@ -4,37 +4,35 @@ import { useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import gsap from "gsap";
+import { contact, emailUrl } from "@/config/contact";
+import { OrderAction } from "@/components/south-side/south-side-soon-note";
 
+// Each label is also the email subject once enquiries open
+// (src/config/contact.ts); until then each opens the "opens soon" note.
 const contactServices = [
   {
     id: "01",
     label: "Shop enquiries",
-    href: "mailto:studio@xibelani.co.za?subject=Shop%20enquiries",
   },
   {
     id: "02",
     label: "Custom xibelani orders",
-    href: "mailto:studio@xibelani.co.za?subject=Custom%20xibelani%20orders",
   },
   {
     id: "03",
     label: "Wedding & bridal sets",
-    href: "mailto:studio@xibelani.co.za?subject=Wedding%20%26%20bridal%20sets",
   },
   {
     id: "04",
     label: "Heritage collaborations",
-    href: "mailto:studio@xibelani.co.za?subject=Heritage%20collaborations",
   },
   {
     id: "05",
     label: "Ceremony styling",
-    href: "mailto:studio@xibelani.co.za?subject=Ceremony%20styling",
   },
   {
     id: "06",
     label: "Cultural event bookings",
-    href: "mailto:studio@xibelani.co.za?subject=Cultural%20event%20bookings",
   },
 ];
 
@@ -366,32 +364,35 @@ export default function ContactPage() {
             </p>
 
             <div className="south-contact-links">
-              <a
-                href="mailto:studio@xibelani.co.za"
-                className="south-contact-link"
-              >
-                <span className="south-contact-link-text">
-                  studio@xibelani.co.za
-                </span>
-                <span className="south-contact-link-meta">Email</span>
-              </a>
+              {/* Hidden until the studio email exists (src/config/contact.ts). */}
+              {contact.email && (
+                <a
+                  href={`mailto:${contact.email}`}
+                  className="south-contact-link"
+                >
+                  <span className="south-contact-link-text">
+                    {contact.email}
+                  </span>
+                  <span className="south-contact-link-meta">Email</span>
+                </a>
+              )}
 
-              <a
-                href="https://www.instagram.com/xibelani.traditional/"
-                target="_blank"
-                rel="noreferrer"
+              <OrderAction
+                href={contact.instagramUrl}
+                external
                 className="south-contact-link"
               >
                 <span className="south-contact-link-text">Instagram</span>
                 <span className="south-contact-link-meta">Social</span>
-              </a>
+              </OrderAction>
             </div>
 
             <div className="south-contact-service-list">
               {contactServices.map((service) => (
-                <a
+                <OrderAction
                   key={service.id}
-                  href={service.href}
+                  href={emailUrl(service.label)}
+                  note={`Your enquiry: ${service.label}.`}
                   className="south-contact-service-item"
                 >
                   <span className="south-contact-service-index">
@@ -403,7 +404,7 @@ export default function ContactPage() {
                   </span>
 
                   <span className="south-contact-service-arrow">↗</span>
-                </a>
+                </OrderAction>
               ))}
             </div>
           </div>
