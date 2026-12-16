@@ -1,5 +1,40 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## Ordering and contact
+
+The studio's Instagram account and email don't exist yet, so the site doesn't
+link to them. Everything about ordering and contact lives in one file:
+[`src/config/contact.ts`](src/config/contact.ts).
+
+```ts
+const ordersOpen = false as boolean;
+
+const instagramHandle = "xibelani.traditional";
+const email = "studio@xibelani.co.za";
+```
+
+**While `ordersOpen` is `false`** (now):
+
+- Every order control opens a small "Ordering opens soon on Instagram." note
+  instead of a link: the bag icon and "Order on Instagram" on product pages
+  (the note names the piece, e.g. "This piece is XB-08 (Harvest Yellow Set)."),
+  the bag icon and "Open Instagram" on the shop page, and the Instagram link
+  and six enquiry types on the contact page.
+- The email address isn't shown anywhere, and neither the handle nor the email
+  is linked or included in the site's JavaScript.
+
+**When the account and email are live:**
+
+1. Check `instagramHandle` and `email` in `src/config/contact.ts`.
+2. Set `ordersOpen` to `true`.
+3. Deploy.
+
+The order buttons then open Instagram with a prepared message ("Hi Xibelani,
+I want to order XB-08 (Harvest Yellow Set). My size is:"). The contact
+enquiries open an email with the enquiry as the subject, the email address
+reappears on the contact page, and the shop footer says "DM @handle with item
+code + size." No other file needs to change.
+
 ## Getting Started
 
 First, run the development server:
